@@ -1,0 +1,25 @@
+=== 1. Missing values per nutrient
+  energy_kcal                  31,740 (9.2%)
+  fat                          32,698 (9.5%)
+  saturated_fat                35,444 (10.3%)
+  carbohydrates                32,667 (9.5%)
+  sugars                       34,223 (9.9%)
+  fiber                       112,378 (32.7%)
+  proteins                     32,707 (9.5%)
+  salt                         36,356 (10.6%)
+  all 8 nutrients present     227,724 (66.2%)
+
+=== 2. Impossible or suspicious values
+  negative value                   18 (0.0%)
+  nutrient above 100 g            115 (0.0%)
+  energy above 900 kcal           292 (0.1%)
+  sugars > carbohydrates          519 (0.2%)
+  saturated fat > fat             447 (0.1%)
+  macros sum above 100 g        5,869 (1.7%)
+  energy inconsistent           6,334 (1.8%)
+
+=== 3. Duplicates and other flags
+  duplicated barcode               22 (0.0%)
+  same name and brand          45,127 (13.1%)
+  obsolete product                  0 (0.0%)
+  nutrition given per serving    3,401 (1.0%)
