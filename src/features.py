@@ -1,0 +1,78 @@
+"""Build model features from the clean dataset (step 3)."""
+import duckdb
+
+SOURCE = "data/processed/off_france_clean.parquet"
+OUTPUT = "data/processed/features.parquet"
+
+NUTRIENTS = ["energy_kcal", "fat", "saturated_fat", "carbohydrates",
+             "sugars", "fiber", "proteins", "salt"]
+
+# Level-2 subgroups whose name encodes ingredient information: collapsed to level 1
+INGREDIENT_SUBGROUPS = ["en:sweetened-beverages", "en:artificially-sweetened-beverages",
+                        "en:unsweetened-beverages"]
+MIN_SUBGROUP_SIZE = 500
+
+excluded = ", ".join(f"'{s}'" for s in INGREDIENT_SUBGROUPS)
+
+con = duckdb.connect()
+con.execute(f"""
+COPY (
+    WITH base AS (
+        SELECT *,
+               food_groups_tags[1] AS level1,
+               food_groups_tags[2] AS level2
+        FROM '{SOURCE}'
+    ),
+    subgroup_sizes AS (
+        SELECT level2, COUNT(*) AS n_subgroup
+        FROM base WHERE level2 IS NOT NULL
+        GROUP BY level2
+    )
+    SELECT
+        -- Identifiers and target
+        code, product_name, brands, stores_tags, nova_group,
+
+        -- Nutrients per 100 g, rounded
+        {", ".join(f"round({col}, 2) AS {col}" for col in NUTRIENTS)},
+        fiber_missing,
+
+        -- Food category: level 1 (12 groups) and hybrid level 1 / level 2
+        replace(coalesce(level1, 'unknown'), 'en:', '') AS food_group,
+        replace(CASE
+            WHEN level2 IS NULL OR level2 IN ({excluded}) OR n_subgroup < {MIN_SUBGROUP_SIZE}
+            THEN coalesce(level1, 'unknown')
+            ELSE level2
+        END, 'en:', '') AS food_category,
+
+        -- Ratios
+        CASE WHEN carbohydrates > 0 THEN round(sugars / carbohydrates, 3) END AS sugars_to_carbs,
+        CASE WHEN fat > 0 THEN round(saturated_fat / fat, 3) END AS satfat_to_fat,
+
+        -- Share of energy coming from each macronutrient
+        CASE WHEN energy_kcal > 0 THEN round(9 * fat / energy_kcal, 3) END AS energy_from_fat,
+        CASE WHEN energy_kcal > 0 THEN round(4 * carbohydrates / energy_kcal, 3) END AS energy_from_carbs,
+        CASE WHEN energy_kcal > 0 THEN round(4 * proteins / energy_kcal, 3) END AS energy_from_proteins,
+
+        salt = 0 AS no_salt,
+
+        -- Group identifier for the split: same name and brand = same product
+        CASE WHEN product_name IS NOT NULL AND brands IS NOT NULL
+             THEN lower(trim(product_name)) || ' | ' || lower(trim(brands))
+             ELSE code
+        END AS group_id,
+
+        -- Ingredient-based columns: comparative variant only, never in the main model
+        ingredients_n, additives_n
+    FROM base
+    LEFT JOIN subgroup_sizes USING (level2)
+) TO '{OUTPUT}' (FORMAT parquet)
+""")
+
+n_rows, n_labeled, n_categories, n_groups = con.execute(f"""
+    SELECT COUNT(*), COUNT(nova_group), COUNT(DISTINCT food_category), COUNT(DISTINCT group_id)
+    FROM '{OUTPUT}'
+""").fetchall()[0]
+
+print(f"Products: {n_rows:,} (of which labeled: {n_labeled:,})")
+print(f"Food categories (hybrid): {n_categories}")
+print(f"Product groups for the split: {n_groups:,}")
