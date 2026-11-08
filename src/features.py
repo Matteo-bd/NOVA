@@ -15,6 +15,13 @@ MIN_SUBGROUP_SIZE = 500
 excluded = ", ".join(f"'{s}'" for s in INGREDIENT_SUBGROUPS)
 
 con = duckdb.connect()
+
+# Text normalization for grouping: lowercase, no accents, punctuation -> single space
+con.execute(r"""
+CREATE MACRO norm(s) AS
+    nullif(trim(regexp_replace(lower(strip_accents(s)), '[^a-z0-9]+', ' ', 'g')), '')
+""")
+
 con.execute(f"""
 COPY (
     WITH base AS (
@@ -55,11 +62,11 @@ COPY (
 
         salt = 0 AS no_salt,
 
-        -- Group identifier for the split: same name and brand = same product
-        CASE WHEN product_name IS NOT NULL AND brands IS NOT NULL
-             THEN lower(trim(product_name)) || ' | ' || lower(trim(brands))
-             ELSE code
-        END AS group_id,
+        -- Group identifier for the split: same normalized name and first brand = same product
+        coalesce(
+            norm(product_name) || ' | ' || norm(split_part(brands, ',', 1)),
+            code
+        ) AS group_id,
 
         -- Ingredient-based columns: comparative variant only, never in the main model
         ingredients_n, additives_n
