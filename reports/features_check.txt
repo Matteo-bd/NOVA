@@ -81,21 +81,3 @@ teas-and-herbal-teas-and-coffees        4126        739         17.9     330    
                           sweets       35413      22574         63.7     156    3260    1666   17492
               biscuits-and-cakes       40773      25352         62.2       0       3    3225   22124
                          unknown      362750      41675         11.5    3650     860    4647   32518
-
-4a. Shares above 120%, by energy level
-======================================
-Empty DataFrame
-Columns: [energy_band, n_products, median_share_sum]
-Index: []
-
-4b. Shares above 120% with >= 50 kcal, top categories
-=====================================================
-Empty DataFrame
-Columns: [food_category, n_products]
-Index: []
-
-4c. Random examples (>= 50 kcal)
-================================
-Empty DataFrame
-Columns: [product_name, brands, energy_kcal, fat, carbohydrates, proteins, share_sum]
-Index: []
