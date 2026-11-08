@@ -24,9 +24,9 @@ The NOVA classification ranks foods from 1 (unprocessed) to 4 (ultra-processed).
 
 ## Data
 
-- **Open Food Facts** product database (Parquet export from Hugging Face), filtered to products sold in France.
+- Open Food Facts product database (Parquet export from Hugging Face), filtered to products sold in France.
 
-- **Open Prices** (to be added later).
+- Open Prices (to be added later).
 
 | | Products | Share |
 
@@ -72,46 +72,18 @@ Rules were defined from a data quality audit `notebooks/01_eda.ipynb`) and appli
 
 | − inconsistent energy | 22,333 |
 
-| **= clean products** | **804,343** |
+| = clean products | 804,343 |
 
 | of which with a NOVA group | 296,806 |
 
 Fiber is not mandatory on EU labels: it is kept when available, with a `fiber_missing` flag.
 
-## Limitations
+## Feature engineering
 
-- The model is trained on NOVA-labeled products, which are better documented and more popular than the rest of the database. Performance may be lower on niche or poorly documented products.
+Features are built by `src/features.py` and checked by `src/check_features.py` `reports/features_check.txt`).
 
-- Fresh meat/fish and alcoholic beverages are under-represented in the labeled data (they often have no ingredient list), so predictions for these categories should be read with caution.
+**Food category.** A hybrid category (43 values) uses the Open Food Facts sub-group when it has at least 500 products, and the main food group (12 values) otherwise. Beverage sub-groups that encode an ingredient (sweetened, artificially sweetened, unsweetened) are collapsed into "beverages", since NOVA is computed from ingredients.
 
-## Project structure
+**Energy shares are computed from macronutrients, not from declared energy.**
 
-- `src/download.py`: downloads the raw data
-
-- `src/explore.py`: prints the schema of the raw files
-
-- `src/ingest.py`: extracts French products and the useful columns
-
-- `src/audit.py`: data quality audit of labeled products
-
-- `src/clean.py`: applies the cleaning rules
-
-- `notebooks/01_eda.ipynb`: exploratory analysis and cleaning decisions
-
-- `reports/`: generated reports (schema, audit, cleaning log)
-
-- `data/`: raw and processed data (not versioned, rebuilt by the scripts)
-
-## How to reproduce
-
-```
-
-pip install duckdb pandas pyarrow huggingface_hub
-
-python src/[download.py](http://download.py)
-
-python src/[ingest.py](http://ingest.py)
-
-python src/[clean.py](http://clean.py)
-
-```
+A first version divided by

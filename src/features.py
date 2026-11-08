@@ -12,6 +12,9 @@ INGREDIENT_SUBGROUPS = ["en:sweetened-beverages", "en:artificially-sweetened-bev
                         "en:unsweetened-beverages"]
 MIN_SUBGROUP_SIZE = 500
 
+# Below this macro-based energy (kcal), the energy gap is rounding noise
+MIN_KCAL_FOR_GAP = 10
+
 excluded = ", ".join(f"'{s}'" for s in INGREDIENT_SUBGROUPS)
 
 con = duckdb.connect()
@@ -27,7 +30,8 @@ COPY (
     WITH base AS (
         SELECT *,
                food_groups_tags[1] AS level1,
-               food_groups_tags[2] AS level2
+               food_groups_tags[2] AS level2,
+               9 * fat + 4 * carbohydrates + 4 * proteins AS macro_kcal
         FROM '{SOURCE}'
     ),
     subgroup_sizes AS (
@@ -55,10 +59,15 @@ COPY (
         CASE WHEN carbohydrates > 0 THEN round(sugars / carbohydrates, 3) END AS sugars_to_carbs,
         CASE WHEN fat > 0 THEN round(saturated_fat / fat, 3) END AS satfat_to_fat,
 
-        -- Share of energy coming from each macronutrient
-        CASE WHEN energy_kcal > 0 THEN round(9 * fat / energy_kcal, 3) END AS energy_from_fat,
-        CASE WHEN energy_kcal > 0 THEN round(4 * carbohydrates / energy_kcal, 3) END AS energy_from_carbs,
-        CASE WHEN energy_kcal > 0 THEN round(4 * proteins / energy_kcal, 3) END AS energy_from_proteins,
+        -- Share of macronutrient energy (always between 0 and 1, sums to 1)
+        CASE WHEN macro_kcal > 0 THEN round(9 * fat / macro_kcal, 3) END AS energy_from_fat,
+        CASE WHEN macro_kcal > 0 THEN round(4 * carbohydrates / macro_kcal, 3) END AS energy_from_carbs,
+        CASE WHEN macro_kcal > 0 THEN round(4 * proteins / macro_kcal, 3) END AS energy_from_proteins,
+
+        -- Relative gap between declared and macro-based energy
+        -- > 0: alcohol, fiber; < 0: polyols; undefined for near-zero energy (rounding noise)
+        CASE WHEN macro_kcal >= {MIN_KCAL_FOR_GAP}
+             THEN round((energy_kcal - macro_kcal) / macro_kcal, 3) END AS energy_gap,
 
         salt = 0 AS no_salt,
 

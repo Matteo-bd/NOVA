@@ -1,0 +1,101 @@
+1. Column summary (missing %, min, max)
+=======================================
+         column_name  null_percentage                          min                         max
+                code             0.00                 000000000063               9999999999994
+        product_name             0.50            18 marrons glacés        🐰 Lait du pays Alpin
+              brands            33.42                                                      해찬들
+         stores_tags            56.16                           []                 [ドラッグストアモリ]
+          nova_group            63.10                            1                           4
+         energy_kcal             0.00                          0.0                       900.0
+                 fat             0.00                          0.0                       100.0
+       saturated_fat             0.00                          0.0                       100.0
+       carbohydrates             0.00                          0.0                       100.0
+              sugars             0.00                          0.0                       100.0
+               fiber            55.74                          0.0                        91.8
+            proteins             0.00                          0.0                       100.0
+                salt             0.00                          0.0                       100.0
+       fiber_missing             0.00                        false                        true
+          food_group             0.00          alcoholic-beverages                     unknown
+       food_category             0.00          alcoholic-beverages  waters-and-flavored-waters
+     sugars_to_carbs             6.95                          0.0                         1.0
+       satfat_to_fat             9.79                          0.0                         1.0
+     energy_from_fat             1.50                          0.0                         1.0
+   energy_from_carbs             1.50                          0.0                         1.0
+energy_from_proteins             1.50                          0.0                         1.0
+          energy_gap             3.19                         -1.0                      38.176
+             no_salt             0.00                        false                        true
+            group_id             0.00 0 0 wit blanche | hoegaarden zywiec zdroj | zywiec zdroj
+       ingredients_n            59.84                            0                         841
+         additives_n            59.84                            0                          78
+
+2. Computed features out of range
+=================================
+sugars_above_carbs          0
+satfat_above_fat            0
+energy_shares_above_120pct  0
+energy_shares_below_80pct   0
+
+3. Labeled products per category
+================================
+                   food_category  n_products  n_labeled  pct_labeled  nova_1  nova_2  nova_3  nova_4
+                   fruit-nectars         665         31          4.7       0       0       1      30
+                    fruit-juices        2360         46          1.9      11       0      10      25
+           fruits-and-vegetables         208        159         76.4      79       0      47      33
+                  fish-meat-eggs         443        185         41.8       9       0      80      96
+            baby-foods-and-milks         376        308         81.9       0       0       8     300
+            cereals-and-potatoes         840        546         65.0      42       1     248     255
+      waters-and-flavored-waters         623        553         88.8     547       1       1       4
+                          offals        1521        584         38.4      22       0     189     373
+teas-and-herbal-teas-and-coffees        4126        739         17.9     330       1      21     387
+                            eggs        1928        862         44.7     827       0      21      14
+             alcoholic-beverages        1956       1411         72.1       9       0     946     456
+                      baby-foods        1818       1526         83.9     565       3     569     389
+    plant-based-milk-substitutes        2338       1764         75.4     197       1     436    1130
+                      sandwiches        2870       1815         63.2       0       1      93    1721
+                           soups        2934       1950         66.5       1       2     991     956
+                    dried-fruits        5092       2343         46.0    1057       2     979     305
+                        potatoes        3693       2671         72.3     188       4     789    1690
+                         legumes        4982       2685         53.9    1101       0    1095     489
+                        pastries        6322       2686         42.5       0       0     152    2534
+          pizza-pies-and-quiches        5000       2823         56.5       0       0     666    2157
+                            nuts        5778       2837         49.1    1512       3     797     525
+               breakfast-cereals        6642       4714         71.0     650       2    1362    2700
+                       ice-cream        7531       4725         62.7      14       0     100    4611
+                  dairy-desserts        7310       5087         69.6     440       5     877    3765
+        salty-and-fatty-products       10085       5248         52.0      94       9    3772    1373
+                          fruits        8591       5270         61.3    2718      28    1208    1316
+                           bread       11442       6512         56.9     138       2    1974    4398
+                      appetizers       10844       6762         62.4       1       3    2612    4146
+              chocolate-products       12301       7999         65.0       0       0    1526    6473
+                      vegetables       12866       8245         64.1    3461      14    3389    1381
+                            meat       23909       8273         34.6    2354       3     896    5020
+                 milk-and-yogurt       12869       8313         64.6    2235       3     975    5100
+                fish-and-seafood       19088       9320         48.8    1051      14    5001    3254
+                            fats       10370       9430         90.9       0    8487       0     943
+                          cheese       26623      10716         40.3       0       3    7827    2886
+            dressings-and-sauces       22429      12955         57.8     278    1264    4256    7157
+                         cereals       21712      13093         60.3    7557     307    2117    3112
+                  processed-meat       30693      13250         43.2       0       6    2828   10416
+                  one-dish-meals       27609      16593         60.1       0      11    4549   12033
+                       beverages       26620      22176         83.3    7295      18    2184   12679
+                          sweets       35413      22574         63.7     156    3260    1666   17492
+              biscuits-and-cakes       40773      25352         62.2       0       3    3225   22124
+                         unknown      362750      41675         11.5    3650     860    4647   32518
+
+4a. Shares above 120%, by energy level
+======================================
+Empty DataFrame
+Columns: [energy_band, n_products, median_share_sum]
+Index: []
+
+4b. Shares above 120% with >= 50 kcal, top categories
+=====================================================
+Empty DataFrame
+Columns: [food_category, n_products]
+Index: []
+
+4c. Random examples (>= 50 kcal)
+================================
+Empty DataFrame
+Columns: [product_name, brands, energy_kcal, fat, carbohydrates, proteins, share_sum]
+Index: []
