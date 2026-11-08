@@ -1,6 +1,6 @@
 # NOVA Basket
 
-Can we predict how processed a food product is (NOVA group) from its nutrition facts alone, and use it to build a less processed grocery basket at constant budget?
+Can we predict how processed a food product is (NOVA group) from its nutrition facts alone?
 
 ## Data
 
