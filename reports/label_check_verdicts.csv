@@ -1,0 +1,41 @@
+﻿conflict;group_id;verdict;note
+1 vs 3;ail | carrefour;variant;Dried garlic (1 ingredient) vs garlic in oil: different products
+1 vs 3;choux de bruxelles | auchan;variant;Frozen (sprouts only) vs canned (water, salt): both labels correct
+1 vs 3;haricots verts extra fins | saint eloi;variant;Frozen vs canned (water, salt): both labels correct
+1 vs 3;lait ecreme en poudre | regilait;high_wrong;"Identical ingredient lists; one parsed as 'milk powder' NOVA 3 marker, the other not"
+1 vs 3;peanut butter | trader joe s;unclear;"Low entry: 'peanut butter' only, no photo; brand sells salted and unsalted versions"
+1 vs 3;pomme coing | l arbre a jus;variant;Pure juice vs compote with added sugar: different products
+1 vs 3;riz complet | uncle ben s;variant;Plain parboiled rice vs pre-cooked pouch with oil and salt
+1 vs 3;saumon fume eleve en ecosse | casino;low_wrong;"Same list (salmon 97%, salt 3%); salt not detected on low entry ('- sel' parsing)"
+1 vs 3;spaghetti | marque repere;variant;Durum wheat spaghetti vs egg spaghetti with salt
+1 vs 3;yaourt brasse nature | monbertille;variant;Milk + cultures vs recipe with added milk powder (organic mountain milk)
+1 vs 4;baguette | u;low_wrong;"Low entry: 'farine blanche' only, no photo; full list has gluten (NOVA 4)"
+1 vs 4;compote de pomme | andros;unclear;High entry named 'apple compote' but lists an apple-strawberry recipe with flavouring: inconsistent entry
+1 vs 4;compote pomme fraise | andros;variant;Three recipes: no added sugar (1), with sugar (3), with sugar and flavouring (4)
+1 vs 4;dattes deglet nour | maitre prunille;variant;Plain dates vs dates coated with glucose syrup and glycerin
+1 vs 4;escalope de dinde a la milanaise | le gaulois;low_wrong;Breaded cutlet with list reduced to 'turkey cutlet' on low entry
+1 vs 4;flageolets verts | marque repere;variant;Dried beans vs canned beans with firming agent (calcium chloride)
+1 vs 4;l extra tendre de poulet | le gaulois;low_wrong;Low entry: 'chicken fillets, 8% brine' with brine not detailed (dextrose, flavourings on the 5 other entries)
+1 vs 4;lait de coco | autour du riz;variant;Coconut extract + water vs recipe with guar gum
+1 vs 4;lait de coco | ayam;variant;Pure versions (140-500 ml) vs 200 ml versions with thickeners, different markets
+1 vs 4;pom potes compotes bio multivarietes 36x90g format familial | bio;low_wrong;Low entry lists a flavouring (mirabelle variety) but no NOVA 4 marker detected
+3 vs 4;5 korn musli | kellogg s;variant;Fruit muesli 2 kg vs chocolate muesli portions with maltodextrin and flavouring
+3 vs 4;crepes moelleuses | dessaint traiteur;variant;Organic plain crepes vs sugared crepes with modified starch and flavouring
+3 vs 4;crevettes | grand frais;variant;Shrimps + salt vs supplier version with acidity regulators and colours
+3 vs 4;gateau sprits au beurre paquet de 400g | u;unclear;Low entry has a 15-digit code (likely duplicate) and lacks colour and flavouring: old recipe or truncated list
+3 vs 4;jambon superieur avec couenne | saint alby;low_wrong;"Low entry: 'jambon' only, no photo; full list has dextrose"
+3 vs 4;krisprolls | krisprolls;variant;Wholemeal version vs original with fully hydrogenated rapeseed oil
+3 vs 4;le bon paris 25 de sel | herta;low_wrong;OCR error 'dextrose dymais' on low entry: dextrose not detected, other 5 entries NOVA 4
+3 vs 4;lentilles cuisinees | u;variant;Organic canned lentils vs microwave pouches with flavourings
+3 vs 4;mix apero | marque repere;variant;Four different nut and fruit mixes under the same name
+3 vs 4;muesli croustillant chocolat amandes | biocoop;variant;Two manufacturers (different barcode prefixes) with different recipes
+3 vs 4;peches demi fruits | carrefour;variant;Peaches in syrup with sugar vs version with sweeteners (sucralose, acesulfame K)
+3 vs 4;preparation pour sandwich | la belle iloise;variant;Generic name: tuna, sardine and pollock recipes vs a 5-recipe multipack
+3 vs 4;quenelles de brochet | royans;variant;Retail recipe (eggs, butter) vs catering recipe with xanthan gum
+3 vs 4;soupe de poisson 1l | u;variant;Different recipe (36% fish) vs recipe with modified starch (22% fish)
+3 vs 4;yaourt artisanal vanille | ekia;unclear;Identical lists except 'vanilla extract' (3) vs 'natural vanilla flavouring' (4): recipe change or transcription
+with NOVA 2;il pesto di pra | il pesto di pra;low_wrong;"Full pesto (cheese, salt) classified NOVA 2 'fats'; Italian list likely poorly parsed"
+with NOVA 2;melfor l original | melfor;low_wrong;"No ingredients: NOVA 2 derived from category 'vinegars'; real list has glucose syrup"
+with NOVA 2;mycryo | cacao barry;high_wrong;Same product (100% cocoa butter): NOVA 2 via category vs NOVA 3 via ingredient marker
+with NOVA 2;philadelphia | mondelez;low_wrong;"No ingredients: NOVA 2 derived from category 'milkfat'; real product has stabilisers"
+with NOVA 2;vinaigre balsamique de modene | ponti;variant;Standard recipe vs 2 L version with caramel colour E150d
