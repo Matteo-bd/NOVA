@@ -1,0 +1,7 @@
+Products sold in France                  1,295,306
+- obsolete or duplicated barcodes               28
+- missing mandatory nutrients              462,403
+- physically impossible values               6,199
+- inconsistent energy                       22,333
+= clean products                           804,343
+  of which with a NOVA group               296,806
