@@ -99,6 +99,7 @@ Details: `notebooks/02_label_noise.ipynb`, `reports/label_check_verdicts.csv`.
 - `src/check_features.py`: checks feature ranges and labeled products by category
 - `notebooks/01_eda.ipynb`: exploratory analysis and cleaning decisions
 - `notebooks/02_label_noise.ipynb`: label conflicts, manual check and noise estimate
+- `docs/evaluation_protocol.md`: evaluation protocol, written before any model training
 - `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check sample and verdicts)
 - `data/`: raw and processed data (not versioned, rebuilt by the scripts)
 
@@ -251,6 +252,8 @@ Details: `notebooks/02_label_noise.ipynb`, `reports/label_check_verdicts.csv`.
 - `notebooks/01_eda.ipynb`: exploratory analysis and cleaning decisions
 
 - `notebooks/02_label_noise.ipynb`: label conflicts, manual check and noise estimate
+
+- `docs/evaluation_protocol.md`: evaluation protocol, written before any model training
 
 - `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check sample and verdicts)
 

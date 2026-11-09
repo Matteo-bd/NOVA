@@ -1,0 +1,81 @@
+# Evaluation protocol
+
+Written before any model is trained. Any later change to this protocol is recorded in the "Changes" section at the end, with its date and reason.
+
+## 1. Population
+
+- Clean French products with a NOVA group: **296,806 products** (`features.parquet`, `nova_group` not null).
+- Unlabeled products are never used for training or evaluation. They are only scored at the end (step 7).
+- Labels are used as they are. With visible noise of about 1% (see `notebooks/02_label_noise.ipynb`), no record is relabeled or removed before training.
+
+## 2. Split
+
+**Unit of split: `group_id`.** All records of the same product (same normalized name and first brand) fall on the same side, so that pack sizes and duplicates never appear in both training and test data.
+
+**Final test set.**
+- 20% of labeled records, drawn with `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` on `group_id`, stratified by NOVA group; the first fold is the test set.
+- The list of test barcodes is written to `data/splits/test_codes.csv` by `src/split.py`, and a summary (size, NOVA distribution, number of groups) to `reports/split_summary.txt`.
+- The test set is evaluated **once**, at the end, for all models declared in section 4. No choice (features, hyperparameters, thresholds, models) is made after seeing test results.
+
+**Development set (remaining 80%).**
+- 5-fold `StratifiedGroupKFold` on `group_id` (random_state = 42), used for model selection and hyperparameter tuning.
+- Every preprocessing step that learns from data (scaling, category baseline, encoders, class weights) is fitted on the training folds only.
+
+## 3. Metrics
+
+| Role | Metric | Why |
+|---|---|---|
+| **Primary** | Macro F1 | Classes are imbalanced (NOVA 4 = 57% of labeled products, NOVA 2 = 5%); macro F1 gives each class the same weight. |
+| Secondary | F1 and recall per class, especially recall of NOVA 4 | The use case is detecting ultra-processed products. |
+| Secondary | Confusion matrix, with focus on NOVA 3 vs 4 | 59% of label conflicts are 3 vs 4: expected main source of error. |
+| Comparison | MCC and accuracy | Reported by Arora et al. (MCC 0.69, F1 0.84), so needed for comparison. |
+| Calibration | Log loss, Brier score, reliability curve | Step 7 uses predicted probabilities, which must mean what they say. |
+
+**Uncertainty.** Test metrics are reported with 95% confidence intervals from a bootstrap that resamples **groups**, not records (1,000 resamples). Differences between two models are tested with a paired bootstrap on the same resamples.
+
+**Decision rule.** Model X is said to beat model Y if the 95% interval of the difference in macro F1 excludes 0. Otherwise the simpler model is preferred.
+
+## 4. Models compared
+
+All models below are declared now and evaluated on the test set at the end.
+
+**Baselines**
+1. Majority class (always NOVA 4).
+2. Most frequent NOVA of the hybrid category, learned on the training data. Strong baseline: several categories are almost deterministic (water, eggs, ice cream, pastries).
+3. Multinomial logistic regression on nutrients (standardized).
+
+**Main model: LightGBM**, with class weights inversely proportional to class frequency, tuned by grouped cross-validation on the development set.
+
+**Feature sets (ablations)**
+- **A**: nutrients only.
+- **B1**: A + main food group (12 values).
+- **B2**: A + hybrid category (43 values).
+- Each with and without computed features (energy shares, ratios, `energy_gap`, flags).
+
+The key question is what nutrients add beyond the category: B2 is compared with baseline 2, and A with B1/B2.
+
+## 5. Random vs grouped split
+
+To measure how much a random split overstates performance (the method used by Arora et al.), the final LightGBM is also evaluated with a 5-fold **random** stratified split on the development set. The gap between random and grouped macro F1 estimates the leakage between variants of the same product. This comparison uses the development set only, so the test set remains untouched.
+
+## 6. Test segments reported separately
+
+The model is trained once on the whole development set and predicts the whole test set. Segments are filters applied to these test predictions afterwards: no product is removed and no model is retrained.
+
+- Products without a food group (`unknown`, 45% of clean products).
+- Each hybrid category with at least 200 labeled test records.
+- NOVA 2, with a **circularity check**: performance of A vs B1/B2 on NOVA 2, computed on all test records and on test records with at least one recognized ingredient. Open Food Facts assigns NOVA 2 from the category when ingredients are missing, so a category-based model could learn that rule rather than a nutrient signal.
+
+## 7. Leakage and circularity safeguards
+
+- **No ingredients or additives as features.** They are the inputs of the NOVA rules, so a model using them would reproduce the rules rather than test whether nutrients carry a signal of processing. They may only appear in a separate, clearly labeled comparison. The number of recognized ingredients is used only to define the test segments of section 6.
+- **No cleaning of the test set after the fact.** Products are not removed or relabeled because the model gets them wrong, even when the label looks wrong (label noise is about 1% and biased downward). Suspected label errors are documented separately (section 8), and test metrics are always reported on the full test set.
+
+## 8. After the test evaluation
+
+- Confident errors (predicted probability ≥ 0.9 for a class different from the label) are sampled and checked manually, to separate model errors from label errors. Given that errors lower NOVA (10 of 12 in the manual check), confident "NOVA 4 predicted, lower label" cases are checked first.
+- Findings feed step 7 (interpretation and trust) and step 8 (decisions for Open Food Facts).
+
+## Changes
+
+None yet.
