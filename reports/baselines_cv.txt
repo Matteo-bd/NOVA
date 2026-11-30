@@ -1,0 +1,73 @@
+Baselines - grouped cross-validation on the development set
+============================================================
+Development products: 237,444 (test set excluded, never used)
+Folds: StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) on group_id; sizes: 47,489, 47,489, 47,489, 47,489, 47,488
+Metrics on out-of-fold predictions; 95% CI = bootstrap on groups (1,000 draws).
+
+Model                  macro F1         95% CI  accuracy    MCC  log loss
+always_nova4              0.188    0.188-0.188     0.602  0.000     1.050
+category_majority         0.606    0.603-0.609     0.700  0.433     0.719
+logistic_regression       0.578    0.576-0.581     0.570  0.397     0.908
+
+--- always_nova4 ---
+Predicts NOVA 4 for every product (probabilities = class shares).
+Macro F1:  0.188  (95% CI 0.188-0.188; folds: 0.188, 0.188, 0.188, 0.188, 0.188)
+Accuracy:  0.602
+MCC:       0.000
+Log loss:  1.050
+Brier:     0.570
+
+NOVA     support   recall      F1
+1         30,871    0.000   0.000
+2         11,457    0.000   0.000
+3         52,104    0.000   0.000
+4        143,012    1.000   0.752
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1             0        0        0   30,871
+2             0        0        0   11,457
+3             0        0        0   52,104
+4             0        0        0  143,012
+
+--- category_majority ---
+Most frequent NOVA of the food category (43 values), learned on training folds.
+Macro F1:  0.606  (95% CI 0.603-0.609; folds: 0.610, 0.600, 0.610, 0.607, 0.602)
+Accuracy:  0.700
+MCC:       0.433
+Log loss:  0.719
+Brier:     0.421
+
+NOVA     support   recall      F1
+1         30,871    0.484   0.504
+2         11,457    0.592   0.713
+3         52,104    0.292   0.399
+4        143,012    0.904   0.807
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        14,952        0    1,596   14,323
+2           282    6,782       23    4,370
+3         7,557        0   15,222   29,325
+4         5,724      773    7,275  129,240
+
+--- logistic_regression ---
+Multinomial logistic regression, nutrients + computed features, median imputation, standardized, class_weight='balanced'.
+Macro F1:  0.578  (95% CI 0.576-0.581; folds: 0.576, 0.580, 0.579, 0.582, 0.575)
+Accuracy:  0.570
+MCC:       0.397
+Log loss:  0.908
+Brier:     0.530
+
+NOVA     support   recall      F1
+1         30,871    0.871   0.602
+2         11,457    0.898   0.643
+3         52,104    0.557   0.458
+4        143,012    0.483   0.610
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        26,901      520    1,534    1,916
+2           568   10,290      171      428
+3         9,810    1,044   29,040   12,210
+4        21,171    8,707   43,995   69,139
