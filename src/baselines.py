@@ -2,9 +2,12 @@
 
 Runs on the development set only (80%); the test set is never used.
 1. always_nova4: predicts the majority class (NOVA 4) for every product.
-2. category_majority: predicts the most frequent NOVA of the product's food
-   category (43 values), learned on the training folds only.
-3. logistic_regression: multinomial logistic regression on nutrients and
+2. food_group_majority: predicts the most frequent NOVA of the product's food
+   group (12 values), learned on the training folds only. Same category
+   information as ablation B1.
+3. category_majority: same with the hybrid food category (43 values). Same
+   category information as ablation B2: this is the key comparison.
+4. logistic_regression: multinomial logistic regression on nutrients and
    computed features (median imputation + standardization, in a Pipeline).
 
 Outputs: reports/baselines_cv.txt and data/predictions/oof_<model>.parquet.
@@ -71,10 +74,17 @@ MODELS = {
         ["energy_kcal"],  # ignored by the model, any column works
         "Predicts NOVA 4 for every product (probabilities = class shares).",
     ),
+    "food_group_majority": (
+        CategoryMajority(column="food_group"),
+        ["food_group"],
+        "Most frequent NOVA of the food group (12 values), learned on training folds. "
+        "Reference for ablation B1.",
+    ),
     "category_majority": (
         CategoryMajority(column="food_category"),
         ["food_category"],
-        "Most frequent NOVA of the food category (43 values), learned on training folds.",
+        "Most frequent NOVA of the food category (43 values), learned on training folds. "
+        "Reference for ablation B2 (key comparison).",
     ),
     "logistic_regression": (
         Pipeline([

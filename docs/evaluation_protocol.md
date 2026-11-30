@@ -78,4 +78,9 @@ The model is trained once on the whole development set and predicts the whole te
 
 ## Changes
 
-None yet.
+**2026-11-30 — clarifications and one added baseline.** Decided after running the baselines in cross-validation on the development set; the test set was not used.
+
+1. **Added baseline: most frequent NOVA of the main food group (12 values).** It holds the same category information as ablation B1, so B1 can be compared with it as B2 is compared with the hybrid-category baseline. It adds a comparison and changes none of the existing ones. It is evaluated on the test set at the end with the other declared models.
+2. **Logistic regression baseline: inputs and weights made explicit.** Inputs are the nutrients and the computed features (the inputs of ablation A with computed features). Missing values are imputed with the training-fold median, with missing-value indicators, then standardized. Class weights are inversely proportional to class frequency (`class_weight="balanced"`). Reason: same inputs and same class weighting as the main model, so that the comparison with LightGBM isolates the effect of the model. The baseline was run with these settings only; no other setting was tried.
+3. **Development folds made explicit:** `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` on `group_id`, with rows sorted by barcode before splitting so that the folds are reproducible (`src/cv.py`).
+4. **Correction of a figure in section 3:** among the 296,806 clean labeled products, NOVA 4 is 60%, not 57% (the share among all labeled French products before cleaning). NOVA 2 is 5%. The reasoning is unchanged.

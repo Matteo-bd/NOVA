@@ -6,6 +6,7 @@ Metrics on out-of-fold predictions; 95% CI = bootstrap on groups (1,000 draws).
 
 Model                  macro F1         95% CI  accuracy    MCC  log loss
 always_nova4              0.188    0.188-0.188     0.602  0.000     1.050
+food_group_majority       0.438    0.435-0.441     0.624  0.261     0.849
 category_majority         0.606    0.603-0.609     0.700  0.433     0.719
 logistic_regression       0.578    0.576-0.581     0.570  0.397     0.908
 
@@ -30,8 +31,29 @@ Confusion matrix (rows = true NOVA, columns = predicted NOVA)
 3             0        0        0   52,104
 4             0        0        0  143,012
 
+--- food_group_majority ---
+Most frequent NOVA of the food group (12 values), learned on training folds. Reference for ablation B1.
+Macro F1:  0.438  (95% CI 0.435-0.441; folds: 0.440, 0.439, 0.441, 0.438, 0.434)
+Accuracy:  0.624
+MCC:       0.261
+Log loss:  0.849
+Brier:     0.491
+
+NOVA     support   recall      F1
+1         30,871    0.190   0.260
+2         11,457    0.680   0.530
+3         52,104    0.124   0.199
+4        143,012    0.896   0.765
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         5,874      221    1,311   23,465
+2            40    7,787       14    3,616
+3         5,276    3,414    6,478   36,936
+4         3,190    6,491    5,197  128,134
+
 --- category_majority ---
-Most frequent NOVA of the food category (43 values), learned on training folds.
+Most frequent NOVA of the food category (43 values), learned on training folds. Reference for ablation B2 (key comparison).
 Macro F1:  0.606  (95% CI 0.603-0.609; folds: 0.610, 0.600, 0.610, 0.607, 0.602)
 Accuracy:  0.700
 MCC:       0.433
