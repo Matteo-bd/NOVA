@@ -5,6 +5,7 @@ pandas==3.1.1
 pyarrow==26.0.1
 
 # Modelling and evaluation
+lightgbm==4.7.0
 scikit-learn==1.9.1
 
 # Notebooks and figures

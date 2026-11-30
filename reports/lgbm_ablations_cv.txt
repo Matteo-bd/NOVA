@@ -1,0 +1,152 @@
+LightGBM ablations - grouped cross-validation on the development set
+=====================================================================
+Development products: 237,444 (test set excluded, never used)
+Model: LGBMClassifier, default hyperparameters (not tuned yet), class_weight='balanced', random_state=42
+Same folds as reports/baselines_cv.txt. Metrics on out-of-fold predictions;
+95% CI = bootstrap on groups (1,000 draws). Comparisons: paired bootstrap,
+X beats Y if the interval of the difference in macro F1 excludes 0.
+
+Model            features  macro F1         95% CI  accuracy    MCC  log loss
+lgbm_A_raw              9     0.742    0.739-0.744     0.747  0.599     0.604
+lgbm_A_full            16     0.749    0.747-0.752     0.755  0.609     0.589
+lgbm_B1_raw            10     0.780    0.778-0.782     0.773  0.634     0.550
+lgbm_B1_full           17     0.784    0.782-0.786     0.778  0.641     0.539
+lgbm_B2_raw            10     0.787    0.785-0.789     0.779  0.643     0.532
+lgbm_B2_full           17     0.791    0.789-0.793     0.784  0.651     0.523
+
+Paired comparisons (macro F1)
+X             Y                       X - Y            95% CI  verdict / question
+lgbm_B2_full  category_majority      +0.185  +0.182 to +0.188  X better / Do nutrients add to the hybrid category? (key)
+lgbm_B1_full  food_group_majority    +0.346  +0.343 to +0.349  X better / Do nutrients add to the food group?
+lgbm_A_full   logistic_regression    +0.171  +0.169 to +0.173  X better / Does LightGBM beat a linear model on nutrients?
+lgbm_B1_full  lgbm_A_full            +0.035  +0.033 to +0.036  X better / Does the food group add to nutrients?
+lgbm_B2_full  lgbm_A_full            +0.041  +0.040 to +0.043  X better / Does the hybrid category add to nutrients?
+lgbm_B2_full  lgbm_B1_full           +0.007  +0.006 to +0.008  X better / Fine vs broad category
+lgbm_A_full   lgbm_A_raw             +0.008  +0.007 to +0.009  X better / Do computed features help? (A)
+lgbm_B2_full  lgbm_B2_raw            +0.004  +0.003 to +0.005  X better / Do computed features help? (B2)
+
+--- lgbm_A_raw ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing
+Macro F1:  0.742  (95% CI 0.739-0.744; folds: 0.741, 0.741, 0.742, 0.745, 0.739)
+Accuracy:  0.747
+MCC:       0.599
+Log loss:  0.604
+Brier:     0.355
+
+NOVA     support   recall      F1
+1         30,871    0.908   0.777
+2         11,457    0.941   0.789
+3         52,104    0.664   0.604
+4        143,012    0.727   0.797
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        28,046      229    1,531    1,065
+2           239   10,778      131      309
+3         4,344      564   34,575   12,621
+4         8,665    4,300   26,115  103,932
+
+--- lgbm_A_full ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt
+Macro F1:  0.749  (95% CI 0.747-0.752; folds: 0.749, 0.747, 0.750, 0.754, 0.747)
+Accuracy:  0.755
+MCC:       0.609
+Log loss:  0.589
+Brier:     0.345
+
+NOVA     support   recall      F1
+1         30,871    0.909   0.784
+2         11,457    0.943   0.798
+3         52,104    0.669   0.611
+4        143,012    0.737   0.804
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        28,064      227    1,544    1,036
+2           221   10,808      141      287
+3         4,286      514   34,867   12,437
+4         8,119    4,084   25,386  105,423
+
+--- lgbm_B1_raw ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, food_group
+Macro F1:  0.780  (95% CI 0.778-0.782; folds: 0.780, 0.778, 0.781, 0.783, 0.778)
+Accuracy:  0.773
+MCC:       0.634
+Log loss:  0.550
+Brier:     0.325
+
+NOVA     support   recall      F1
+1         30,871    0.916   0.799
+2         11,457    0.970   0.874
+3         52,104    0.685   0.629
+4        143,012    0.759   0.819
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        28,291       94    1,399    1,087
+2            46   11,108       88      215
+3         3,820      350   35,675   12,259
+4         7,827    2,423   24,244  108,518
+
+--- lgbm_B1_full ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt, food_group
+Macro F1:  0.784  (95% CI 0.782-0.786; folds: 0.785, 0.783, 0.784, 0.785, 0.783)
+Accuracy:  0.778
+MCC:       0.641
+Log loss:  0.539
+Brier:     0.318
+
+NOVA     support   recall      F1
+1         30,871    0.917   0.803
+2         11,457    0.971   0.876
+3         52,104    0.691   0.635
+4        143,012    0.764   0.823
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        28,315       93    1,391    1,072
+2            42   11,124       85      206
+3         3,770      341   36,027   11,966
+4         7,511    2,394   23,906  109,201
+
+--- lgbm_B2_raw ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, food_category
+Macro F1:  0.787  (95% CI 0.785-0.789; folds: 0.788, 0.784, 0.790, 0.790, 0.783)
+Accuracy:  0.779
+MCC:       0.643
+Log loss:  0.532
+Brier:     0.315
+
+NOVA     support   recall      F1
+1         30,871    0.916   0.806
+2         11,457    0.972   0.881
+3         52,104    0.697   0.638
+4        143,012    0.763   0.822
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        28,280       86    1,387    1,118
+2            46   11,141       73      197
+3         3,488      285   36,330   12,001
+4         7,446    2,329   24,051  109,186
+
+--- lgbm_B2_full ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt, food_category
+Macro F1:  0.791  (95% CI 0.789-0.793; folds: 0.792, 0.786, 0.794, 0.794, 0.789)
+Accuracy:  0.784
+MCC:       0.651
+Log loss:  0.523
+Brier:     0.309
+
+NOVA     support   recall      F1
+1         30,871    0.918   0.809
+2         11,457    0.973   0.882
+3         52,104    0.706   0.645
+4        143,012    0.768   0.827
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        28,350       85    1,407    1,029
+2            44   11,148       69      196
+3         3,553      286   36,771   11,494
+4         7,244    2,292   23,666  109,810

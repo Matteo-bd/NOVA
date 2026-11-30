@@ -7,7 +7,8 @@ Implements sections 2 and 3 of docs/evaluation_protocol.md, so that every model
 - out-of-fold predictions: each development product is predicted once, by a
   model that never saw its group;
 - metrics: macro F1 (main), accuracy, MCC, per-class F1 and recall, confusion
-  matrix, log loss, Brier score, and a 95% bootstrap interval on groups.
+  matrix, log loss, Brier score, and a 95% bootstrap interval on groups;
+- paired comparison of two models (decision rule of section 3).
 
 The test set is never loaded here.
 """
@@ -130,25 +131,55 @@ def macro_f1_from_confusion(conf: np.ndarray) -> float:
     return float(f1.mean())
 
 
-def bootstrap_macro_f1(y, pred, groups, n_boot=N_BOOT, seed=SEED) -> np.ndarray:
+def _per_group_confusion(y, pred, g, n_groups) -> np.ndarray:
+    """One small confusion matrix per group, flattened to k*k cells."""
+    k = len(CLASSES)
+    cell = np.searchsorted(CLASSES, y) * k + np.searchsorted(CLASSES, pred)
+    per_group = np.zeros((n_groups, k * k))
+    np.add.at(per_group, (g, cell), 1)
+    return per_group
+
+
+def bootstrap_macro_f1(y, pred, groups, n_boot=N_BOOT, seed=SEED, pred_other=None) -> np.ndarray:
     """Macro F1 on n_boot resamples of groups (with replacement).
 
     Groups, not products, are resampled: variants of the same product are not
     independent, so resampling products would give intervals that are too narrow.
+
+    If pred_other is given, returns the paired difference
+    macro F1(pred) - macro F1(pred_other), computed on the SAME resamples
+    (paired bootstrap, section 3 of the protocol).
     """
     _, g = np.unique(np.asarray(groups), return_inverse=True)
     n_groups, k = g.max() + 1, len(CLASSES)
-    cell = (np.searchsorted(CLASSES, y) * k + np.searchsorted(CLASSES, pred))
-    # One small confusion matrix (flattened to k*k cells) per group.
-    per_group = np.zeros((n_groups, k * k))
-    np.add.at(per_group, (g, cell), 1)
+    conf_x = _per_group_confusion(y, pred, g, n_groups)
+    conf_y = None if pred_other is None else _per_group_confusion(y, pred_other, g, n_groups)
 
     rng = np.random.default_rng(seed)
     scores = np.empty(n_boot)
     for b in range(n_boot):
         weights = np.bincount(rng.integers(0, n_groups, n_groups), minlength=n_groups)
-        scores[b] = macro_f1_from_confusion((weights @ per_group).reshape(k, k))
+        scores[b] = macro_f1_from_confusion((weights @ conf_x).reshape(k, k))
+        if conf_y is not None:
+            scores[b] -= macro_f1_from_confusion((weights @ conf_y).reshape(k, k))
     return scores
+
+
+def compare(df: pd.DataFrame, proba_x: np.ndarray, proba_y: np.ndarray) -> dict:
+    """Paired comparison of two models on the same products (decision rule, section 3).
+
+    X beats Y if the 95% interval of the difference in macro F1 excludes 0.
+    """
+    y = df["nova_group"].to_numpy()
+    pred_x, pred_y = CLASSES[proba_x.argmax(axis=1)], CLASSES[proba_y.argmax(axis=1)]
+    diffs = bootstrap_macro_f1(y, pred_x, df["group_id"].to_numpy(), pred_other=pred_y)
+    lo, hi = np.percentile(diffs, [2.5, 97.5])
+    diff = (
+        macro_f1_from_confusion(confusion_matrix(y, pred_x, labels=CLASSES))
+        - macro_f1_from_confusion(confusion_matrix(y, pred_y, labels=CLASSES))
+    )
+    verdict = "X better" if lo > 0 else "Y better" if hi < 0 else "no significant difference"
+    return {"diff": diff, "ci": (float(lo), float(hi)), "verdict": verdict}
 
 
 def evaluate(df: pd.DataFrame, proba: np.ndarray, folds: np.ndarray) -> dict:
@@ -192,6 +223,19 @@ def save_oof(name: str, df: pd.DataFrame, proba: np.ndarray, folds: np.ndarray) 
     path = PRED_DIR / f"oof_{name}.parquet"
     out.to_parquet(path, index=False)
     return path
+
+
+def load_oof(name: str, df: pd.DataFrame) -> np.ndarray:
+    """Read saved out-of-fold probabilities, aligned on the rows of df (by barcode)."""
+    path = PRED_DIR / f"oof_{name}.parquet"
+    if not path.exists():
+        raise FileNotFoundError(f"{path.relative_to(ROOT)} not found: run the script that creates it first.")
+    oof = pd.read_parquet(path)
+    aligned = df[["code"]].merge(oof, on="code", how="left", validate="one_to_one")
+    cols = [f"p{c}" for c in CLASSES]
+    if aligned[cols].isna().any().any():
+        raise ValueError(f"oof_{name} does not cover all development products.")
+    return aligned[cols].to_numpy()
 
 
 def format_results(name: str, description: str, r: dict) -> str:
