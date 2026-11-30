@@ -1,10 +1,10 @@
 # NOVA Basket
 
-**How far can we trust nutrient-based predictions of food processing, and how can they help improve an open food database?**
+How far can we trust nutrient-based predictions of food processing, and how can they help improve an open food database?
 
 ## Context
 
-The NOVA classification ranks foods from 1 (unprocessed) to 4 (ultra-processed). Open Food Facts computes it from the ingredient list, but 93% of the clean French products without a NOVA group (~473k) have nutrition facts and no recognized ingredients: their processing level is unknown.
+The NOVA classification ranks foods from 1 (unprocessed) to 4 (ultra-processed). Open Food Facts computes it from the ingredient list. Among the 507,537 clean French products without a NOVA group, 93% (~473k) have nutrition facts but no recognized ingredients: their processing level is unknown.
 
 ## Related work
 
@@ -13,17 +13,17 @@ The NOVA classification ranks foods from 1 (unprocessed) to 4 (ultra-processed).
 
 ## What this project adds
 
-1. **Stricter evaluation**: grouped split by product (same name and brand) to prevent leakage between pack sizes, macro F1 and per-class errors instead of accuracy alone.
-2. **Trust in the predictions**: probability calibration, label noise analysis, and selection bias between labeled and unlabeled products.
-3. **Decisions**: a prioritized list of products for Open Food Facts contributors to complete, and a data quality report of suspicious entries.
-4. **Focus on France**: nutrients + food category, analysis by brand and retailer.
+- **Stricter evaluation**: grouped split by product (same name and brand) to prevent leakage between pack sizes, macro F1 and per-class errors instead of accuracy alone.
+- **Trust in the predictions**: probability calibration, label noise analysis, and selection bias between labeled and unlabeled products.
+- **Decisions**: a prioritized list of products for Open Food Facts contributors to complete, and a data quality report of suspicious entries.
+- **Focus on France**: nutrients + food category, analysis by brand and retailer.
 
 ## Data
 
-- **Open Food Facts** product database (Parquet export from Hugging Face), filtered to products sold in France.
-- **Open Prices** (to be added later).
+- Open Food Facts product database (Parquet export from Hugging Face), filtered to products sold in France.
+- Open Prices (to be added later).
 
-|                         | Products  | Share |
+| Products                | Count     | Share |
 | ----------------------- | --------- | ----- |
 | Products sold in France | 1,295,306 | 100%  |
 | with a NOVA group       | 343,991   | 27%   |
@@ -44,15 +44,15 @@ Classes are imbalanced (NOVA 4 is the majority), so models are evaluated with ma
 
 Rules were defined from a data quality audit (`notebooks/01_eda.ipynb`) and applied by `src/clean.py`:
 
-| Step                              | Products    |
-| --------------------------------- | ----------- |
-| Products sold in France           | 1,295,306   |
-| − obsolete or duplicated barcodes | 28          |
-| − missing mandatory nutrients     | 462,403     |
-| − physically impossible values    | 6,199       |
-| − inconsistent energy             | 22,333      |
-| **= clean products**              | **804,343** |
-| of which with a NOVA group        | 296,806     |
+| Step                              | Products  |
+| --------------------------------- | --------- |
+| Products sold in France           | 1,295,306 |
+| − obsolete or duplicated barcodes | 28        |
+| − missing mandatory nutrients     | 462,403   |
+| − physically impossible values    | 6,199     |
+| − inconsistent energy             | 22,333    |
+| = clean products                  | 804,343   |
+| of which with a NOVA group        | 296,806   |
 
 Fiber is not mandatory on EU labels: it is kept when available, with a `fiber_missing` flag.
 
@@ -62,9 +62,9 @@ Features are built by `src/features.py` and checked by `src/check_features.py` (
 
 **Food category.** A hybrid category (43 values) uses the Open Food Facts sub-group when it has at least 500 products, and the main food group (12 values) otherwise. Beverage sub-groups that encode an ingredient (sweetened, artificially sweetened, unsweetened) are collapsed into "beverages", since NOVA is computed from ingredients.
 
-**Energy shares are computed from macronutrients, not from declared energy.** The shares of energy from fat, carbohydrates and protein are divided by macronutrient energy (9 × fat + 4 × carbohydrates + 4 × protein). A first version divided by declared energy: 13,754 products (1.7%) had shares summing to more than 120%, mainly because of rounding on near-zero energies, polyols in sugar-free confectionery, labeling tolerances and a few data entry errors. Shares now always lie in [0, 1] and sum to 100%. No product was removed.
+**Energy shares** are computed from macronutrients, not from declared energy. The shares of energy from fat, carbohydrates and protein are divided by macronutrient energy (9 × fat + 4 × carbohydrates + 4 × protein). A first version divided by declared energy: 13,754 products (1.7%) had shares summing to more than 120%, mainly because of rounding on near-zero energies, polyols in sugar-free confectionery, labeling tolerances and a few data entry errors. Shares now always lie in [0, 1] and sum to 100%. No product was removed.
 
-**Energy gap.** `energy_gap` = (declared energy − macronutrient energy) / macronutrient energy, left empty when macronutrient energy is below 10 kcal. It is positive for alcohol and fiber, negative for polyols, and its extreme values flag suspicious entries for the data quality report.
+**Energy gap.** `energy_gap = (declared energy − macronutrient energy) / macronutrient energy`, left empty when macronutrient energy is below 10 kcal. It is positive for alcohol and fiber, negative for polyols, and its extreme values flag suspicious entries for the data quality report.
 
 **Other features.** Ratios between nutrients, a `no_salt` flag and the `fiber_missing` flag.
 
@@ -75,11 +75,24 @@ Features are built by `src/features.py` and checked by `src/check_features.py` (
 NOVA labels in Open Food Facts are computed from ingredient lists, which can be incomplete or badly OCR'd. To measure how much this matters, products were grouped by normalized name and brand (`group_id`), and groups whose labeled records disagree were inspected.
 
 - 9.8% of multi-record groups disagree on NOVA, but a manual check of 40 stratified groups shows that most conflicts (60%) are genuine product variants.
-- Estimated visible label noise: **about 1% of records in multi-record groups** (95% bootstrap interval 0.5–1.5%), weighted by conflict type. This is a lower bound: isolated records (85% of labeled products) cannot be checked this way.
+- Estimated visible label noise: about 1% of records in multi-record groups (95% bootstrap interval 0.5–1.5%), weighted by conflict type. This is a lower bound: isolated records (85% of labeled products) cannot be checked this way.
 - Errors mostly lower NOVA (10 of 12): missing ingredients hide the markers of ultra-processing.
 - OFF assigns NOVA 2 from the category when ingredients are missing, so category-based models are compared with nutrient-only models on that class to detect circularity.
 
 Details: `notebooks/02_label_noise.ipynb`, `reports/label_check_verdicts.csv`.
+
+## Evaluation protocol
+
+The full protocol (`docs/evaluation_protocol.md`) was written and committed before any model training.
+
+The test set is 20% of the labeled products, built by `src/split.py` with `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` on `group_id`, stratified by NOVA (first fold). No product group appears on both sides. The test barcodes are versioned in `data/splits/test_codes.csv`, so the test set is fixed and public before any result; it is evaluated only once. Summary: `reports/split_summary.txt`.
+
+| Set                            | Products | Groups  |
+| ------------------------------ | -------- | ------- |
+| Development (cross-validation) | 237,444  | 215,558 |
+| Test (held out)                | 59,362   | 53,890  |
+
+NOVA shares are identical in both sets: 13.0% / 4.8% / 21.9% / 60.2% for NOVA 1 / 2 / 3 / 4.
 
 ## Limitations
 
@@ -97,20 +110,37 @@ Details: `notebooks/02_label_noise.ipynb`, `reports/label_check_verdicts.csv`.
 - `src/clean.py`: applies the cleaning rules
 - `src/features.py`: builds the features and `group_id`
 - `src/check_features.py`: checks feature ranges and labeled products by category
+- `src/split.py`: builds the fixed, grouped and stratified test set
 - `notebooks/01_eda.ipynb`: exploratory analysis and cleaning decisions
 - `notebooks/02_label_noise.ipynb`: label conflicts, manual check and noise estimate
 - `docs/evaluation_protocol.md`: evaluation protocol, written before any model training
-- `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check sample and verdicts)
-- `data/`: raw and processed data (not versioned, rebuilt by the scripts)
+- `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check sample and verdicts, split summary)
+- `data/`: raw and processed data (not versioned, rebuilt by the scripts), except `data/splits/test_codes.csv`, which is versioned
+- `requirements.txt`: Python dependencies
 
 ## How to reproduce
 
+Requires Python 3.14. On Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
 ```
-pip install duckdb pandas pyarrow huggingface_hub
+
+On macOS or Linux, activate the environment with `source .venv/bin/activate` instead.
+
+Then run, from the repository root:
+
+```powershell
 python src/download.py
 python src/ingest.py
 python src/clean.py
 python src/features.py
 python src/check_features.py
+python src/split.py
 
 ```
+
+`src/split.py` checks its result against the versioned `data/splits/test_codes.csv` and stops if the test set would change.
