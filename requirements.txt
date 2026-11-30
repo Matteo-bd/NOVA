@@ -1,0 +1,12 @@
+# Data access and processing
+duckdb==2.0.0
+huggingface_hub==2.4.0
+pandas==3.1.1
+pyarrow==26.0.1
+
+# Modelling and evaluation
+scikit-learn==1.9.1
+
+# Notebooks and figures
+ipykernel==7.4.0
+matplotlib==3.11.2
