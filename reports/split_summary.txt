@@ -1,0 +1,23 @@
+Test split summary
+==================
+Source: data/processed/features.parquet
+Method: StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) on group_id, stratified by nova_group; fold 0 = test.
+Rows sorted by barcode before splitting (deterministic).
+
+Labelled products: 296,806
+Development set:   237,444 (80.0%)
+Test set:          59,362 (20.0%)
+
+Groups (group_id): 269,448
+  in development:  215,558
+  in test:         53,890
+  shared:          0 (checked)
+
+NOVA distribution
+NOVA       dev n    dev %    test n   test %
+1         30,871    13.0%     7,718    13.0%
+2         11,457     4.8%     2,864     4.8%
+3         52,104    21.9%    13,026    21.9%
+4        143,012    60.2%    35,754    60.2%
+
+Column ingredients_n in features.parquet (needed for the NOVA 2 circularity check, never a model feature): yes
