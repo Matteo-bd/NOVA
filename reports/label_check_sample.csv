@@ -1,16 +1,16 @@
 ﻿conflict;group_id;code;product_name;nova_group;ingredients_n;additives_n;url
 1 vs 3;ail | carrefour;3560070761272;Ail;1;1;0;https://fr.openfoodfacts.org/product/3560070761272
 1 vs 3;ail | carrefour;3560070492435;Ail;3;3;0;https://fr.openfoodfacts.org/product/3560070492435
-1 vs 3;choux de bruxelles | auchan;3596710532551;Choux de Bruxelles;1;1;0;https://fr.openfoodfacts.org/product/3596710532551
-1 vs 3;choux de bruxelles | auchan;3596710431717;Choux de Bruxelles;1;1;0;https://fr.openfoodfacts.org/product/3596710431717
 1 vs 3;choux de bruxelles | auchan;3254560112797;Choux de bruxelles;1;1;0;https://fr.openfoodfacts.org/product/3254560112797
-1 vs 3;choux de bruxelles | auchan;3596710545407;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710545407
-1 vs 3;choux de bruxelles | auchan;3596710545209;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710545209
+1 vs 3;choux de bruxelles | auchan;3596710431717;Choux de Bruxelles;1;1;0;https://fr.openfoodfacts.org/product/3596710431717
+1 vs 3;choux de bruxelles | auchan;3596710532551;Choux de Bruxelles;1;1;0;https://fr.openfoodfacts.org/product/3596710532551
 1 vs 3;choux de bruxelles | auchan;3254560683624;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3254560683624
-1 vs 3;choux de bruxelles | auchan;3596710559688;Choux de bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710559688
-1 vs 3;choux de bruxelles | auchan;3596710559671;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710559671
-1 vs 3;choux de bruxelles | auchan;3596710515479;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710515479
 1 vs 3;choux de bruxelles | auchan;3596710479825;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710479825
+1 vs 3;choux de bruxelles | auchan;3596710515479;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710515479
+1 vs 3;choux de bruxelles | auchan;3596710545209;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710545209
+1 vs 3;choux de bruxelles | auchan;3596710545407;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710545407
+1 vs 3;choux de bruxelles | auchan;3596710559671;Choux de Bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710559671
+1 vs 3;choux de bruxelles | auchan;3596710559688;Choux de bruxelles;3;3;0;https://fr.openfoodfacts.org/product/3596710559688
 1 vs 3;haricots verts extra fins | saint eloi;3250390022954;Haricots verts extra-fins;1;1;0;https://fr.openfoodfacts.org/product/3250390022954
 1 vs 3;haricots verts extra fins | saint eloi;3250391253432;Haricots verts extra fins;3;4;0;https://fr.openfoodfacts.org/product/3250391253432
 1 vs 3;lait ecreme en poudre | regilait;0044644232700;Lait écrémé en poudre;1;2;0;https://fr.openfoodfacts.org/product/0044644232700
@@ -25,9 +25,9 @@
 1 vs 3;riz complet | uncle ben s;3487400001955;Riz complet;3;3;0;https://fr.openfoodfacts.org/product/3487400001955
 1 vs 3;saumon fume eleve en ecosse | casino;3222471349755;Saumon fumé élevé en Ecosse;1;3;0;https://fr.openfoodfacts.org/product/3222471349755
 1 vs 3;saumon fume eleve en ecosse | casino;3222476099303;Saumon fumé élevé en Ecosse;3;4;0;https://fr.openfoodfacts.org/product/3222476099303
-1 vs 3;spaghetti | marque repere;3564700674079;Spaghetti;1;1;0;https://fr.openfoodfacts.org/product/3564700674079
-1 vs 3;spaghetti | marque repere;3564700009864;Spaghetti;1;2;0;https://fr.openfoodfacts.org/product/3564700009864
 1 vs 3;spaghetti | marque repere;3564700009796;Spaghetti;1;2;0;https://fr.openfoodfacts.org/product/3564700009796
+1 vs 3;spaghetti | marque repere;3564700009864;Spaghetti;1;2;0;https://fr.openfoodfacts.org/product/3564700009864
+1 vs 3;spaghetti | marque repere;3564700674079;Spaghetti;1;1;0;https://fr.openfoodfacts.org/product/3564700674079
 1 vs 3;spaghetti | marque repere;3564700371787;Spaghetti;3;4;0;https://fr.openfoodfacts.org/product/3564700371787
 1 vs 3;yaourt brasse nature | monbertille;3701002403758;Yaourt brassé nature;1;2;0;https://fr.openfoodfacts.org/product/3701002403758
 1 vs 3;yaourt brasse nature | monbertille;3701002401693;Yaourt brasse nature;3;3;0;https://fr.openfoodfacts.org/product/3701002401693
@@ -35,12 +35,12 @@
 1 vs 4;baguette | u;2000000229966;Baguette;4;9;1;https://fr.openfoodfacts.org/product/2000000229966
 1 vs 4;compote de pomme | andros;3608580867968;Compote de pomme;1;2;0;https://fr.openfoodfacts.org/product/3608580867968
 1 vs 4;compote de pomme | andros;3608580038092;Compote de pomme;4;6;1;https://fr.openfoodfacts.org/product/3608580038092
-1 vs 4;compote pomme fraise | andros;3608580921646;Compote pomme fraise;1;5;0;https://fr.openfoodfacts.org/product/3608580921646
 1 vs 4;compote pomme fraise | andros;3608580038658;Compote pomme fraise;1;6;1;https://fr.openfoodfacts.org/product/3608580038658
+1 vs 4;compote pomme fraise | andros;3608580921646;Compote pomme fraise;1;5;0;https://fr.openfoodfacts.org/product/3608580921646
 1 vs 4;compote pomme fraise | andros;3608580905158;Compote pomme fraise;3;5;0;https://fr.openfoodfacts.org/product/3608580905158
-1 vs 4;compote pomme fraise | andros;3608580773207;Compote pomme fraise;4;9;0;https://fr.openfoodfacts.org/product/3608580773207
-1 vs 4;compote pomme fraise | andros;3608580772446;Compote Pomme-fraise;4;8;1;https://fr.openfoodfacts.org/product/3608580772446
 1 vs 4;compote pomme fraise | andros;3608580038054;Compote pomme fraise;4;7;1;https://fr.openfoodfacts.org/product/3608580038054
+1 vs 4;compote pomme fraise | andros;3608580772446;Compote Pomme-fraise;4;8;1;https://fr.openfoodfacts.org/product/3608580772446
+1 vs 4;compote pomme fraise | andros;3608580773207;Compote pomme fraise;4;9;0;https://fr.openfoodfacts.org/product/3608580773207
 1 vs 4;dattes deglet nour | maitre prunille;3180840010715;Dattes deglet nour;1;1;0;https://fr.openfoodfacts.org/product/3180840010715
 1 vs 4;dattes deglet nour | maitre prunille;3502490171767;Dattes, Deglet Nour,;4;7;1;https://fr.openfoodfacts.org/product/3502490171767
 1 vs 4;escalope de dinde a la milanaise | le gaulois;0217217038904;Escalope de dinde à la milanaise;1;1;0;https://fr.openfoodfacts.org/product/0217217038904
@@ -48,16 +48,16 @@
 1 vs 4;flageolets verts | marque repere;3564700847091;Flageolets verts;1;1;0;https://fr.openfoodfacts.org/product/3564700847091
 1 vs 4;flageolets verts | marque repere;3564700004678;Flageolets verts;4;5;1;https://fr.openfoodfacts.org/product/3564700004678
 1 vs 4;l extra tendre de poulet | le gaulois;2276746054715;L'Extra Tendre de Poulet;1;2;0;https://fr.openfoodfacts.org/product/2276746054715
+1 vs 4;l extra tendre de poulet | le gaulois;2276746039231;L'extra tendre de poulet;4;7;0;https://fr.openfoodfacts.org/product/2276746039231
 1 vs 4;l extra tendre de poulet | le gaulois;2276746041333;L'extra Tendre de Poulet;4;7;0;https://fr.openfoodfacts.org/product/2276746041333
-1 vs 4;l extra tendre de poulet | le gaulois;2276746047236;L'extra tendre de poulet;4;7;0;https://fr.openfoodfacts.org/product/2276746047236
 1 vs 4;l extra tendre de poulet | le gaulois;2276746043030;L'extra Tendre de Poulet;4;6;0;https://fr.openfoodfacts.org/product/2276746043030
 1 vs 4;l extra tendre de poulet | le gaulois;2276746044808;L'Extra Tendre de Poulet;4;7;0;https://fr.openfoodfacts.org/product/2276746044808
-1 vs 4;l extra tendre de poulet | le gaulois;2276746039231;L'extra tendre de poulet;4;7;0;https://fr.openfoodfacts.org/product/2276746039231
+1 vs 4;l extra tendre de poulet | le gaulois;2276746047236;L'extra tendre de poulet;4;7;0;https://fr.openfoodfacts.org/product/2276746047236
 1 vs 4;lait de coco | autour du riz;3760275575234;Lait de coco;1;2;0;https://fr.openfoodfacts.org/product/3760275575234
 1 vs 4;lait de coco | autour du riz;3760275571090;Lait de coco;4;4;1;https://fr.openfoodfacts.org/product/3760275571090
+1 vs 4;lait de coco | ayam;0073755603888;Lait de coco;1;3;0;https://fr.openfoodfacts.org/product/0073755603888
 1 vs 4;lait de coco | ayam;9311627603729;Lait de coco;1;3;0;https://fr.openfoodfacts.org/product/9311627603729
 1 vs 4;lait de coco | ayam;9556041132794;lait de coco;1;2;0;https://fr.openfoodfacts.org/product/9556041132794
-1 vs 4;lait de coco | ayam;0073755603888;Lait de coco;1;3;0;https://fr.openfoodfacts.org/product/0073755603888
 1 vs 4;lait de coco | ayam;7672518658573;Lait de coco;4;6;2;https://fr.openfoodfacts.org/product/7672518658573
 1 vs 4;lait de coco | ayam;9556041131773;Lait de coco;4;5;1;https://fr.openfoodfacts.org/product/9556041131773
 1 vs 4;pom potes compotes bio multivarietes 36x90g format familial | bio;3021762436125;POM'POTES Compotes BIO Multivariétés 36x90g Format Familial;1;24;1;https://fr.openfoodfacts.org/product/3021762436125
@@ -66,8 +66,8 @@
 3 vs 4;5 korn musli | kellogg s;5053827136082;5 Korn Müsli;4;34;1;https://fr.openfoodfacts.org/product/5053827136082
 3 vs 4;crepes moelleuses | dessaint traiteur;3663219003582;Crêpes moelleuses;3;9;1;https://fr.openfoodfacts.org/product/3663219003582
 3 vs 4;crepes moelleuses | dessaint traiteur;3663219002110;Crêpes Moelleuses;4;11;3;https://fr.openfoodfacts.org/product/3663219002110
-3 vs 4;crevettes | grand frais;3760283213302;Crevettes;3;2;0;https://fr.openfoodfacts.org/product/3760283213302
 3 vs 4;crevettes | grand frais;3574300033879;Crevettes;3;2;0;https://fr.openfoodfacts.org/product/3574300033879
+3 vs 4;crevettes | grand frais;3760283213302;Crevettes;3;2;0;https://fr.openfoodfacts.org/product/3760283213302
 3 vs 4;crevettes | grand frais;8710319513659;Crevettes;4;6;3;https://fr.openfoodfacts.org/product/8710319513659
 3 vs 4;gateau sprits au beurre paquet de 400g | u;325622543302500;Gâteau Sprits au beurre paquet de 400g;3;9;2;https://fr.openfoodfacts.org/product/325622543302500
 3 vs 4;gateau sprits au beurre paquet de 400g | u;3256225433025;Gâteau Sprits au beurre paquet de 400g;4;11;3;https://fr.openfoodfacts.org/product/3256225433025
@@ -76,25 +76,25 @@
 3 vs 4;krisprolls | krisprolls;7311070362657;Krisprolls;3;8;0;https://fr.openfoodfacts.org/product/7311070362657
 3 vs 4;krisprolls | krisprolls;7311070362664;Krisprolls;4;8;0;https://fr.openfoodfacts.org/product/7311070362664
 3 vs 4;le bon paris 25 de sel | herta;7613036116244;Le bon Paris -25% de sel;3;22;1;https://fr.openfoodfacts.org/product/7613036116244
+3 vs 4;le bon paris 25 de sel | herta;3154230809487;Le Bon Paris -25% de sel;4;20;2;https://fr.openfoodfacts.org/product/3154230809487
+3 vs 4;le bon paris 25 de sel | herta;3154230810544;Le Bon Paris (-25% de sel);4;18;1;https://fr.openfoodfacts.org/product/3154230810544
 3 vs 4;le bon paris 25 de sel | herta;7613035336193;Le Bon Paris -25% de Sel;4;21;2;https://fr.openfoodfacts.org/product/7613035336193
 3 vs 4;le bon paris 25 de sel | herta;7613035336223;Le Bon Paris (-25% de sel);4;21;2;https://fr.openfoodfacts.org/product/7613035336223
 3 vs 4;le bon paris 25 de sel | herta;7613036024419;Le bon Paris -25% de sel;4;20;2;https://fr.openfoodfacts.org/product/7613036024419
-3 vs 4;le bon paris 25 de sel | herta;3154230810544;Le Bon Paris (-25% de sel);4;18;1;https://fr.openfoodfacts.org/product/3154230810544
-3 vs 4;le bon paris 25 de sel | herta;3154230809487;Le Bon Paris -25% de sel;4;20;2;https://fr.openfoodfacts.org/product/3154230809487
 3 vs 4;lentilles cuisinees | u;3256221409383;Lentilles cuisinées;3;8;0;https://fr.openfoodfacts.org/product/3256221409383
 3 vs 4;lentilles cuisinees | u;3256221667813;Lentilles cuisinées;4;11;0;https://fr.openfoodfacts.org/product/3256221667813
 3 vs 4;lentilles cuisinees | u;3256221667820;Lentilles cuisinées;4;10;0;https://fr.openfoodfacts.org/product/3256221667820
-3 vs 4;mix apero | marque repere;3564706713468;Mix'apéro;3;7;0;https://fr.openfoodfacts.org/product/3564706713468
-3 vs 4;mix apero | marque repere;3564706503151;Mix apero;3;6;0;https://fr.openfoodfacts.org/product/3564706503151
 3 vs 4;mix apero | marque repere;3564700662694;Mix'apéro;3;9;2;https://fr.openfoodfacts.org/product/3564700662694
+3 vs 4;mix apero | marque repere;3564706503151;Mix apero;3;6;0;https://fr.openfoodfacts.org/product/3564706503151
+3 vs 4;mix apero | marque repere;3564706713468;Mix'apéro;3;7;0;https://fr.openfoodfacts.org/product/3564706713468
 3 vs 4;mix apero | marque repere;3564700647790;Mix'apero;4;11;2;https://fr.openfoodfacts.org/product/3564700647790
 3 vs 4;muesli croustillant chocolat amandes | biocoop;3760121217813;Muesli croustillant Chocolat & Amandes;3;17;0;https://fr.openfoodfacts.org/product/3760121217813
 3 vs 4;muesli croustillant chocolat amandes | biocoop;3421557108037;Muesli croustillant Chocolat & Amandes;4;33;1;https://fr.openfoodfacts.org/product/3421557108037
 3 vs 4;peches demi fruits | carrefour;3560071245382;Pêches demi-fruits;3;5;1;https://fr.openfoodfacts.org/product/3560071245382
 3 vs 4;peches demi fruits | carrefour;3560070970704;Pêches demi-fruits;4;7;3;https://fr.openfoodfacts.org/product/3560070970704
-3 vs 4;preparation pour sandwich | la belle iloise;3660088161207;Préparation pour sandwich;3;16;0;https://fr.openfoodfacts.org/product/3660088161207
 3 vs 4;preparation pour sandwich | la belle iloise;3660088146037;Préparation pour sandwich;3;14;0;https://fr.openfoodfacts.org/product/3660088146037
 3 vs 4;preparation pour sandwich | la belle iloise;3660088161078;Préparation pour sandwich;3;17;0;https://fr.openfoodfacts.org/product/3660088161078
+3 vs 4;preparation pour sandwich | la belle iloise;3660088161207;Préparation pour sandwich;3;16;0;https://fr.openfoodfacts.org/product/3660088161207
 3 vs 4;preparation pour sandwich | la belle iloise;3660088134515;Préparation pour sandwich;4;80;2;https://fr.openfoodfacts.org/product/3660088134515
 3 vs 4;quenelles de brochet | royans;3357440401056;Quenelles de brochet;3;7;0;https://fr.openfoodfacts.org/product/3357440401056
 3 vs 4;quenelles de brochet | royans;3266140057763;Quenelles de brochet;4;9;1;https://fr.openfoodfacts.org/product/3266140057763
@@ -104,8 +104,8 @@
 3 vs 4;yaourt artisanal vanille | ekia;3760206160126;Yaourt artisanal vanille;3;5;0;https://fr.openfoodfacts.org/product/3760206160126
 3 vs 4;yaourt artisanal vanille | ekia;3760206160706;Yaourt artisanal vanille;4;5;0;https://fr.openfoodfacts.org/product/3760206160706
 with NOVA 2;il pesto di pra | il pesto di pra;8032649300083;Il pesto di pra;2;20;2;https://fr.openfoodfacts.org/product/8032649300083
-with NOVA 2;il pesto di pra | il pesto di pra;8032649301509;Il pesto di Pra';3;19;2;https://fr.openfoodfacts.org/product/8032649301509
 with NOVA 2;il pesto di pra | il pesto di pra;8032649300014;Il pesto di pra;3;20;1;https://fr.openfoodfacts.org/product/8032649300014
+with NOVA 2;il pesto di pra | il pesto di pra;8032649301509;Il pesto di Pra';3;19;2;https://fr.openfoodfacts.org/product/8032649301509
 with NOVA 2;melfor l original | melfor;3182384066012;Melfor l'original;2;;;https://fr.openfoodfacts.org/product/3182384066012
 with NOVA 2;melfor l original | melfor;3182384811012;Melfor l'original;4;11;1;https://fr.openfoodfacts.org/product/3182384811012
 with NOVA 2;mycryo | cacao barry;3073419310128;Mycryo;2;1;0;https://fr.openfoodfacts.org/product/3073419310128
@@ -113,6 +113,6 @@ with NOVA 2;mycryo | cacao barry;3073415310955;Mycryo;3;1;0;https://fr.openfoodf
 with NOVA 2;philadelphia | mondelez;7622201446048;Philadelphia;2;;;https://fr.openfoodfacts.org/product/7622201446048
 with NOVA 2;philadelphia | mondelez;7622210440914;Philadelphia;4;6;2;https://fr.openfoodfacts.org/product/7622210440914
 with NOVA 2;philadelphia | mondelez;7622210696700;Philadelphia;4;10;2;https://fr.openfoodfacts.org/product/7622210696700
-with NOVA 2;vinaigre balsamique de modene | ponti;8001010102724;Vinaigre balsamique de modene;2;2;0;https://fr.openfoodfacts.org/product/8001010102724
 with NOVA 2;vinaigre balsamique de modene | ponti;8001010006558;Vinaigre balsamique de Modène;2;2;0;https://fr.openfoodfacts.org/product/8001010006558
+with NOVA 2;vinaigre balsamique de modene | ponti;8001010102724;Vinaigre balsamique de modene;2;2;0;https://fr.openfoodfacts.org/product/8001010102724
 with NOVA 2;vinaigre balsamique de modene | ponti;8001010006213;Vinaigre balsamique de Modène;4;4;1;https://fr.openfoodfacts.org/product/8001010006213
