@@ -5,12 +5,14 @@ Feature set: B2_full (nutrients + computed features + hybrid category)
 class_weight='balanced', random_state=42; same folds as the other reports.
 
 setting                                              macro F1   folds min-max  log loss  minutes
-trees=400  lr=0.05  leaves=127  min_leaf=20            0.8301     0.829-0.833     0.436      3.0  <- best
-trees=400  lr=0.05  leaves=127  min_leaf=100           0.8296     0.828-0.832     0.436      3.3
+trees=400  lr=0.05  leaves=511  min_leaf=20            0.8463     0.843-0.850     0.410      7.9  <- best
+trees=400  lr=0.05  leaves=255  min_leaf=20            0.8403     0.838-0.844     0.414      4.7
+trees=400  lr=0.05  leaves=127  min_leaf=20            0.8301     0.829-0.833     0.436      3.2
+trees=400  lr=0.05  leaves=127  min_leaf=100           0.8296     0.828-0.832     0.436      3.5
 trees=400  lr=0.05  leaves=63   min_leaf=20            0.8185     0.817-0.820     0.463      2.1
-trees=400  lr=0.05  leaves=63   min_leaf=100           0.8180     0.817-0.821     0.463      2.1
+trees=400  lr=0.05  leaves=63   min_leaf=100           0.8180     0.817-0.821     0.463      2.4
 trees=400  lr=0.05  leaves=31   min_leaf=20            0.8054     0.803-0.807     0.493      1.6
 trees=400  lr=0.05  leaves=31   min_leaf=100           0.8048     0.803-0.807     0.493      1.6
 trees=100  lr=0.1   leaves=31   min_leaf=20            0.7909     0.786-0.794     0.523      0.4  (default)
 
-Best vs default (paired bootstrap on groups): +0.0391 (95% CI +0.0378 to +0.0404) -> X better
+Best vs default (paired bootstrap on groups): +0.0554 (95% CI +0.0538 to +0.0570) -> X better

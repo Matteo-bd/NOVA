@@ -5,8 +5,8 @@ Tuned on the main feature set, B2_full (nutrients + computed features + hybrid
 category); the chosen settings are then reused for every ablation, so that
 ablations differ only by their features.
 
-A small grid (7 settings, 35 models) is tried, to limit the risk of choosing a
-setting that is only lucky on these folds. The best setting is compared with
+A small grid (9 settings, 45 models) is tried, to limit the risk of choosing a
+setting that is only lucky on these folds. Every setting tried is reported. The best setting is compared with
 the default one using the paired bootstrap of the protocol.
 
 Outputs: reports/lgbm_tuning_cv.txt and reports/lgbm_best_params.json.
@@ -41,6 +41,14 @@ for num_leaves in [31, 63, 127]:
             "n_estimators": 400, "learning_rate": 0.05,
             "num_leaves": num_leaves, "min_child_samples": min_child_samples,
         })
+# Extension (2026-12-01): the first run's best setting was at the edge of the grid
+# (127 leaves, score still rising), so the grid is extended to check where it levels off.
+# min_child_samples barely mattered (20 vs 100: < 0.001), so only 20 is tried here.
+for num_leaves in [255, 511]:
+    GRID.append({
+        "n_estimators": 400, "learning_rate": 0.05,
+        "num_leaves": num_leaves, "min_child_samples": 20,
+    })
 
 
 def make_model(params: dict) -> LGBMClassifier:
