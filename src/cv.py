@@ -225,6 +225,30 @@ def save_oof(name: str, df: pd.DataFrame, proba: np.ndarray, folds: np.ndarray) 
     return path
 
 
+TWIN_COLUMNS = [c for c in NUTRIENTS if c != "fiber_missing"]  # the 8 nutrients
+
+
+def twin_in_other_fold(df: pd.DataFrame, folds: np.ndarray) -> np.ndarray:
+    """True if another product with exactly the same nutrition table is in another fold.
+
+    Such a product was in the training data when this one was predicted, so the
+    model could recognize the table instead of generalizing (see
+    src/check_twins.py and reports/nutrient_twins.txt). Same definition as there:
+    the 8 nutrients rounded to 2 decimals, missing fiber counting as a value.
+    """
+    table = pd.Series(pd.util.hash_pandas_object(df[TWIN_COLUMNS].round(2), index=False).to_numpy())
+    n_table = table.map(table.value_counts())
+    n_same_fold = pd.DataFrame({"t": table, "f": folds}).groupby(["t", "f"])["t"].transform("size")
+    return (n_table - n_same_fold > 0).to_numpy()
+
+
+def segment_macro_f1(df: pd.DataFrame, proba: np.ndarray, mask: np.ndarray) -> float:
+    """Macro F1 on a subset of products (a filter on predictions, nothing is retrained)."""
+    y = df["nova_group"].to_numpy()[mask]
+    pred = CLASSES[proba[mask].argmax(axis=1)]
+    return macro_f1_from_confusion(confusion_matrix(y, pred, labels=CLASSES))
+
+
 def load_oof(name: str, df: pd.DataFrame) -> np.ndarray:
     """Read saved out-of-fold probabilities, aligned on the rows of df (by barcode)."""
     path = PRED_DIR / f"oof_{name}.parquet"

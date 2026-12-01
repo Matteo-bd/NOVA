@@ -1,152 +1,292 @@
 LightGBM ablations - grouped cross-validation on the development set
 =====================================================================
 Development products: 237,444 (test set excluded, never used)
-Model: LGBMClassifier, default hyperparameters (not tuned yet), class_weight='balanced', random_state=42
+Model: LGBMClassifier, tuned hyperparameters {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 511, 'min_child_samples': 20},
+class_weight='balanced', random_state=42
 Same folds as reports/baselines_cv.txt. Metrics on out-of-fold predictions;
 95% CI = bootstrap on groups (1,000 draws). Comparisons: paired bootstrap,
 X beats Y if the interval of the difference in macro F1 excludes 0.
 
 Model            features  macro F1         95% CI  accuracy    MCC  log loss
-lgbm_A_raw              9     0.742    0.739-0.744     0.747  0.599     0.604
-lgbm_A_full            16     0.749    0.747-0.752     0.755  0.609     0.589
-lgbm_B1_raw            10     0.780    0.778-0.782     0.773  0.634     0.550
-lgbm_B1_full           17     0.784    0.782-0.786     0.778  0.641     0.539
-lgbm_B2_raw            10     0.787    0.785-0.789     0.779  0.643     0.532
-lgbm_B2_full           17     0.791    0.789-0.793     0.784  0.651     0.523
+lgbm_A_raw              9     0.819    0.817-0.821     0.826  0.701     0.464
+lgbm_A_full            16     0.825    0.823-0.827     0.833  0.710     0.453
+lgbm_B1_raw            10     0.839    0.837-0.841     0.840  0.724     0.428
+lgbm_B1_full           17     0.843    0.841-0.845     0.845  0.730     0.420
+lgbm_B2_raw            10     0.843    0.841-0.844     0.843  0.729     0.418
+lgbm_B2_full           17     0.846    0.845-0.848     0.849  0.736     0.410
 
 Paired comparisons (macro F1)
 X             Y                       X - Y            95% CI  verdict / question
-lgbm_B2_full  category_majority      +0.185  +0.182 to +0.188  X better / Do nutrients add to the hybrid category? (key)
-lgbm_B1_full  food_group_majority    +0.346  +0.343 to +0.349  X better / Do nutrients add to the food group?
-lgbm_A_full   logistic_regression    +0.171  +0.169 to +0.173  X better / Does LightGBM beat a linear model on nutrients?
-lgbm_B1_full  lgbm_A_full            +0.035  +0.033 to +0.036  X better / Does the food group add to nutrients?
-lgbm_B2_full  lgbm_A_full            +0.041  +0.040 to +0.043  X better / Does the hybrid category add to nutrients?
-lgbm_B2_full  lgbm_B1_full           +0.007  +0.006 to +0.008  X better / Fine vs broad category
-lgbm_A_full   lgbm_A_raw             +0.008  +0.007 to +0.009  X better / Do computed features help? (A)
+lgbm_B2_full  category_majority      +0.240  +0.237 to +0.244  X better / Do nutrients add to the hybrid category? (key)
+lgbm_B1_full  food_group_majority    +0.405  +0.401 to +0.408  X better / Do nutrients add to the food group?
+lgbm_A_full   logistic_regression    +0.247  +0.244 to +0.249  X better / Does LightGBM beat a linear model on nutrients?
+lgbm_B1_full  lgbm_A_full            +0.018  +0.017 to +0.019  X better / Does the food group add to nutrients?
+lgbm_B2_full  lgbm_A_full            +0.022  +0.020 to +0.023  X better / Does the hybrid category add to nutrients?
+lgbm_B2_full  lgbm_B1_full           +0.003  +0.002 to +0.004  X better / Fine vs broad category
+lgbm_A_full   lgbm_A_raw             +0.006  +0.005 to +0.007  X better / Do computed features help? (A)
 lgbm_B2_full  lgbm_B2_raw            +0.004  +0.003 to +0.005  X better / Do computed features help? (B2)
+
+Macro F1 with / without a nutrient twin in another fold
+(twin = same 8 nutrients, rounded to 2 decimals, seen in training: 51,513 products, 21.7%)
+Model                      all  with twin  without twin     gap
+food_group_majority      0.438      0.486         0.393  +0.094
+category_majority        0.606      0.662         0.561  +0.100
+logistic_regression      0.578      0.660         0.509  +0.151
+lgbm_A_raw               0.819      0.909         0.764  +0.144
+lgbm_A_full              0.825      0.913         0.772  +0.141
+lgbm_B1_raw              0.839      0.916         0.798  +0.117
+lgbm_B1_full             0.843      0.919         0.803  +0.116
+lgbm_B2_raw              0.843      0.918         0.803  +0.115
+lgbm_B2_full             0.846      0.922         0.806  +0.115
 
 --- lgbm_A_raw ---
 Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing
-Macro F1:  0.742  (95% CI 0.739-0.744; folds: 0.741, 0.741, 0.742, 0.745, 0.739)
-Accuracy:  0.747
-MCC:       0.599
-Log loss:  0.604
-Brier:     0.355
+Macro F1:  0.819  (95% CI 0.817-0.821; folds: 0.822, 0.817, 0.818, 0.819, 0.817)
+Accuracy:  0.826
+MCC:       0.701
+Log loss:  0.464
+Brier:     0.254
 
 NOVA     support   recall      F1
-1         30,871    0.908   0.777
-2         11,457    0.941   0.789
-3         52,104    0.664   0.604
-4        143,012    0.727   0.797
+1         30,871    0.887   0.832
+2         11,457    0.893   0.882
+3         52,104    0.695   0.690
+4        143,012    0.856   0.871
 
 Confusion matrix (rows = true NOVA, columns = predicted NOVA)
               1        2        3        4
-1        28,046      229    1,531    1,065
-2           239   10,778      131      309
-3         4,344      564   34,575   12,621
-4         8,665    4,300   26,115  103,932
+1        27,372       97    1,729    1,673
+2           197   10,226      180      854
+3         2,706      221   36,191   12,986
+4         4,653    1,200   14,744  122,415
+
+--- lgbm_A_raw - products WITHOUT a nutrient twin in another fold ---
+185,931 of 237,444 products
+Macro F1:  0.764  (95% CI 0.761-0.768; folds: 0.770, 0.759, 0.763, 0.766, 0.764)
+Accuracy:  0.804
+MCC:       0.627
+Log loss:  0.509
+Brier:     0.284
+
+NOVA     support   recall      F1
+1         18,755    0.835   0.790
+2          4,225    0.755   0.756
+3         42,327    0.650   0.646
+4        120,624    0.856   0.865
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        15,655       63    1,533    1,504
+2            93    3,189      156      787
+3         2,197      130   27,520   12,480
+4         2,916      833   13,673  103,202
 
 --- lgbm_A_full ---
 Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt
-Macro F1:  0.749  (95% CI 0.747-0.752; folds: 0.749, 0.747, 0.750, 0.754, 0.747)
-Accuracy:  0.755
-MCC:       0.609
-Log loss:  0.589
-Brier:     0.345
+Macro F1:  0.825  (95% CI 0.823-0.827; folds: 0.830, 0.822, 0.823, 0.827, 0.822)
+Accuracy:  0.833
+MCC:       0.710
+Log loss:  0.453
+Brier:     0.246
 
 NOVA     support   recall      F1
-1         30,871    0.909   0.784
-2         11,457    0.943   0.798
-3         52,104    0.669   0.611
-4        143,012    0.737   0.804
+1         30,871    0.884   0.837
+2         11,457    0.890   0.888
+3         52,104    0.693   0.697
+4        143,012    0.869   0.878
 
 Confusion matrix (rows = true NOVA, columns = predicted NOVA)
               1        2        3        4
-1        28,064      227    1,544    1,036
-2           221   10,808      141      287
-3         4,286      514   34,867   12,437
-4         8,119    4,084   25,386  105,423
+1        27,290       89    1,745    1,747
+2           187   10,196      177      897
+3         2,591      198   36,088   13,227
+4         4,276    1,021   13,499  124,216
+
+--- lgbm_A_full - products WITHOUT a nutrient twin in another fold ---
+185,931 of 237,444 products
+Macro F1:  0.772  (95% CI 0.769-0.775; folds: 0.779, 0.767, 0.768, 0.777, 0.771)
+Accuracy:  0.812
+MCC:       0.637
+Log loss:  0.497
+Brier:     0.275
+
+NOVA     support   recall      F1
+1         18,755    0.831   0.796
+2          4,225    0.750   0.769
+3         42,327    0.647   0.652
+4        120,624    0.869   0.871
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        15,589       55    1,542    1,569
+2            86    3,169      150      820
+3         2,115      111   27,395   12,706
+4         2,610      684   12,561  104,769
 
 --- lgbm_B1_raw ---
 Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, food_group
-Macro F1:  0.780  (95% CI 0.778-0.782; folds: 0.780, 0.778, 0.781, 0.783, 0.778)
-Accuracy:  0.773
-MCC:       0.634
-Log loss:  0.550
-Brier:     0.325
+Macro F1:  0.839  (95% CI 0.837-0.841; folds: 0.842, 0.839, 0.840, 0.839, 0.836)
+Accuracy:  0.840
+MCC:       0.724
+Log loss:  0.428
+Brier:     0.235
 
 NOVA     support   recall      F1
-1         30,871    0.916   0.799
-2         11,457    0.970   0.874
-3         52,104    0.685   0.629
-4        143,012    0.759   0.819
+1         30,871    0.893   0.849
+2         11,457    0.934   0.919
+3         52,104    0.710   0.708
+4        143,012    0.868   0.881
 
 Confusion matrix (rows = true NOVA, columns = predicted NOVA)
               1        2        3        4
-1        28,291       94    1,399    1,087
-2            46   11,108       88      215
-3         3,820      350   35,675   12,259
-4         7,827    2,423   24,244  108,518
+1        27,574       59    1,643    1,595
+2            35   10,702      129      591
+3         2,337      135   37,017   12,615
+4         4,150      941   13,731  124,190
+
+--- lgbm_B1_raw - products WITHOUT a nutrient twin in another fold ---
+185,931 of 237,444 products
+Macro F1:  0.798  (95% CI 0.796-0.801; folds: 0.801, 0.798, 0.798, 0.797, 0.798)
+Accuracy:  0.820
+MCC:       0.656
+Log loss:  0.471
+Brier:     0.263
+
+NOVA     support   recall      F1
+1         18,755    0.845   0.810
+2          4,225    0.847   0.841
+3         42,327    0.668   0.667
+4        120,624    0.869   0.876
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        15,853       17    1,472    1,413
+2            13    3,577      112      523
+3         1,950       89   28,276   12,012
+4         2,569      595   12,625  104,835
 
 --- lgbm_B1_full ---
 Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt, food_group
-Macro F1:  0.784  (95% CI 0.782-0.786; folds: 0.785, 0.783, 0.784, 0.785, 0.783)
-Accuracy:  0.778
-MCC:       0.641
-Log loss:  0.539
-Brier:     0.318
+Macro F1:  0.843  (95% CI 0.841-0.845; folds: 0.846, 0.841, 0.844, 0.844, 0.840)
+Accuracy:  0.845
+MCC:       0.730
+Log loss:  0.420
+Brier:     0.229
 
 NOVA     support   recall      F1
-1         30,871    0.917   0.803
-2         11,457    0.971   0.876
-3         52,104    0.691   0.635
-4        143,012    0.764   0.823
+1         30,871    0.891   0.854
+2         11,457    0.931   0.920
+3         52,104    0.708   0.713
+4        143,012    0.878   0.885
 
 Confusion matrix (rows = true NOVA, columns = predicted NOVA)
               1        2        3        4
-1        28,315       93    1,391    1,072
-2            42   11,124       85      206
-3         3,770      341   36,027   11,966
-4         7,511    2,394   23,906  109,201
+1        27,508       54    1,597    1,712
+2            43   10,664      120      630
+3         2,251      122   36,874   12,857
+4         3,746      889   12,776  125,601
+
+--- lgbm_B1_full - products WITHOUT a nutrient twin in another fold ---
+185,931 of 237,444 products
+Macro F1:  0.803  (95% CI 0.800-0.806; folds: 0.806, 0.800, 0.805, 0.804, 0.800)
+Accuracy:  0.825
+MCC:       0.663
+Log loss:  0.463
+Brier:     0.256
+
+NOVA     support   recall      F1
+1         18,755    0.844   0.816
+2          4,225    0.841   0.845
+3         42,327    0.664   0.671
+4        120,624    0.879   0.880
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        15,820       12    1,412    1,511
+2            18    3,553      103      551
+3         1,892       78   28,104   12,253
+4         2,294      544   11,785  106,001
 
 --- lgbm_B2_raw ---
 Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, food_category
-Macro F1:  0.787  (95% CI 0.785-0.789; folds: 0.788, 0.784, 0.790, 0.790, 0.783)
-Accuracy:  0.779
-MCC:       0.643
-Log loss:  0.532
-Brier:     0.315
+Macro F1:  0.843  (95% CI 0.841-0.844; folds: 0.845, 0.842, 0.843, 0.841, 0.842)
+Accuracy:  0.843
+MCC:       0.729
+Log loss:  0.418
+Brier:     0.230
 
 NOVA     support   recall      F1
-1         30,871    0.916   0.806
-2         11,457    0.972   0.881
-3         52,104    0.697   0.638
-4        143,012    0.763   0.822
+1         30,871    0.894   0.854
+2         11,457    0.934   0.920
+3         52,104    0.718   0.713
+4        143,012    0.871   0.883
 
 Confusion matrix (rows = true NOVA, columns = predicted NOVA)
               1        2        3        4
-1        28,280       86    1,387    1,118
-2            46   11,141       73      197
-3         3,488      285   36,330   12,001
-4         7,446    2,329   24,051  109,186
+1        27,598       55    1,614    1,604
+2            37   10,706      123      591
+3         2,232      120   37,387   12,365
+4         3,926      930   13,581  124,575
+
+--- lgbm_B2_raw - products WITHOUT a nutrient twin in another fold ---
+185,931 of 237,444 products
+Macro F1:  0.803  (95% CI 0.800-0.805; folds: 0.806, 0.802, 0.802, 0.799, 0.804)
+Accuracy:  0.824
+MCC:       0.663
+Log loss:  0.461
+Brier:     0.258
+
+NOVA     support   recall      F1
+1         18,755    0.848   0.814
+2          4,225    0.847   0.844
+3         42,327    0.677   0.674
+4        120,624    0.871   0.878
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        15,896       14    1,438    1,407
+2            15    3,580      106      524
+3         1,887       76   28,644   11,720
+4         2,491      588   12,480  105,065
 
 --- lgbm_B2_full ---
 Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt, food_category
-Macro F1:  0.791  (95% CI 0.789-0.793; folds: 0.792, 0.786, 0.794, 0.794, 0.789)
-Accuracy:  0.784
-MCC:       0.651
-Log loss:  0.523
-Brier:     0.309
+Macro F1:  0.846  (95% CI 0.845-0.848; folds: 0.850, 0.845, 0.848, 0.846, 0.843)
+Accuracy:  0.849
+MCC:       0.736
+Log loss:  0.410
+Brier:     0.224
 
 NOVA     support   recall      F1
-1         30,871    0.918   0.809
-2         11,457    0.973   0.882
-3         52,104    0.706   0.645
-4        143,012    0.768   0.827
+1         30,871    0.891   0.858
+2         11,457    0.931   0.920
+3         52,104    0.714   0.719
+4        143,012    0.882   0.888
 
 Confusion matrix (rows = true NOVA, columns = predicted NOVA)
               1        2        3        4
-1        28,350       85    1,407    1,029
-2            44   11,148       69      196
-3         3,553      286   36,771   11,494
-4         7,244    2,292   23,666  109,810
+1        27,519       53    1,582    1,717
+2            37   10,663      114      643
+3         2,150      118   37,200   12,636
+4         3,567      878   12,469  126,098
+
+--- lgbm_B2_full - products WITHOUT a nutrient twin in another fold ---
+185,931 of 237,444 products
+Macro F1:  0.806  (95% CI 0.804-0.809; folds: 0.810, 0.805, 0.808, 0.806, 0.803)
+Accuracy:  0.829
+MCC:       0.670
+Log loss:  0.453
+Brier:     0.251
+
+NOVA     support   recall      F1
+1         18,755    0.844   0.819
+2          4,225    0.840   0.845
+3         42,327    0.671   0.679
+4        120,624    0.882   0.882
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        15,835       11    1,397    1,512
+2            15    3,550       99      561
+3         1,827       75   28,421   12,004
+4         2,231      540   11,484  106,369
