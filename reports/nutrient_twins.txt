@@ -1,0 +1,36 @@
+Nutrient twins - development set
+================================
+Products: 237,444. Table = the 8 nutrients rounded to 2 decimals.
+
+Distinct nutrition tables:                193,804
+Products sharing their table with another group: 56,286 (23.7%)
+Products with a twin in another fold (seen in training when predicted): 51,513 (21.7%)
+  of which all products with this table have the same NOVA: 39,496 (76.7%)
+
+Share of products with a twin in another fold, by NOVA:
+  NOVA 1: 39.2%
+  NOVA 2: 63.1%
+  NOVA 3: 18.8%
+  NOVA 4: 15.7%
+
+20 most frequent tables (n = products, groups, NOVA shares):
+  n=1,102 groups=1,044  N1:59% N2:3% N3:3% N4:35% energy_kcal=0, fat=0, saturated_fat=0, carbohydrates=0, sugars=0, fiber=0, proteins=0, salt=0
+  n=  752 groups=  677  N2:99% N3:1%             energy_kcal=326, fat=0, saturated_fat=0, carbohydrates=81.7, sugars=79.8, fiber=0, proteins=0.56, salt=0.01
+  n=  470 groups=  465  N1:51% N2:9% N3:1% N4:39% energy_kcal=0, fat=0, saturated_fat=0, carbohydrates=0, sugars=0, fiber=nan, proteins=0, salt=0
+  n=  296 groups=  286  N1:100%                  energy_kcal=140, fat=9.83, saturated_fat=2.64, carbohydrates=0.27, sugars=0.27, fiber=0, proteins=12.7, salt=0.31
+  n=  239 groups=  228  N1:75% N2:1% N3:1% N4:23% energy_kcal=0, fat=0, saturated_fat=0, carbohydrates=0, sugars=0, fiber=0, proteins=0, salt=0.01
+  n=  191 groups=  179  N1:1% N2:91% N3:3% N4:6% energy_kcal=400, fat=0, saturated_fat=0, carbohydrates=100, sugars=100, fiber=0, proteins=0, salt=0
+  n=  169 groups=  166  N1:65% N2:3% N3:31% N4:1% energy_kcal=48.9, fat=0.13, saturated_fat=0.02, carbohydrates=10.7, sugars=10.1, fiber=1.3, proteins=0.27, salt=0
+  n=  165 groups=  161  N1:99% N3:1%             energy_kcal=172.9, fat=10.1, saturated_fat=2.81, carbohydrates=0.3, sugars=0.2, fiber=0, proteins=20.2, salt=0.16
+  n=  137 groups=  133  N2:99% N4:1%             energy_kcal=900, fat=100, saturated_fat=15, carbohydrates=0, sugars=0, fiber=nan, proteins=0, salt=0
+  n=  134 groups=  122  N2:98% N4:2%             energy_kcal=900, fat=100, saturated_fat=15, carbohydrates=0, sugars=0, fiber=0, proteins=0, salt=0
+  n=  126 groups=  125  N1:71% N4:29%            energy_kcal=1, fat=0, saturated_fat=0, carbohydrates=0, sugars=0, fiber=0, proteins=0.1, salt=0
+  n=  116 groups=  108  N2:100%                  energy_kcal=900, fat=100, saturated_fat=14, carbohydrates=0, sugars=0, fiber=nan, proteins=0, salt=0
+  n=  110 groups=   95  N3:100%                  energy_kcal=402, fat=30, saturated_fat=20, carbohydrates=0, sugars=0, fiber=0, proteins=32, salt=1.6
+  n=  108 groups=  105  N2:97% N4:3%             energy_kcal=900, fat=100, saturated_fat=13, carbohydrates=0, sugars=0, fiber=nan, proteins=0, salt=0
+  n=   98 groups=   96  N1:23% N2:2% N4:74%      energy_kcal=1, fat=0, saturated_fat=0, carbohydrates=0, sugars=0, fiber=0, proteins=0, salt=0
+  n=   88 groups=   80  N1:100%                  energy_kcal=363, fat=4.6, saturated_fat=1.2, carbohydrates=64, sugars=3, fiber=3, proteins=15, salt=0.1
+  n=   87 groups=   87  N1:99% N3:1%             energy_kcal=240, fat=12.4, saturated_fat=5.72, carbohydrates=0, sugars=0, fiber=0, proteins=32.1, salt=0.15
+  n=   83 groups=   83  N3:100%                  energy_kcal=82.1, fat=0, saturated_fat=0, carbohydrates=2.63, sugars=0.62, fiber=0, proteins=0.07, salt=0
+  n=   82 groups=   67  N2:94% N3:1% N4:5%       energy_kcal=900, fat=100, saturated_fat=14, carbohydrates=0, sugars=0, fiber=0, proteins=0, salt=0
+  n=   80 groups=   80  N1:24% N3:76%            energy_kcal=73.2, fat=0.16, saturated_fat=0.05, carbohydrates=15.7, sugars=15.5, fiber=0.9, proteins=0.72, salt=0
