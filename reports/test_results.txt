@@ -1,0 +1,458 @@
+Final evaluation on the test set
+========================================================================
+Date: 2026-12-02 12:48
+Commit: 61f0a922a8d6631679c0dbffb3258ead1503e91a
+Data: whole development set -> test set (FINAL)
+Training products: 237,444. Evaluation products: 59,362.
+LightGBM: tuned hyperparameters {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 511, 'min_child_samples': 20}, class_weight='balanced', random_state=42.
+_recal = recalibrated (logistic regression on the 4 log-probabilities, fitted on the
+         out-of-fold predictions of the training data; protocol entry 2026-12-02).
+95% CI = bootstrap on groups (1,000 draws). Comparisons: paired bootstrap,
+X beats Y if the interval of the difference in macro F1 excludes 0.
+
+Model                    macro F1         95% CI  accuracy    MCC  log loss   Brier  ECE top  ECE mid
+always_nova4                0.188    0.187-0.189     0.602  0.000     1.050   0.570    0.000    0.000
+food_group_majority         0.439    0.434-0.446     0.625  0.262     0.850   0.491    0.002    0.003
+category_majority           0.606    0.600-0.612     0.699  0.431     0.719   0.422    0.003    0.004
+logistic_regression         0.578    0.573-0.583     0.571  0.397     0.910   0.531    0.019    0.196
+lgbm_A_raw                  0.815    0.811-0.819     0.823  0.698     0.458   0.256    0.012    0.128
+lgbm_A_raw_recal            0.823    0.819-0.827     0.839  0.712     0.417   0.236    0.013    0.020
+lgbm_A_full                 0.823    0.819-0.827     0.831  0.710     0.447   0.247    0.014    0.116
+lgbm_A_full_recal           0.826    0.822-0.830     0.842  0.718     0.409   0.230    0.012    0.020
+lgbm_B1_raw                 0.838    0.834-0.841     0.838  0.723     0.422   0.236    0.013    0.135
+lgbm_B1_raw_recal           0.841    0.837-0.844     0.850  0.732     0.385   0.220    0.011    0.024
+lgbm_B1_full                0.843    0.839-0.847     0.844  0.731     0.414   0.229    0.015    0.117
+lgbm_B1_full_recal          0.845    0.841-0.848     0.852  0.736     0.380   0.216    0.012    0.022
+lgbm_B2_raw                 0.842    0.839-0.846     0.843  0.731     0.412   0.230    0.016    0.137
+lgbm_B2_raw_recal           0.846    0.842-0.850     0.855  0.740     0.375   0.214    0.012    0.025
+lgbm_B2_full                0.846    0.842-0.849     0.847  0.736     0.404   0.224    0.016    0.119
+lgbm_B2_full_recal          0.849    0.845-0.852     0.855  0.742     0.370   0.211    0.012    0.026
+
+Paired comparisons (macro F1)
+X                   Y                       X - Y            95% CI  verdict / question
+lgbm_B2_full        category_majority      +0.240  +0.234 to +0.246  X better / Do nutrients add to the hybrid category? (key)
+lgbm_B1_full        food_group_majority    +0.404  +0.397 to +0.410  X better / Do nutrients add to the food group?
+lgbm_A_full         logistic_regression    +0.245  +0.239 to +0.250  X better / Does LightGBM beat a linear model on nutrients?
+lgbm_B1_full        lgbm_A_full            +0.020  +0.018 to +0.023  X better / Does the food group add to nutrients?
+lgbm_B2_full        lgbm_A_full            +0.023  +0.020 to +0.026  X better / Does the hybrid category add to nutrients?
+lgbm_B2_full        lgbm_B1_full           +0.003  +0.001 to +0.004  X better / Fine vs broad category
+lgbm_A_full         lgbm_A_raw             +0.008  +0.006 to +0.010  X better / Do computed features help? (A)
+lgbm_B2_full        lgbm_B2_raw            +0.003  +0.001 to +0.005  X better / Do computed features help? (B2)
+lgbm_B2_full_recal  lgbm_B2_full           +0.003  +0.001 to +0.005  X better / Recalibration (B2_full)
+lgbm_A_full_recal   lgbm_A_full            +0.003  +0.001 to +0.005  X better / Recalibration (A_full)
+
+Segments (section 6): macro F1 over the classes present in the segment / accuracy
+(twin = same 8 nutrients, rounded to 2 decimals, as a product of the training data)
+Segment                            products  category_majority             A_full            B1_full            B2_full      B2_full_recal
+all                                  59,362      0.606 / 0.699      0.823 / 0.831      0.843 / 0.844      0.846 / 0.847      0.849 / 0.855
+nutrient twin in training data       13,920      0.663 / 0.683      0.912 / 0.910      0.920 / 0.916      0.922 / 0.918      0.934 / 0.932
+no nutrient twin                     45,442      0.559 / 0.703      0.769 / 0.807      0.802 / 0.822      0.804 / 0.825      0.802 / 0.832
+food group 'unknown'                  8,244      0.219 / 0.779      0.711 / 0.822      0.753 / 0.869      0.748 / 0.867      0.758 / 0.876
+food group known                     51,118      0.620 / 0.686      0.832 / 0.833      0.848 / 0.840      0.851 / 0.844      0.853 / 0.852
+
+Macro F1 (4 classes) with / without a nutrient twin in the training data
+Model                     with twin  without twin     gap
+always_nova4                  0.154         0.197  -0.043
+food_group_majority           0.493         0.393  +0.100
+category_majority             0.663         0.559  +0.104
+logistic_regression           0.658         0.509  +0.149
+lgbm_A_raw                    0.908         0.757  +0.151
+lgbm_A_raw_recal              0.919         0.764  +0.155
+lgbm_A_full                   0.912         0.769  +0.144
+lgbm_A_full_recal             0.922         0.766  +0.156
+lgbm_B1_raw                   0.917         0.795  +0.122
+lgbm_B1_raw_recal             0.929         0.792  +0.137
+lgbm_B1_full                  0.920         0.802  +0.117
+lgbm_B1_full_recal            0.931         0.798  +0.133
+lgbm_B2_raw                   0.920         0.800  +0.120
+lgbm_B2_raw_recal             0.932         0.798  +0.134
+lgbm_B2_full                  0.922         0.804  +0.118
+lgbm_B2_full_recal            0.934         0.802  +0.132
+
+NOVA 2 circularity check: does the category add a real signal on NOVA 2, or the
+Open Food Facts rule that assigns NOVA 2 from the category when ingredients are missing?
+Model                       all evaluated products        >= 1 recognized ingredient
+                    NOVA 2      recall          F1    NOVA 2      recall          F1
+lgbm_A_raw           2,864       0.890       0.875     1,285       0.893       0.808
+lgbm_A_full          2,864       0.893       0.886     1,285       0.896       0.826
+lgbm_B1_raw          2,864       0.936       0.918     1,285       0.939       0.865
+lgbm_B1_full         2,864       0.937       0.923     1,285       0.939       0.876
+lgbm_B2_raw          2,864       0.938       0.919     1,285       0.941       0.868
+lgbm_B2_full         2,864       0.938       0.922     1,285       0.942       0.874
+
+Hybrid categories with at least 200 evaluation products: macro F1 (classes present) / accuracy
+Hybrid category                    products  category_majority             A_full            B1_full            B2_full      B2_full_recal
+alcoholic-beverages                     304      0.262 / 0.648      0.524 / 0.714      0.523 / 0.819      0.530 / 0.829      0.539 / 0.832
+appetizers                            1,345      0.378 / 0.607      0.805 / 0.815      0.802 / 0.807      0.810 / 0.817      0.807 / 0.821
+baby-foods                              329      0.131 / 0.356      0.845 / 0.796      0.822 / 0.769      0.818 / 0.763      0.831 / 0.778
+beverages                             4,461      0.180 / 0.562      0.498 / 0.734      0.485 / 0.751      0.487 / 0.751      0.495 / 0.782
+biscuits-and-cakes                    5,084      0.310 / 0.870      0.498 / 0.898      0.498 / 0.902      0.503 / 0.900      0.480 / 0.905
+bread                                 1,288      0.267 / 0.666      0.642 / 0.785      0.635 / 0.781      0.697 / 0.802      0.695 / 0.821
+breakfast-cereals                       925      0.248 / 0.592      0.729 / 0.752      0.727 / 0.739      0.730 / 0.749      0.727 / 0.763
+cereals                               2,593      0.181 / 0.568      0.862 / 0.889      0.863 / 0.887      0.860 / 0.890      0.857 / 0.890
+cheese                                2,179      0.281 / 0.729      0.520 / 0.839      0.517 / 0.840      0.511 / 0.843      0.525 / 0.845
+chocolate-products                    1,642      0.447 / 0.808      0.802 / 0.878      0.806 / 0.879      0.808 / 0.881      0.796 / 0.884
+dairy-desserts                        1,013      0.214 / 0.751      0.501 / 0.833      0.502 / 0.832      0.515 / 0.841      0.510 / 0.844
+dressings-and-sauces                  2,597      0.178 / 0.554      0.618 / 0.727      0.716 / 0.758      0.714 / 0.757      0.708 / 0.759
+dried-fruits                            447      0.194 / 0.409      0.661 / 0.700      0.648 / 0.709      0.618 / 0.698      0.647 / 0.709
+fats                                  1,875      0.476 / 0.909      0.847 / 0.945      0.844 / 0.953      0.831 / 0.951      0.840 / 0.952
+fish-and-seafood                      1,859      0.174 / 0.534      0.672 / 0.803      0.593 / 0.812      0.682 / 0.826      0.731 / 0.833
+fruits                                1,059      0.174 / 0.533      0.711 / 0.755      0.771 / 0.769      0.777 / 0.771      0.806 / 0.788
+ice-cream                               971      0.329 / 0.974      0.344 / 0.956      0.328 / 0.970      0.390 / 0.975      0.329 / 0.974
+legumes                                 519      0.189 / 0.397      0.726 / 0.767      0.717 / 0.776      0.730 / 0.788      0.746 / 0.788
+meat                                  1,749      0.191 / 0.619      0.602 / 0.879      0.593 / 0.869      0.623 / 0.909      0.617 / 0.912
+milk-and-yogurt                       1,651      0.188 / 0.602      0.724 / 0.859      0.738 / 0.864      0.731 / 0.860      0.734 / 0.873
+nuts                                    545      0.232 / 0.532      0.756 / 0.826      0.761 / 0.831      0.773 / 0.835      0.788 / 0.840
+one-dish-meals                        3,289      0.280 / 0.723      0.454 / 0.746      0.472 / 0.767      0.466 / 0.758      0.456 / 0.783
+pastries                                505      0.484 / 0.937      0.754 / 0.947      0.757 / 0.952      0.748 / 0.952      0.699 / 0.947
+pizza-pies-and-quiches                  550      0.435 / 0.769      0.614 / 0.793      0.630 / 0.791      0.661 / 0.776      0.586 / 0.791
+plant-based-milk-substitutes            342      0.268 / 0.673      0.700 / 0.766      0.722 / 0.781      0.740 / 0.798      0.714 / 0.801
+potatoes                                548      0.196 / 0.644      0.619 / 0.832      0.615 / 0.818      0.627 / 0.836      0.618 / 0.834
+processed-meat                        2,644      0.442 / 0.793      0.810 / 0.874      0.815 / 0.875      0.814 / 0.875      0.805 / 0.882
+salty-and-fatty-products              1,064      0.208 / 0.715      0.526 / 0.816      0.564 / 0.830      0.572 / 0.836      0.706 / 0.840
+sandwiches                              390      0.488 / 0.951      0.515 / 0.928      0.536 / 0.921      0.538 / 0.954      0.488 / 0.951
+soups                                   385      0.223 / 0.501      0.512 / 0.758      0.510 / 0.753      0.522 / 0.784      0.524 / 0.784
+sweets                                4,523      0.219 / 0.776      0.658 / 0.896      0.687 / 0.900      0.681 / 0.902      0.629 / 0.906
+unknown                               8,244      0.219 / 0.779      0.711 / 0.822      0.753 / 0.869      0.748 / 0.867      0.758 / 0.876
+vegetables                            1,662      0.145 / 0.410      0.688 / 0.830      0.750 / 0.837      0.599 / 0.844      0.603 / 0.841
+
+Confident errors of lgbm_B2_full_recal (probability >= 0.9 for a class other than the label):
+920 products, of which 614 with NOVA 4 predicted and a lower label; list in reports/test_confident_errors.csv
+
+Per-model details
+
+--- always_nova4 ---
+Macro F1:  0.188  (95% CI 0.187-0.189)
+Accuracy:  0.602
+MCC:       0.000
+Log loss:  1.050
+Brier:     0.570
+ECE top:   0.000   ECE mid: 0.000
+
+NOVA     support   recall      F1
+1          7,718    0.000   0.000
+2          2,864    0.000   0.000
+3         13,026    0.000   0.000
+4         35,754    1.000   0.752
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1             0        0        0    7,718
+2             0        0        0    2,864
+3             0        0        0   13,026
+4             0        0        0   35,754
+
+--- food_group_majority ---
+Macro F1:  0.439  (95% CI 0.434-0.446)
+Accuracy:  0.625
+MCC:       0.262
+Log loss:  0.850
+Brier:     0.491
+ECE top:   0.002   ECE mid: 0.003
+
+NOVA     support   recall      F1
+1          7,718    0.187   0.255
+2          2,864    0.686   0.535
+3         13,026    0.127   0.203
+4         35,754    0.896   0.765
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         1,442       57      305    5,914
+2             6    1,964        1      893
+3         1,338      842    1,649    9,197
+4           801    1,609    1,303   32,041
+
+--- category_majority ---
+Macro F1:  0.606  (95% CI 0.600-0.612)
+Accuracy:  0.699
+MCC:       0.431
+Log loss:  0.719
+Brier:     0.422
+ECE top:   0.003   ECE mid: 0.004
+
+NOVA     support   recall      F1
+1          7,718    0.493   0.501
+2          2,864    0.595   0.720
+3         13,026    0.286   0.397
+4         35,754    0.901   0.806
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         3,804        0      227    3,687
+2            75    1,705        6    1,078
+3         2,067        0    3,731    7,228
+4         1,526      170    1,827   32,231
+
+--- logistic_regression ---
+Macro F1:  0.578  (95% CI 0.573-0.583)
+Accuracy:  0.571
+MCC:       0.397
+Log loss:  0.910
+Brier:     0.531
+ECE top:   0.019   ECE mid: 0.196
+
+NOVA     support   recall      F1
+1          7,718    0.877   0.603
+2          2,864    0.895   0.644
+3         13,026    0.550   0.455
+4         35,754    0.486   0.612
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,768      110      375      465
+2           161    2,564       45       94
+3         2,500      265    7,168    3,093
+4         5,318    2,164   10,905   17,367
+
+--- lgbm_A_raw ---
+Macro F1:  0.815  (95% CI 0.811-0.819)
+Accuracy:  0.823
+MCC:       0.698
+Log loss:  0.458
+Brier:     0.256
+ECE top:   0.012   ECE mid: 0.128
+
+NOVA     support   recall      F1
+1          7,718    0.890   0.826
+2          2,864    0.890   0.875
+3         13,026    0.702   0.688
+4         35,754    0.848   0.870
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,867       18      495      338
+2            70    2,548       34      212
+3           739       71    9,149    3,067
+4         1,227      320    3,896   30,311
+
+--- lgbm_A_raw_recal ---
+Macro F1:  0.823  (95% CI 0.819-0.827)
+Accuracy:  0.839
+MCC:       0.712
+Log loss:  0.417
+Brier:     0.236
+ECE top:   0.013   ECE mid: 0.020
+
+NOVA     support   recall      F1
+1          7,718    0.856   0.839
+2          2,864    0.877   0.894
+3         13,026    0.600   0.673
+4         35,754    0.919   0.887
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,609        6      429      674
+2            50    2,513       21      280
+3           612       54    7,820    4,540
+4           770      186    1,941   32,857
+
+--- lgbm_A_full ---
+Macro F1:  0.823  (95% CI 0.819-0.827)
+Accuracy:  0.831
+MCC:       0.710
+Log loss:  0.447
+Brier:     0.247
+ECE top:   0.014   ECE mid: 0.116
+
+NOVA     support   recall      F1
+1          7,718    0.889   0.833
+2          2,864    0.893   0.886
+3         13,026    0.701   0.696
+4         35,754    0.862   0.877
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,858       16      476      368
+2            68    2,558       29      209
+3           723       62    9,129    3,112
+4         1,104      276    3,563   30,811
+
+--- lgbm_A_full_recal ---
+Macro F1:  0.826  (95% CI 0.822-0.830)
+Accuracy:  0.842
+MCC:       0.718
+Log loss:  0.409
+Brier:     0.230
+ECE top:   0.012   ECE mid: 0.020
+
+NOVA     support   recall      F1
+1          7,718    0.862   0.843
+2          2,864    0.876   0.891
+3         13,026    0.614   0.681
+4         35,754    0.918   0.889
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,656        8      428      626
+2            54    2,509       21      280
+3           625       54    7,997    4,350
+4           734      194    2,012   32,814
+
+--- lgbm_B1_raw ---
+Macro F1:  0.838  (95% CI 0.834-0.841)
+Accuracy:  0.838
+MCC:       0.723
+Log loss:  0.422
+Brier:     0.236
+ECE top:   0.013   ECE mid: 0.135
+
+NOVA     support   recall      F1
+1          7,718    0.899   0.846
+2          2,864    0.936   0.918
+3         13,026    0.722   0.708
+4         35,754    0.860   0.879
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,938        7      444      329
+2            11    2,681       24      148
+3           632       45    9,409    2,940
+4         1,097      245    3,680   30,732
+
+--- lgbm_B1_raw_recal ---
+Macro F1:  0.841  (95% CI 0.837-0.844)
+Accuracy:  0.850
+MCC:       0.732
+Log loss:  0.385
+Brier:     0.220
+ECE top:   0.011   ECE mid: 0.024
+
+NOVA     support   recall      F1
+1          7,718    0.861   0.854
+2          2,864    0.929   0.924
+3         13,026    0.628   0.693
+4         35,754    0.921   0.893
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,645        3      429      641
+2             6    2,660       23      175
+3           532       44    8,184    4,266
+4           655      189    1,968   32,942
+
+--- lgbm_B1_full ---
+Macro F1:  0.843  (95% CI 0.839-0.847)
+Accuracy:  0.844
+MCC:       0.731
+Log loss:  0.414
+Brier:     0.229
+ECE top:   0.015   ECE mid: 0.117
+
+NOVA     support   recall      F1
+1          7,718    0.896   0.851
+2          2,864    0.937   0.923
+3         13,026    0.720   0.714
+4         35,754    0.870   0.884
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,919        6      429      364
+2            14    2,683       21      146
+3           619       35    9,377    2,995
+4           990      224    3,428   31,112
+
+--- lgbm_B1_full_recal ---
+Macro F1:  0.845  (95% CI 0.841-0.848)
+Accuracy:  0.852
+MCC:       0.736
+Log loss:  0.380
+Brier:     0.216
+ECE top:   0.012   ECE mid: 0.022
+
+NOVA     support   recall      F1
+1          7,718    0.862   0.858
+2          2,864    0.933   0.929
+3         13,026    0.643   0.700
+4         35,754    0.919   0.894
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,656        2      437      623
+2            10    2,671       18      165
+3           507       33    8,374    4,112
+4           628      183    2,084   32,859
+
+--- lgbm_B2_raw ---
+Macro F1:  0.842  (95% CI 0.839-0.846)
+Accuracy:  0.843
+MCC:       0.731
+Log loss:  0.412
+Brier:     0.230
+ECE top:   0.016   ECE mid: 0.137
+
+NOVA     support   recall      F1
+1          7,718    0.900   0.852
+2          2,864    0.938   0.919
+3         13,026    0.728   0.715
+4         35,754    0.865   0.883
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,948        6      441      323
+2            11    2,685       30      138
+3           594       44    9,488    2,900
+4         1,031      243    3,555   30,925
+
+--- lgbm_B2_raw_recal ---
+Macro F1:  0.846  (95% CI 0.842-0.850)
+Accuracy:  0.855
+MCC:       0.740
+Log loss:  0.375
+Brier:     0.214
+ECE top:   0.012   ECE mid: 0.025
+
+NOVA     support   recall      F1
+1          7,718    0.867   0.861
+2          2,864    0.929   0.924
+3         13,026    0.636   0.702
+4         35,754    0.925   0.896
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,695        2      411      610
+2             6    2,661       22      175
+3           507       38    8,290    4,191
+4           625      194    1,855   33,080
+
+--- lgbm_B2_full ---
+Macro F1:  0.846  (95% CI 0.842-0.849)
+Accuracy:  0.847
+MCC:       0.736
+Log loss:  0.404
+Brier:     0.224
+ECE top:   0.016   ECE mid: 0.119
+
+NOVA     support   recall      F1
+1          7,718    0.892   0.854
+2          2,864    0.938   0.922
+3         13,026    0.728   0.720
+4         35,754    0.873   0.887
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,887        7      449      375
+2            13    2,687       23      141
+3           567       36    9,483    2,940
+4           949      233    3,346   31,226
+
+--- lgbm_B2_full_recal ---
+Macro F1:  0.849  (95% CI 0.845-0.852)
+Accuracy:  0.855
+MCC:       0.742
+Log loss:  0.370
+Brier:     0.211
+ECE top:   0.012   ECE mid: 0.026
+
+NOVA     support   recall      F1
+1          7,718    0.866   0.864
+2          2,864    0.933   0.928
+3         13,026    0.650   0.707
+4         35,754    0.922   0.897
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1         6,681        2      434      601
+2             9    2,671       19      165
+3           481       30    8,465    4,050
+4           581      191    2,019   32,963

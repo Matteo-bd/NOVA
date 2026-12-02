@@ -1,0 +1,921 @@
+code,group_id,nova_group,food_group,food_category,ingredients_n,predicted,probability,nova4_predicted_lower_label
+5060119293309,smart bar white choc blondie | phd,1,unknown,unknown,0.0,4,0.995,True
+3107400001525,3107400001525,3,unknown,unknown,3.0,4,0.994,True
+3292590084448,6 cornet vanille noix de pecan | thiriet,3,milk-and-dairy-products,ice-cream,6.0,4,0.993,True
+4260012979725,bio schoko waffel riegel | alnavit,3,unknown,unknown,21.0,4,0.993,True
+3560071590895,3560071590895,3,unknown,unknown,1.0,4,0.992,True
+4052700085715,kruger cappuccino | kruger,3,beverages,teas-and-herbal-teas-and-coffees,8.0,4,0.992,True
+3260260211289,gaufrettes a l ancienne | la trinitaine,1,unknown,unknown,5.0,4,0.991,True
+3370077586378,chocolat blanc aux cranberries | ikalia,3,sugary-snacks,chocolate-products,7.0,4,0.991,True
+3596710456666,blanc de poulet superieurissu de l agriculture biologique | auchan,3,fish-meat-eggs,processed-meat,10.0,4,0.991,True
+3596710466474,blanc de poulet superieurissu de l agriculture biologique | auchan,3,fish-meat-eggs,processed-meat,9.0,4,0.991,True
+3760280992019,glace caramel fleur de sel | la fabrique givree,3,milk-and-dairy-products,ice-cream,2.0,4,0.991,True
+4031741321648,schoko kokos | eisblumerl naturkost,3,unknown,unknown,9.0,4,0.989,True
+1111289271179,sandwich sven | la famille,3,composite-foods,sandwiches,8.0,4,0.988,True
+2075961999999,2075961999999,3,sugary-snacks,sweets,5.0,4,0.988,True
+3370077581748,bouchees coco au choc noir coffret 135g | saveurs nature,3,sugary-snacks,sweets,9.0,4,0.988,True
+3578600001194,doucelettes | doux caprice,3,sugary-snacks,sweets,7.0,4,0.988,True
+5060343743991,soya protein isolate | bulk powders,1,unknown,unknown,1.0,4,0.988,True
+20008611,oeufs de lympe | oceansea,1,fish-meat-eggs,fish-meat-eggs,2.0,4,0.986,True
+3596710466504,blanc de poulet superieurissu de l agriculture biologique | auchan,3,fish-meat-eggs,meat,10.0,4,0.986,True
+5000159384476,twix biscuit twin finger 4 pack 200g | twix,3,sugary-snacks,biscuits-and-cakes,17.0,4,0.986,True
+5400164142335,milk salt caramel chocolate | oxfam fair trade,3,sugary-snacks,chocolate-products,8.0,4,0.986,True
+20057398,bouchees chocolat lait bio | j d gross,3,sugary-snacks,chocolate-products,16.0,4,0.985,True
+3349010003302,saucisse de lacaune | oberti fils,3,fish-meat-eggs,processed-meat,5.0,4,0.985,True
+8429360000345,cigarrillos de tolosa | casa eceiza s l,3,sugary-snacks,sweets,5.0,4,0.985,True
+8852959007706,coco jas roll | coco jas roll,3,unknown,unknown,8.0,4,0.985,True
+3329770063334,yop parfum fraise banane | yoplait,3,beverages,beverages,5.0,4,0.984,True
+5060002042243,5060002042243,3,milk-and-dairy-products,ice-cream,5.0,4,0.984,True
+20145729,finest gourmand | finest,3,fish-meat-eggs,processed-meat,1.0,4,0.982,True
+2422616036477,bacon de dinde glatt | frederic buchinger,3,fish-meat-eggs,processed-meat,3.0,4,0.982,True
+3263852679825,panettone | franprix,3,sugary-snacks,pastries,14.0,4,0.982,True
+3470201015603,pastille miel | pinson,2,sugary-snacks,sweets,,4,0.982,True
+4335896673851,nussano nuss nougat creme | k classic,3,sugary-snacks,sweets,10.0,4,0.982,True
+5450168525009,butter light | leader price,2,fats-and-sauces,fats,,4,0.982,True
+8001505005790,eglantier | rigoni di asiago,1,sugary-snacks,sweets,3.0,4,0.982,True
+8801007556475,seaweed crisps chips d algues | bibigo,3,unknown,unknown,14.0,4,0.982,True
+0741391082113,sweet matcha | rishi,3,unknown,unknown,2.0,4,0.981,True
+8711812840198,chocolate sprinkles | de rit,3,sugary-snacks,sweets,4.0,4,0.981,True
+12131100,glace vanilla | haagen dazs,3,milk-and-dairy-products,ice-cream,6.0,4,0.98,True
+3230890201646,filet de poulet panes | maitre coq,3,unknown,unknown,13.0,4,0.98,True
+3250393445767,saucisson recette espagnole 70g fe | sans marque,3,unknown,unknown,15.0,4,0.98,True
+3270160840298,sorbet le cacao | picard,3,milk-and-dairy-products,ice-cream,6.0,4,0.98,True
+3275760000301,mango drink | jus cool,3,beverages,beverages,5.0,4,0.98,True
+3350033564800,sirop de citron au sucre de canne bio | monoprix,3,beverages,beverages,4.0,4,0.98,True
+5410057138062,oh la la | lutti,1,beverages,waters-and-flavored-waters,,4,0.98,True
+7610095223807,my prezz pretzel chips | zweifel,3,salty-snacks,appetizers,8.0,4,0.98,True
+8003130140075,sticki | san carlo,3,unknown,unknown,5.0,4,0.98,True
+3336971608158,vico multipack nature et paprika 20g | vico,3,salty-snacks,appetizers,3.0,4,0.979,True
+3339881020072,3339881020072,3,unknown,unknown,12.0,4,0.979,True
+3760012140527,sorbet a la poire | philippe faur,3,milk-and-dairy-products,ice-cream,10.0,4,0.979,True
+4018852108412,abendbrei keks | bebivita,3,baby-foods-and-milks,baby-foods,12.0,4,0.979,True
+7613036561785,betterave et pomme | yes,3,unknown,unknown,7.0,4,0.979,True
+80551010,prosciutto cotto | citterio,3,fish-meat-eggs,processed-meat,1.0,4,0.979,True
+8718885876925,confiture fraise | bio shop,1,sugary-snacks,sweets,1.0,4,0.979,True
+3700125802134,marrons glaces | motta,3,sugary-snacks,sweets,3.0,4,0.978,True
+3760165986515,biscuits aperitifs de savoie au beaufort | terre de l alpe,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.978,True
+3770008553156,glace bio au lait de brebis rhum raisin | l etoile de la bergere,3,milk-and-dairy-products,ice-cream,6.0,4,0.978,True
+4006040307556,zitronat | rapunzel,1,unknown,unknown,2.0,4,0.978,True
+5410126726954,biscoff pate a tartiner | lotus,3,sugary-snacks,sweets,16.0,4,0.978,True
+8710445021806,topkuss mini tetes choco | grabower,3,sugary-snacks,sweets,3.0,4,0.978,True
+3229820798301,sables coeur de pomme | l appetisserie,3,sugary-snacks,biscuits-and-cakes,20.0,4,0.977,True
+0770981290096,cinnamon rolls | two bite,3,cereals-and-potatoes,bread,12.0,4,0.976,True
+2000000116389,le mcwrap veggie | mcdonald s,3,composite-foods,sandwiches,7.0,4,0.976,True
+2424503032937,filet de poulet | le gaulois,3,fish-meat-eggs,meat,7.0,4,0.976,True
+3700311866162,buche aux laits de vache et de chevre | tlj,3,sugary-snacks,sweets,5.0,4,0.976,True
+4006040209973,chocolat au lait crispies | rapunzel,3,sugary-snacks,chocolate-products,13.0,4,0.976,True
+0002000010775,escalope soja et ble | herta,3,unknown,unknown,32.0,4,0.975,True
+17703789,saint hubert omega 3 sans huile de palme | st hubert,2,fats-and-sauces,fats,,4,0.975,True
+3179140303467,pralin praline | vahine,3,unknown,unknown,5.0,4,0.975,True
+3222473662210,marshmallows | casino famili,3,sugary-snacks,sweets,2.0,4,0.975,True
+3445401066151,900063 mayonnaise sticket 10 g x 500 saveurs sauces | saveurs sauces,3,fats-and-sauces,dressings-and-sauces,14.0,4,0.975,True
+3564706578227,sauce bearnaise | rustica,2,fats-and-sauces,dressings-and-sauces,,4,0.975,True
+3760073530503,sorbet plein fruit fraise | robert coudert,1,milk-and-dairy-products,ice-cream,5.0,4,0.975,True
+7290109359175,schnitzel garden gourmet | garden gourmet,3,unknown,unknown,34.0,4,0.975,True
+9300617316428,drinking chocolate | cadbury,3,unknown,unknown,9.0,4,0.975,True
+3760192495684,3760192495684,3,unknown,unknown,7.0,4,0.974,True
+4008713712308,choco shells | joe s farm,1,unknown,unknown,9.0,4,0.974,True
+5029223008490,pomegranate molasses | odysea,1,beverages,beverages,1.0,4,0.974,True
+3257982141659,confiture extra orange amere bio derniers stocks | patrimoine gourmand,3,sugary-snacks,sweets,2.0,4,0.973,True
+3264950120226,nutrimalt bio | abbaye de sept fons,3,unknown,unknown,12.0,4,0.973,True
+3558380038399,aloe vera gel | forever,1,beverages,beverages,8.0,4,0.973,True
+5000169149829,duchy organic stem ginger dark chocolate | duchy organic,3,sugary-snacks,biscuits-and-cakes,20.0,4,0.973,True
+80603009,yaourts glaces au chocolat servi mous | gelato rachelli,3,milk-and-dairy-products,ice-cream,8.0,4,0.973,True
+8435173004494,chocolate con leche eco veritas 100g | veritas,3,sugary-snacks,chocolate-products,5.0,4,0.973,True
+3256222822341,riz au lait sur lit de caramel 4x115g | u,3,milk-and-dairy-products,dairy-desserts,13.0,4,0.972,True
+3375220501918,chorizo doux | galibier,3,fish-meat-eggs,processed-meat,4.0,4,0.972,True
+3770002297674,muffins aux pepites de chocolat | marlette,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.972,True
+5410383020321,pain d epices au sucre perle 240g 6x2 tranches | vondelmolen,3,sugary-snacks,biscuits-and-cakes,3.0,4,0.972,True
+8711611542019,8711611542019,1,milk-and-dairy-products,ice-cream,6.0,4,0.972,True
+0056200951215,ketchup aux tomates | french s,3,fats-and-sauces,dressings-and-sauces,5.0,4,0.971,True
+01578294,le superieur cuit a l etouffee | fleury michon,3,fish-meat-eggs,processed-meat,20.0,4,0.971,True
+3173310026033,gache tranchee au levain | thomas brioche,3,sugary-snacks,pastries,11.0,4,0.971,True
+3700819800248,creme semi epaisse fairefrance | fairefrance,1,milk-and-dairy-products,milk-and-yogurt,0.0,4,0.971,True
+3701182302636,3701182302636,1,unknown,unknown,4.0,4,0.971,True
+3760019715476,involtini allo speck | la gastronomia di angelo,3,fish-meat-eggs,processed-meat,17.0,4,0.971,True
+7090046313472,chocolate dipped mango | dippies,3,unknown,unknown,12.0,4,0.971,True
+3283040463685,sandwich poulet tomate oeuf | entr acte,3,composite-foods,sandwiches,38.0,4,0.97,True
+3336971807032,monster munch sale 2x100g | vico,3,salty-snacks,appetizers,9.0,4,0.97,True
+5000328905259,5000328905259,3,salty-snacks,appetizers,4.0,4,0.97,True
+8850227020853,last de coco | ihart,3,beverages,plant-based-milk-substitutes,4.0,4,0.97,True
+2629407012737,carottes rapees | e leclerc,3,composite-foods,one-dish-meals,6.0,4,0.969,True
+3336770004304,sirop de menthe bio | bigallet,3,beverages,beverages,4.0,4,0.969,True
+3464860060067,la galette sarrazin | frank le gourmand,3,unknown,unknown,5.0,4,0.969,True
+3770003996019,3770003996019,3,sugary-snacks,biscuits-and-cakes,14.0,4,0.969,True
+3770008815056,l envoutant sable aux noisettes sans gluten | m zelle sans gene,3,sugary-snacks,biscuits-and-cakes,14.0,4,0.969,True
+2722299000000,carrefour the market bbq entrecote epicee | carrefour,3,unknown,unknown,6.0,4,0.968,True
+3379670021941,ravioli b uf mascarpone 400g | paul louise,3,cereals-and-potatoes,cereals,15.0,4,0.968,True
+3428420055184,beignet au chocolat | erhard,3,unknown,unknown,6.0,4,0.968,True
+3700036901094,pain d epices a 25 de miel minimum | naturalia,3,sugary-snacks,biscuits-and-cakes,14.0,4,0.968,True
+8434165460768,mini campurrianas | cuetara,3,sugary-snacks,biscuits-and-cakes,6.0,4,0.968,True
+0852698004187,found sparkling mineral water watermelon watermelon | found,3,beverages,beverages,4.0,4,0.967,True
+3233050600112,poule au pot | dulfrance,3,composite-foods,one-dish-meals,23.0,4,0.967,True
+3250393456664,batonnets tropical 100 fruits | adelie,3,milk-and-dairy-products,ice-cream,5.0,4,0.967,True
+3335440275013,galettes au miel de fleurs d oranger | maison peltier,3,unknown,unknown,7.0,4,0.967,True
+24073172,mantequilla light | milsani,2,fats-and-sauces,fats,,4,0.966,True
+3179142054473,tant pour tant | vahine,3,unknown,unknown,4.0,4,0.966,True
+3594480000553,pain d epice amande et abricot | baramel,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.966,True
+3596710538348,jamon de cebo iberico 50 de raza iberica | auchan,3,unknown,unknown,5.0,4,0.966,True
+3760107660206,minis gateaux bretons fourres pruneaux guillemot 6 pieces | guillemot,3,sugary-snacks,biscuits-and-cakes,4.0,4,0.966,True
+4044889001051,chocolat fourre menthe | vivani,3,sugary-snacks,chocolate-products,9.0,4,0.966,True
+2782130000000,vrac bacon | vrac,3,unknown,unknown,15.0,4,0.965,True
+3350033092266,creme fraiche fluide | monoprix,1,milk-and-dairy-products,milk-and-yogurt,2.0,4,0.965,True
+3760184540019,le vinaillou au vin | le vinaillou,3,sugary-snacks,biscuits-and-cakes,6.0,4,0.965,True
+4062300048928,mon premier biscuit | hipp,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.965,True
+22029102,marmelade extra confiture extra de coing | tamara,3,sugary-snacks,sweets,7.0,4,0.964,True
+3770005830977,tegument de psyllium blond | valebio,2,unknown,unknown,1.0,4,0.964,True
+7622201413675,oreo halloween | mondelez,3,sugary-snacks,biscuits-and-cakes,1.0,4,0.964,True
+8018699015610,magic pillow dark 375 gr | probios,1,unknown,unknown,2.0,4,0.964,True
+0648436200214,veggie sticks | paldo,3,unknown,unknown,10.0,4,0.963,True
+22125668,schokoladenstreusel wei | back family,3,sugary-snacks,chocolate-products,6.0,4,0.963,True
+3095759062024,roti de porc | fleury michon,3,fish-meat-eggs,processed-meat,16.0,4,0.963,True
+3533630094516,baby croissance 4 de candia | candia,3,baby-foods-and-milks,baby-foods-and-milks,18.0,4,0.963,True
+3760106090011,banh gio farine de riz farci au porc | nnx 11,3,unknown,unknown,9.0,4,0.963,True
+5601002121158,preparation pour boisson au cacao | polegar,3,unknown,unknown,3.0,4,0.963,True
+8015352318996,aceto balsamico de modena i g p | fini,2,fats-and-sauces,dressings-and-sauces,,4,0.963,True
+0201139016409,0201139016409,3,sugary-snacks,pastries,5.0,4,0.962,True
+2410721064355,escslope milanaise | le gaulois,3,unknown,unknown,11.0,4,0.962,True
+3250391828111,fromage blanc nature sucre 8x100 | paturages,3,milk-and-dairy-products,dairy-desserts,2.0,4,0.962,True
+3760079530064,3760079530064,2,sugary-snacks,sweets,,4,0.962,True
+3760295170815,langues de chat | le bio pou tous,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.962,True
+4066447436624,edles nougatbrot | dmbio,3,unknown,unknown,5.0,4,0.962,True
+8697436524716,baklava | ciloglu,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.962,True
+20276614,catago biscuits aux amandes | sondey,3,sugary-snacks,biscuits-and-cakes,6.0,4,0.961,True
+26004907,tartine et cuisson | todaydent,2,fats-and-sauces,fats,,4,0.961,True
+3270160852970,pain d epices | picard,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.961,True
+3464860010048,la galette ovale | frank le gourmand,3,sugary-snacks,biscuits-and-cakes,7.0,4,0.961,True
+3546409168288,saucisse citronnelle | you huy,3,fish-meat-eggs,processed-meat,10.0,4,0.961,True
+3760207710481,3760207710481,3,milk-and-dairy-products,dairy-desserts,10.0,4,0.961,True
+3770009939171,la limonade d aline | la limonade d aline,3,beverages,beverages,4.0,4,0.961,True
+4011800185015,samt waldfrucht | schwartau,3,sugary-snacks,sweets,9.0,4,0.961,True
+4260174655833,mini kofte boulette de boeufs | ekselans,3,fish-meat-eggs,meat,8.0,4,0.961,True
+8698613382099,schwarze sonnenblumenkerne | besler,3,unknown,unknown,4.0,4,0.961,True
+3263851613110,ravioli sauce bolognaise | leader price,3,composite-foods,one-dish-meals,15.0,4,0.96,True
+3760020508678,pate a tartiner chocolat a la noix de coco bio | jardin bio etic,3,sugary-snacks,sweets,7.0,4,0.96,True
+3770008009004,la boule | funky veggie,3,unknown,unknown,5.0,4,0.96,True
+3770013545603,biscuits epices et cranberries 100g bio | natifood,3,sugary-snacks,biscuits-and-cakes,14.0,4,0.96,True
+3260112666663,the glace | tidelice,3,unknown,unknown,4.0,4,0.959,True
+3335440275112,galettes au miel de fleurs d oranger | maison peltier,3,unknown,unknown,6.0,4,0.959,True
+5060463490997,chocolats au lait bio aux graines et cranberies | gnaw,3,sugary-snacks,chocolate-products,21.0,4,0.959,True
+3276440847032,saucisson sec de dinde | volaille francaise,3,fish-meat-eggs,processed-meat,10.0,4,0.958,True
+3350034019026,brioche vendeenne | monoprix,3,sugary-snacks,pastries,11.0,4,0.958,True
+3520059916529,miel de chataignier du piemont | les apiculteurs associes,2,sugary-snacks,sweets,1.0,4,0.958,True
+3560070967698,cereales c ur fondant au chocolat et aux noisettes no gluten | carrefour,3,cereals-and-potatoes,breakfast-cereals,14.0,4,0.958,True
+5414972116631,knoflook aioli | d l,3,fats-and-sauces,dressings-and-sauces,15.0,4,0.958,True
+8445290581181,piccolinis au fromage | buitoni,3,unknown,unknown,29.0,4,0.958,True
+03949313,protein cream | foodspring,2,sugary-snacks,sweets,,4,0.957,True
+2366369535606,2366369535606,2,fats-and-sauces,fats,,4,0.957,True
+3293680031014,florentins amandes chocolat noir | bio roc helou,3,sugary-snacks,biscuits-and-cakes,11.0,4,0.957,True
+3543930001381,3543930001381,3,sugary-snacks,biscuits-and-cakes,11.0,4,0.957,True
+3760048992213,spiruline bio | juventis,1,unknown,unknown,3.0,4,0.957,True
+3760298611742,preparation cookies chocolat au lait | ookies,3,unknown,unknown,12.0,4,0.957,True
+5200101530016,tsoureki | terkenlis,3,sugary-snacks,pastries,16.0,4,0.957,True
+5400111058252,dentelles | taste of inspiration,3,sugary-snacks,biscuits-and-cakes,5.0,4,0.957,True
+7613036562287,yes betterave et pomme | ohhh yes,3,unknown,unknown,7.0,4,0.957,True
+8713576162042,cordon de reglisse 60cm | terrasana,3,sugary-snacks,sweets,7.0,4,0.957,True
+3245364098066,haricots lingots cuisines a la graisse d oie | la belle chaurienne,3,composite-foods,one-dish-meals,8.0,4,0.956,True
+3594483002134,financier au the matcha | baramel,3,sugary-snacks,biscuits-and-cakes,6.0,4,0.956,True
+8008481732054,blanc de poulet en tranches | golfera,3,fish-meat-eggs,meat,13.0,4,0.956,True
+8714100860786,epices pour viande | knorr,3,unknown,unknown,15.0,4,0.956,True
+3095756184019,le paris sans gluten sans celeri 4 tr | fleury michon,3,fish-meat-eggs,processed-meat,7.0,4,0.955,True
+3379009004294,tarte citron vert | marie morin,3,unknown,unknown,7.0,4,0.955,True
+3396411220005,special matin chocolat | evernat,3,cereals-and-potatoes,breakfast-cereals,8.0,4,0.955,True
+3760317760031,gateau moelleux a la chataigne | le petit cevenol,3,sugary-snacks,biscuits-and-cakes,4.0,4,0.955,True
+50127504,kelloggs fruit n fibre 500g | kellogg s,3,cereals-and-potatoes,breakfast-cereals,33.0,4,0.955,True
+5400189570113,sauce hannibal | fermette,3,fats-and-sauces,dressings-and-sauces,11.0,4,0.955,True
+8852959008147,8852959008147,3,unknown,unknown,9.0,4,0.955,True
+20813741,chef to go select snack frikadellen lidl | lidl,3,unknown,unknown,25.0,4,0.954,True
+3760074410583,cookie vegan coco chocolat | grain d envie,3,sugary-snacks,biscuits-and-cakes,16.0,4,0.954,True
+3760121219428,fourres cacao | biocoop,3,sugary-snacks,biscuits-and-cakes,17.0,4,0.954,True
+3760147070232,chocolate gengibre | saldac,3,sugary-snacks,chocolate-products,5.0,4,0.954,True
+5035048128718,5035048128718,1,unknown,unknown,1.0,4,0.954,True
+5060040111338,bobby s maple flavour syrup | bobby s,2,unknown,unknown,,4,0.954,True
+8032869142807,tartare di tonno | finpesca,3,unknown,unknown,6.0,4,0.954,True
+80730750,glassa gastronomica | ponti,2,fats-and-sauces,dressings-and-sauces,,4,0.954,True
+3270160861347,crepe vietnamienne ms aux crevette | picard,3,unknown,unknown,29.0,4,0.953,True
+3438860001672,cafeneige | bernard gaborit,3,milk-and-dairy-products,dairy-desserts,7.0,4,0.953,True
+3463359004544,aloe vera drink | grace,3,beverages,beverages,3.0,4,0.953,True
+3760077187581,nougat barre de chocolat au lait | saveurs nature,3,sugary-snacks,chocolate-products,12.0,4,0.953,True
+3760224160344,tarte aux noix | desgourmets,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.953,True
+3375160234129,tartinable de thon blanc haricots et curry bio | les bons moments,3,unknown,unknown,13.0,4,0.952,True
+3700225604997,elite fitness barres pommes | stc nutrition,1,unknown,unknown,3.0,4,0.952,True
+3760019590134,miel | delices des abeilles,2,sugary-snacks,sweets,,4,0.952,True
+5949096480202,5949096480202,2,fats-and-sauces,dressings-and-sauces,,4,0.952,True
+8936082240114,hoanh thanh | bao dong,3,unknown,unknown,7.0,4,0.952,True
+00899710,sweet salty popcorn | marks spencers,3,unknown,unknown,4.0,4,0.951,True
+00952279,organic reduced sugar strawberry preserves | trader joe s,3,sugary-snacks,sweets,5.0,4,0.951,True
+3104680661067,orange sanguine | la trinquelinette,3,sugary-snacks,sweets,2.0,4,0.951,True
+3111902100143,granola chocolat noir intense amandes effilees | charles vignon,3,cereals-and-potatoes,breakfast-cereals,16.0,4,0.951,True
+3477000017968,souris d agneau | lidl,3,fish-meat-eggs,meat,21.0,4,0.951,True
+4022447002092,hahnchenbrust sandwich | fabry s,3,composite-foods,sandwiches,21.0,4,0.951,True
+8420878615137,baton de chorizo | le gusta,1,unknown,unknown,4.0,4,0.951,True
+20284855,the | lidl lord nelson,1,beverages,beverages,3.0,4,0.95,True
+26037189,bio aux pepites de chocolat | simplement bon bio,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.95,True
+3560071255954,ailes de poulet fermier au paprika bio | carrefour,3,fish-meat-eggs,meat,12.0,4,0.95,True
+3760089334560,girasoli frais au fromage de chevre a la noix et au miel | palais des mets,3,cereals-and-potatoes,cereals,20.0,4,0.95,True
+3770009699259,biofair nutrition | biofair,3,sugary-snacks,biscuits-and-cakes,5.0,4,0.95,True
+4006040168478,weiss kuverture | rapunzel,3,sugary-snacks,chocolate-products,6.0,4,0.95,True
+7310340464398,dansukker ekologisk ljus sirap | dansukker,3,unknown,unknown,3.0,4,0.95,True
+8781784926428,confitures quetsches mirabelles | comptoir des confitures,3,sugary-snacks,sweets,5.0,4,0.95,True
+1000000000110,pepites de chocolat noir 60 | la fourche,3,unknown,unknown,7.0,4,0.949,True
+3176800032392,8x8g sucre vanille | natali,3,unknown,unknown,3.0,4,0.949,True
+3355710818467,3355710818467,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.949,True
+3491500000268,confiture de myrtilles sauvages | bellamy,1,sugary-snacks,sweets,2.0,4,0.949,True
+3760041608142,saucisses viennoises thierry schweitzer 4 pieces | thierry schweitzer,3,unknown,unknown,16.0,4,0.949,True
+3760077187642,bouchees de chocolat au lait coco | saveurs nature,3,sugary-snacks,sweets,11.0,4,0.949,True
+3348700200052,lasagnes saumon epinards | les plats a partager,3,composite-foods,one-dish-meals,19.0,4,0.948,True
+4030957791818,biscuits oats quot pecheh e ovsianoe quot box16 500g | waldemar volker,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.948,True
+4048885043244,couscous pour salade | natur compagnie,3,unknown,unknown,16.0,4,0.948,True
+13282038,yop | yoplait,1,beverages,beverages,3.0,4,0.947,True
+3270160899470,8 panini aperitifs | picard,3,composite-foods,sandwiches,35.0,4,0.947,True
+4056489370222,bio sorbet plein fruit fraise | gelatelli,1,milk-and-dairy-products,ice-cream,2.0,4,0.947,True
+5412093130017,moambe | guinea,3,unknown,unknown,4.0,4,0.947,True
+2208792035035,2208792035035,3,fish-meat-eggs,meat,11.0,4,0.946,True
+3273220187524,go soja chocolat | sojade,1,beverages,plant-based-milk-substitutes,0.0,4,0.946,True
+5016084293660,swiss vegetable vegan bouillon powder | marigold,3,unknown,unknown,24.0,4,0.946,True
+5060482840209,apple raisin oat bar | deliciously ella,3,beverages,beverages,9.0,4,0.946,True
+9339607000016,9339607000016,3,unknown,unknown,9.0,4,0.946,True
+20163716,champignons | ernte krone,1,milk-and-dairy-products,ice-cream,1.0,4,0.945,True
+26028286,assaisonnement pour viandes roties | d antelli,3,unknown,unknown,5.0,4,0.945,True
+3246990037337,oeufs de lompe noirs | la barre,1,fish-meat-eggs,fish-meat-eggs,1.0,4,0.945,True
+3270160864164,eminces se dinde sauce au citron linguines completes | picard,3,composite-foods,one-dish-meals,39.0,4,0.945,True
+3419390407073,4 buns nature au sesame | l angelus,3,cereals-and-potatoes,bread,17.0,4,0.945,True
+3532420102028,3532420102028,3,sugary-snacks,biscuits-and-cakes,7.0,4,0.945,True
+3760148292084,emiette de saumon asperge et citron | la perle des dieux,3,unknown,unknown,13.0,4,0.945,True
+3760255302171,briochettes artisanales chocolat | merci mamie,3,sugary-snacks,pastries,1.0,4,0.945,True
+0612322000202,nairn s on the go fruit seed oatcakes | nairn s,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.944,True
+3156250242152,jean nicolas 2655g betteraves cubes assaisonnees | jean nicolas,3,salty-snacks,salty-and-fatty-products,7.0,4,0.944,True
+3263855095639,pur jus de carottes bio | franprix,1,beverages,beverages,2.0,4,0.944,True
+3329770014497,yop | yoplait yop,1,beverages,beverages,4.0,4,0.944,True
+3355430001989,confiture citron vert | maison herbin,3,sugary-snacks,sweets,2.0,4,0.944,True
+3370077582301,3370077582301,3,sugary-snacks,chocolate-products,12.0,4,0.944,True
+3556420291353,3556420291353,3,cereals-and-potatoes,bread,11.0,4,0.944,True
+3564700790830,riz au lait sur lit de caramel | delisse,3,milk-and-dairy-products,dairy-desserts,13.0,4,0.944,True
+3770000451818,riz au lait au caramel beurre sale 125 | invitation a la ferme,3,milk-and-dairy-products,dairy-desserts,4.0,4,0.944,True
+3770019163238,3770019163238,3,composite-foods,sandwiches,11.0,4,0.944,True
+4003740037301,confiture de framboises | annes feinste,1,sugary-snacks,sweets,4.0,4,0.944,True
+4056489849605,decafeine espresso | bellarom,1,beverages,teas-and-herbal-teas-and-coffees,1.0,4,0.944,True
+0059749972543,maple butter | irresistibles,2,fats-and-sauces,fats,1.0,4,0.943,True
+3560071534943,etoile de noel | carrefour,3,sugary-snacks,pastries,11.0,4,0.943,True
+3596710380930,cookie pepites de chocolat | auchan bio,3,sugary-snacks,biscuits-and-cakes,14.0,4,0.943,True
+3770011298020,veggine fraisier | la veggisserie,3,unknown,unknown,14.0,4,0.943,True
+3800837436075,3800837436075,3,fish-meat-eggs,processed-meat,7.0,4,0.943,True
+6974806040185,6974806040185,2,unknown,unknown,,4,0.943,True
+3770009392013,saucisses cuites de poulet aubergines bio et thym | la popote compagnie,3,fish-meat-eggs,meat,9.0,4,0.942,True
+4260715291568,holy pasteque holy | holy,1,beverages,beverages,1.0,4,0.942,True
+8718924017685,kokos cacao bites | raw organic food,3,sugary-snacks,sweets,10.0,4,0.942,True
+0029000026131,0029000026131,3,unknown,unknown,11.0,4,0.941,True
+0044000030384,wheat thins | nabisco,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.941,True
+3242611110465,eyguebelle sirop de citron cedrat tonique 50 cl | eyguebelle,3,beverages,beverages,9.0,4,0.941,True
+3760096060025,canistrelli au vin blanc | marioni,3,sugary-snacks,biscuits-and-cakes,6.0,4,0.941,True
+3760270250044,sandwich crudite chevre seguin | crous resto,3,composite-foods,sandwiches,24.0,4,0.941,True
+44446666,miel de fleurs | st georges,2,sugary-snacks,sweets,,4,0.941,True
+5425037050135,pain de figues | ana luz,3,sugary-snacks,sweets,2.0,4,0.941,True
+00575072,iced tea orange chai | marks and spencer,1,beverages,beverages,10.0,4,0.94,True
+3441260003191,ti punch citron vert rhum | l epicurien,1,sugary-snacks,sweets,5.0,4,0.94,True
+3760016580466,extrait de propolis sans alcool 15 ml ballot flurin | ballot flurin,3,unknown,unknown,4.0,4,0.94,True
+3770013313073,confiture mangue | creation gourmande,1,sugary-snacks,sweets,2.0,4,0.94,True
+7613356086951,pizza verdura e feta | betty bossi,3,composite-foods,pizza-pies-and-quiches,25.0,4,0.94,True
+8712100536915,8712100536915,2,fats-and-sauces,fats,,4,0.94,True
+0016229920517,soy milk | foco,3,beverages,beverages,4.0,4,0.939,True
+00481496,king prawn bhuna | marks spencers,3,unknown,unknown,35.0,4,0.939,True
+0850565007149,0850565007149,3,fish-meat-eggs,meat,12.0,4,0.939,True
+3014015225430,3014015225430,3,fish-meat-eggs,processed-meat,7.0,4,0.939,True
+3222476424815,the vert glace saveur menthe | casino,3,beverages,beverages,13.0,4,0.939,True
+3276550193425,3276550193425,3,composite-foods,sandwiches,25.0,4,0.939,True
+3411810000055,tourte des pyrenees | belaunza,3,sugary-snacks,biscuits-and-cakes,7.0,4,0.939,True
+3560071503116,creme legere fluide | carrefour,1,milk-and-dairy-products,milk-and-yogurt,6.0,4,0.939,True
+3760253290821,cake marbre | promecop,3,sugary-snacks,biscuits-and-cakes,11.0,4,0.939,True
+8410152055155,figuritas de mazapan | la fama,3,sugary-snacks,sweets,4.0,4,0.939,True
+2711817000000,filiere qualite carrefour hache de poulet | carrefour filiere qualite,3,fish-meat-eggs,meat,7.0,4,0.938,True
+3033710063109,p tite cereale caramel | nestle,3,baby-foods-and-milks,baby-foods,22.0,4,0.938,True
+3250392746865,batonnets 100 fruits fraise banane peche abricot p tits prods | adelie,1,milk-and-dairy-products,ice-cream,16.0,4,0.938,True
+3261055949905,3261055949905,3,composite-foods,one-dish-meals,1.0,4,0.938,True
+3368953516205,coquilles au noix de st jacques st brieuc 2x100g | u,3,unknown,unknown,17.0,4,0.938,True
+336895351620500,coquilles au noix de st jacques st brieuc 2x100g | u,3,unknown,unknown,17.0,4,0.938,True
+3564700443392,batonnets de poulet | marque repere,3,fish-meat-eggs,meat,8.0,4,0.938,True
+3700311801736,coulommiers au lait pasteurise | tlj,3,sugary-snacks,biscuits-and-cakes,4.0,4,0.938,True
+3770018778716,3770018778716,3,sugary-snacks,sweets,3.0,4,0.938,True
+4010355199898,bio dinkel apfel kekse | babylove,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.938,True
+0034000473397,reese s white eggs | reese s,3,sugary-snacks,sweets,1.0,4,0.937,True
+0210863026370,0210863026370,3,milk-and-dairy-products,cheese,6.0,4,0.937,True
+0252064017054,briochette | leclerc,3,sugary-snacks,pastries,12.0,4,0.937,True
+2000000148102,beef jerky original | cherky,3,fish-meat-eggs,meat,6.0,4,0.937,True
+3273625873428,ribs bacon oignon | coopers,3,fish-meat-eggs,meat,6.0,4,0.937,True
+3337040002617,fars bretons aux pommes | galettes bertel,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.937,True
+3361770120396,figues violette de sollies | juliette serraille,3,sugary-snacks,sweets,6.0,4,0.937,True
+336895894675500,pizza 4 fromaggi 400g | u,3,unknown,unknown,15.0,4,0.937,True
+3464878159623,300g pain d epices essene quinoa sarrasin germe | gaia,3,cereals-and-potatoes,bread,8.0,4,0.937,True
+3586410423440,fricassee royale assortiment de fruits de mer surgeles | gimbert ocean,1,unknown,unknown,13.0,4,0.937,True
+3700942500077,miel d arbousier | le comptoir du miel,2,sugary-snacks,sweets,,4,0.937,True
+3760037491048,cerf d alsace forestier | jardins d alsace,3,unknown,unknown,13.0,4,0.937,True
+5057780011882,5057780011882,3,salty-snacks,nuts,22.0,4,0.937,True
+5400101030190,car focaccia sel de mer et romarin | carrefour,3,composite-foods,one-dish-meals,13.0,4,0.937,True
+0016229905521,cock brand coconut juice | cock brand,3,beverages,beverages,6.0,4,0.936,True
+1700286800002,kottbullar | ikea,3,fish-meat-eggs,meat,13.0,4,0.936,True
+3257988272548,gache tranchee | patrimoine gourmand,3,sugary-snacks,pastries,15.0,4,0.936,True
+3361779994943,bbq sauce | senchou,3,fats-and-sauces,dressings-and-sauces,14.0,4,0.936,True
+3380380057748,vite un moelleux | primeal,3,sugary-snacks,biscuits-and-cakes,7.0,4,0.936,True
+7350095861011,jerky d elan | renjer,3,fish-meat-eggs,processed-meat,7.0,4,0.936,True
+8718924019306,mini snacker betterave | raw organic food,3,unknown,unknown,3.0,4,0.936,True
+8719979201579,fruit et nutbar prunes | 2keep,3,sugary-snacks,biscuits-and-cakes,8.0,4,0.936,True
+00200011,cheesy garlic slice | marks spencers,3,composite-foods,sandwiches,10.0,4,0.935,True
+3111902100167,chicoree bio | charles vignon,1,unknown,unknown,1.0,4,0.935,True
+3266191067261,lentilles corail et houmous petits pois menthe | la vie claire,3,salty-snacks,salty-and-fatty-products,25.0,4,0.935,True
+3760121210265,gouter fourre cacao 16 | biocoop,3,sugary-snacks,biscuits-and-cakes,18.0,4,0.935,True
+5000128975889,sweet salted popcorn | coop,3,unknown,unknown,4.0,4,0.935,True
+3021690011364,taboule aux tomates | zapetti,3,composite-foods,one-dish-meals,16.0,4,0.934,True
+3021690011371,taboule tomates fraiches | zapetti,3,composite-foods,one-dish-meals,12.0,4,0.934,True
+3263858678419,prefou ail | leader price,3,salty-snacks,appetizers,19.0,4,0.934,True
+3596710537419,yaourt a la grecque brebis sur lit de chataigne | auchan,3,unknown,unknown,9.0,4,0.934,True
+8411823504804,fondue de chocolate sin gluten y sin leche tarrina | miguelanez,3,sugary-snacks,sweets,4.0,4,0.934,True
+00503730,hollandaise sauce | m s food,3,fats-and-sauces,dressings-and-sauces,11.0,4,0.933,True
+1230000168007,feastables milk crunch | feastables,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.933,True
+3483190092524,boudins blancs aux raisins et sauternes | bioporc,3,fish-meat-eggs,offals,11.0,4,0.933,True
+3760042692621,rissoles aux pruneaux | maison blieux,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.933,True
+4006040054429,rapunzel kokos happen zartbitter 50 gr stuck | rapunzel,3,sugary-snacks,sweets,11.0,4,0.933,True
+4056489618713,yaourt aux fruits avec morceaux | lidl,1,milk-and-dairy-products,milk-and-yogurt,1.0,4,0.933,True
+5011308307055,suesses mango chutney 340g pataks | patak s,3,sugary-snacks,sweets,7.0,4,0.933,True
+7613312010839,patissier marzipan grun | patissier,3,sugary-snacks,sweets,1.0,4,0.933,True
+8712423041424,margarine | unilever,2,fats-and-sauces,fats,,4,0.933,True
+0200412065271,poulet roti | e leclerc,3,fish-meat-eggs,meat,11.0,4,0.932,True
+0202089021321,brioche couronne | leclerc,3,unknown,unknown,8.0,4,0.932,True
+17553803,volvic zest citron | volvic,3,unknown,unknown,8.0,4,0.932,True
+2000000146143,filet de merlu ecrase de pomme de terre et carotte sauce chermoula | foodles,3,composite-foods,one-dish-meals,35.0,4,0.932,True
+3102621002504,nougat noir | le roy rene,3,sugary-snacks,sweets,7.0,4,0.932,True
+3442450000877,minute fruitee mirabelles | minute fruitee,1,unknown,unknown,3.0,4,0.932,True
+3701002403741,yaourt brasse sur lit de chataignes | monbertille,3,milk-and-dairy-products,milk-and-yogurt,4.0,4,0.932,True
+3760003440292,ultra citron | biscuiterie amiel,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.932,True
+3760324847398,cookies gout tout choco bio | la fourche,3,sugary-snacks,biscuits-and-cakes,14.0,4,0.932,True
+3760373401749,navette thon oeuf | the bread bandits,3,composite-foods,sandwiches,45.0,4,0.932,True
+3770033065228,sauce worcester | sosu,3,fats-and-sauces,dressings-and-sauces,11.0,4,0.932,True
+7610502117224,minipic | grischuna,3,fish-meat-eggs,processed-meat,11.0,4,0.932,True
+8412600009345,natural 100 | bimbo,3,cereals-and-potatoes,bread,9.0,4,0.932,True
+3032825214659,madeleine l impertinente | au coeur de la vie,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.931,True
+3068320125190,bulles de fruits badoit | badoit,1,beverages,beverages,2.0,4,0.931,True
+3347430011457,speculoos de petit epeautre bio | moulin des moines,3,sugary-snacks,biscuits-and-cakes,11.0,4,0.931,True
+3380380062834,preparation pour cake chataigne et souchet | ma vie sans gluten,3,unknown,unknown,9.0,4,0.931,True
+3700238309308,5 fruits rouges | jean d audignac,1,sugary-snacks,sweets,7.0,4,0.931,True
+26020426,vinaigre pour condiments | aldi,3,unknown,unknown,7.0,4,0.93,True
+3269710600529,preparation pour bonbons au piment | le coq noir,3,unknown,unknown,15.0,4,0.93,True
+3368953212664,girasoli au foie gras | u,3,unknown,unknown,28.0,4,0.93,True
+3546580550551,pops corn sucre | family chips,3,unknown,unknown,4.0,4,0.93,True
+3701696800758,pains burger | biocoop,3,cereals-and-potatoes,bread,17.0,4,0.93,True
+3760012140053,glace artisanale francaise sorbet framboise | philippe faur,3,milk-and-dairy-products,ice-cream,6.0,4,0.93,True
+3760208040082,far breton | maison hemery,3,sugary-snacks,biscuits-and-cakes,7.0,4,0.93,True
+5415294000127,galettes artisanales au sucre perle | luc m,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.93,True
+7622300719302,philadelphia light | mondelez,3,milk-and-dairy-products,cheese,8.0,4,0.93,True
+9310072022932,jatz clix arnott s | arnott s,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.93,True
+0832697000625,plantain chips smoked chili | samai,3,unknown,unknown,2.0,4,0.929,True
+3278072011201,pain d epices leckerli | leckerli d alsace,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.929,True
+3701239900273,le cookie super fin et croustillant | michel et augustin,3,sugary-snacks,biscuits-and-cakes,11.0,4,0.929,True
+3760093911832,biscuits petit dejeuner | c tro bon,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.929,True
+5411462000715,saint nicolas speculoos bio | maya fair trade,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.929,True
+7613404016855,toast soleil | m classic,3,cereals-and-potatoes,bread,14.0,4,0.929,True
+8004583593074,crackers avec romarin | lema,3,cereals-and-potatoes,cereals,6.0,4,0.929,True
+3175681272927,gerble organic muesli fig apricot spelt cookie 132g 4 7oz | gerble bio,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.928,True
+3273221119104,vegetal aux ferments de kefir | sojade,3,sugary-snacks,sweets,8.0,4,0.928,True
+3760025859409,pate a tartiner | maison jonquier,3,sugary-snacks,sweets,9.0,4,0.928,True
+3760147042048,sirop de framboise | super aravis,3,beverages,beverages,4.0,4,0.928,True
+3770012538040,yaourt brasse pruneaux | lou cantou,3,milk-and-dairy-products,milk-and-yogurt,5.0,4,0.928,True
+5425003150029,gaufre au sucre | la belgique gourmande,3,sugary-snacks,biscuits-and-cakes,8.0,4,0.928,True
+8435185955463,original | orangina,3,beverages,beverages,15.0,4,0.928,True
+3236330001289,3236330001289,3,composite-foods,sandwiches,19.0,4,0.927,True
+3250393052958,gache pepites chocolat en tranche bio 400g | trad p c,3,sugary-snacks,pastries,15.0,4,0.927,True
+3270160313181,dentelles sucre candi et noix de cajoi | la petite epicerie par picard,3,sugary-snacks,biscuits-and-cakes,5.0,4,0.927,True
+3281580130005,cigarettes chocolat | biscuiterie du quercy,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.927,True
+3428390001327,grattons de canard a l echalote | maison torres,3,fish-meat-eggs,meat,4.0,4,0.927,True
+3760278863512,sable bio thym romarin | paysans d ici,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.927,True
+4006182005679,dinkel kokos kekse | sommer,3,sugary-snacks,biscuits-and-cakes,6.0,4,0.927,True
+5410803300897,sauce brazil | colona,3,fats-and-sauces,dressings-and-sauces,5.0,4,0.927,True
+5901104005029,bio coco nature | vemondo,3,sugary-snacks,sweets,9.0,4,0.927,True
+3123349016109,les bienfaits multifruits eau de coco | joker,1,beverages,beverages,17.0,4,0.926,True
+3174061039273,leonce blanc | leonce blanc,3,sugary-snacks,sweets,4.0,4,0.926,True
+3175681099104,vitaflor infusion tisane thym 18 sachets de 1 | vitaflor,1,beverages,beverages,2.0,4,0.926,True
+3256220207041,halloumi aop 24 mg | u,3,unknown,unknown,6.0,4,0.926,True
+3302740030888,blanc de poulet zero nitrite | felix et lucien,3,fish-meat-eggs,meat,15.0,4,0.926,True
+3350034011174,skyr vanille | monoprix,3,milk-and-dairy-products,dairy-desserts,7.0,4,0.926,True
+3370930720000,3370930720000,2,sugary-snacks,sweets,,4,0.926,True
+3389090020141,mousse de thon | sylvain bichicchi,3,fish-meat-eggs,fish-and-seafood,6.0,4,0.926,True
+3700531215641,sable coco | robin du bio,3,unknown,unknown,8.0,4,0.926,True
+2670928022965,donuts milka x4 decongele | milka,3,sugary-snacks,biscuits-and-cakes,2.0,4,0.925,True
+3258260023117,cao allege en sucre | supplex,3,unknown,unknown,10.0,4,0.925,True
+3266191105451,ravioli aux legumes | la vie claire,3,cereals-and-potatoes,cereals,30.0,4,0.925,True
+3272770097062,tartare cranberry poivres | savencia,3,milk-and-dairy-products,cheese,10.0,4,0.925,True
+3456300012934,ravioli champignons a la creme | jardin bio etic,3,cereals-and-potatoes,cereals,47.0,4,0.925,True
+0850004867891,cherish sweet heart | cacao latte superfood drink mix,3,beverages,beverages,3.0,4,0.924,True
+29112869,bio couscous et legumes | golden sun,3,unknown,unknown,12.0,4,0.924,True
+3033491512759,ptite danette bio saveur chocolat au lait 65 g x 6 | danone,3,milk-and-dairy-products,dairy-desserts,10.0,4,0.924,True
+3155570210216,3155570210216,1,salty-snacks,nuts,1.0,4,0.924,True
+3540881005253,lasagnes chevre epinards | tradition de vendee,3,composite-foods,one-dish-meals,18.0,4,0.924,True
+3760105900021,crepes bretonnes | fred eric,3,unknown,unknown,7.0,4,0.924,True
+3770004261437,3770004261437,3,sugary-snacks,biscuits-and-cakes,4.0,4,0.924,True
+8009213231548,marmellate senza zucchero az agr s benedetto bio susina | san benedetto,2,sugary-snacks,sweets,,4,0.924,True
+8680746000186,loqum | turkish delight,3,sugary-snacks,sweets,7.0,4,0.924,True
+3175460030090,fromage au lait pasteurise aux 3 noix et figue | bel,3,milk-and-dairy-products,cheese,13.0,4,0.923,True
+3379670022009,ravioli ricotta epinards | paul louise,3,cereals-and-potatoes,cereals,14.0,4,0.923,True
+3760070920505,confiture aubepine poire | confiture du pays du gout doux,3,sugary-snacks,sweets,2.0,4,0.923,True
+4260028361095,flocons de levure nutritionnelle | bioreal,3,unknown,unknown,3.0,4,0.923,True
+87172706,penotti chocopasta fair trade | penotti,3,sugary-snacks,sweets,11.0,4,0.923,True
+0734027972711,ginger syrup | the ginger party,3,beverages,beverages,2.0,4,0.922,True
+3251514246003,tarte tatin | marie,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.922,True
+3760252721050,rillettes du cotentin | le pere roupsard,3,salty-snacks,salty-and-fatty-products,5.0,4,0.922,True
+4006040488897,nirwana vegan | rapunzel,3,sugary-snacks,chocolate-products,11.0,4,0.922,True
+8935005305848,taro | crisp bits,3,unknown,unknown,3.0,4,0.922,True
+0000800000002,epices a pain d epices | fortwenger,3,unknown,unknown,8.0,4,0.921,True
+1200101017993,pink cranberry | ocean spray,1,beverages,beverages,9.0,4,0.921,True
+3154230810315,jambon cuit a l etouffee herta sans nitrite bio | herta bio,3,fish-meat-eggs,processed-meat,9.0,4,0.921,True
+3242010000015,pate recette landaise | henri piquet,3,fish-meat-eggs,processed-meat,10.0,4,0.921,True
+3379670021972,ravioli b uf mascarpone | paul et louise,3,composite-foods,one-dish-meals,15.0,4,0.921,True
+3547567001066,5 mini cakes bio nature | la boite a cake,3,sugary-snacks,biscuits-and-cakes,11.0,4,0.921,True
+0030000012406,instant oatmeal with real raisin date walnut | quaker,3,cereals-and-potatoes,breakfast-cereals,8.0,4,0.92,True
+1602658510000,mini croustades | ikea,3,cereals-and-potatoes,cereals,7.0,4,0.92,True
+3162050110478,oignon grille de france | sainte lucie,1,unknown,unknown,1.0,4,0.92,True
+3279231549016,creme aux oeufs praline sur lit au caramel | la fermiere,3,milk-and-dairy-products,dairy-desserts,16.0,4,0.92,True
+3397131003930,terrine aux saveurs forestieres | micouleau,3,unknown,unknown,5.0,4,0.92,True
+3456300018318,nouilles au curry | jardin bio etic,3,cereals-and-potatoes,cereals,34.0,4,0.92,True
+3770002597309,sables nature | kocolo zaza,3,sugary-snacks,biscuits-and-cakes,4.0,4,0.92,True
+40397627,apfelmus | leidel,3,unknown,unknown,6.0,4,0.92,True
+5600872801276,super vegan protein red berries goji with digezyme | iswari,1,unknown,unknown,12.0,4,0.92,True
+8019428007272,8019428007272,3,unknown,unknown,5.0,4,0.92,True
+8030583004241,giro tondu alla pizzaiola | boni in tavola,3,salty-snacks,appetizers,16.0,4,0.92,True
+8934743032900,jackfruit chips | vinamit,3,unknown,unknown,3.0,4,0.92,True
+0096619969401,balsamic vinegar of modena by kirkland signature 33 8 fl oz 33 8 fl oz | signature,1,unknown,unknown,3.0,4,0.919,True
+3175681054332,cerechoc farine de mais et de riz | gerble,3,cereals-and-potatoes,breakfast-cereals,5.0,4,0.919,True
+3250393047121,pain aux graines de lin | intermarche,3,cereals-and-potatoes,bread,13.0,4,0.919,True
+3263859550813,tripes a la mode de caen | leader price,3,fish-meat-eggs,offals,13.0,4,0.919,True
+3372900901594,panna cotta | marie morin,3,milk-and-dairy-products,dairy-desserts,3.0,4,0.919,True
+3558851201383,pain amandes noisettes et raisins | boulangerie gauthier,3,cereals-and-potatoes,bread,7.0,4,0.919,True
+3663458005224,3663458005224,2,unknown,unknown,,4,0.919,True
+3760224160627,3760224160627,3,unknown,unknown,4.0,4,0.919,True
+3770000451870,riz au lait caramel | invitation a la ferme,3,milk-and-dairy-products,milk-and-yogurt,4.0,4,0.919,True
+2022203899999,ginger and lemon cookies | hema,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.918,True
+3095758098017,recette a l italienne au miel 6 tr | fleury michon,3,fish-meat-eggs,processed-meat,7.0,4,0.918,True
+3162900036804,confiture d abricot blanc rose | albert menes,3,sugary-snacks,sweets,2.0,4,0.918,True
+3483190092791,bioporc | bioporc,3,fish-meat-eggs,meat,8.0,4,0.918,True
+3700214611555,noir perou eclats de menthe | alter eco,3,sugary-snacks,chocolate-products,12.0,4,0.918,True
+3760074411719,palets caramel | brieuc,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.918,True
+2245368060367,2245368060367,3,unknown,unknown,25.0,4,0.917,True
+3061990143228,mini bn bio choco tablette | mini bn,3,sugary-snacks,biscuits-and-cakes,14.0,4,0.917,True
+3270160863013,bao burger katsu | picard,3,composite-foods,sandwiches,59.0,4,0.917,True
+3501940122922,chocolat au lait et noisette bio | bovetti chocolatier,3,unknown,unknown,8.0,4,0.917,True
+3537580706390,pate de volaille au piment d espelette | henaff,3,fish-meat-eggs,meat,9.0,4,0.917,True
+3760052230639,confiture extra abricots a la fleur d oranger | karine jeff,3,sugary-snacks,sweets,3.0,4,0.917,True
+3760094313710,cookie chocolat blanc macadamia | aline olivier,3,sugary-snacks,biscuits-and-cakes,18.0,4,0.917,True
+4028864014021,citrobiotic epp bio 100 ml citrobiotic | sanitas,1,unknown,unknown,8.0,4,0.917,True
+5059604639319,dark apple cider vinegar | h b,2,fats-and-sauces,dressings-and-sauces,,4,0.917,True
+20469900,pesto siciliano | baresa,3,fats-and-sauces,dressings-and-sauces,11.0,4,0.916,True
+3175681880078,hache vegetal | cereal bio,3,unknown,unknown,22.0,4,0.916,True
+3290353013155,cot citron | chan ou teung,3,beverages,beverages,7.0,4,0.916,True
+3323790007460,pate en croute 2 tr label rouge | maison monterrat,3,fish-meat-eggs,processed-meat,3.0,4,0.916,True
+3564700654422,pralin tablier blanc | marque repere,3,sugary-snacks,sweets,4.0,4,0.916,True
+3579370906214,cassoulet au confit de canard | j barthouil,3,composite-foods,one-dish-meals,26.0,4,0.916,True
+3770005734039,3770005734039,3,milk-and-dairy-products,milk-and-yogurt,3.0,4,0.916,True
+7613036602372,le bon vegetal | herta,3,unknown,unknown,26.0,4,0.916,True
+8697404763208,jus de grenade | pomixir,1,beverages,beverages,7.0,4,0.916,True
+9004998901012,organic soya snack | landgarten,3,unknown,unknown,2.0,4,0.916,True
+3184340930627,crac o choc au chocolat lait | pural,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.915,True
+3701028200034,bruschetta de sophie jambon parmesan | sophie h co,3,composite-foods,pizza-pies-and-quiches,28.0,4,0.915,True
+3760041606117,schweitzer | thierry schweitzer,3,fish-meat-eggs,processed-meat,18.0,4,0.915,True
+3760103006695,bouillon de volaille bio deshydrate | bio,3,unknown,unknown,12.0,4,0.915,True
+3760188080108,tablette de chocolat noir 70 piment | les supremes,3,sugary-snacks,chocolate-products,5.0,4,0.915,True
+3760201602324,mouline aux girolles | les cepenades,3,composite-foods,one-dish-meals,12.0,4,0.915,True
+4260380661512,hack aus bio soja | like meat,3,unknown,unknown,9.0,4,0.915,True
+6947593015254,soy sauce | pearl river bridge,1,fats-and-sauces,dressings-and-sauces,1.0,4,0.915,True
+00809894,hot beef curry | marks spencer,3,unknown,unknown,21.0,4,0.914,True
+2000000339641,choux chantilly | super u,3,unknown,unknown,8.0,4,0.914,True
+2687053027093,aiguillettes de canard marinees a la fleur de sel | delpeyrat,3,fish-meat-eggs,meat,8.0,4,0.914,True
+2687053032479,aiguillettes de canard | delpeyrat,3,fish-meat-eggs,meat,8.0,4,0.914,True
+3262970703337,creme fraiche epaisse entiere 32 mg | alsace lait,1,milk-and-dairy-products,milk-and-yogurt,2.0,4,0.914,True
+3274490970434,sirop au sucre de canne myrtille | meneau,1,beverages,beverages,5.0,4,0.914,True
+3370077586774,chocolat framboise | ikalia,3,sugary-snacks,chocolate-products,10.0,4,0.914,True
+3389090022374,craquines apero aux olives vertes et herbes de provence | bioco corico,3,unknown,unknown,13.0,4,0.914,True
+3492500052127,galettes de soja provencales cuites | cite marine,3,unknown,unknown,20.0,4,0.914,True
+3580280710013,amandes sucrees sachet | agidra,3,sugary-snacks,sweets,10.0,4,0.914,True
+3760077181954,chocolat noir 70 fourre framboise | saveurs natures,3,sugary-snacks,chocolate-products,12.0,4,0.914,True
+3760109056038,cookie tout chocolat vrac | belledonne,3,sugary-snacks,biscuits-and-cakes,2.0,4,0.914,True
+4104420202962,biscuits a l epeautre | alnatura,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.914,True
+5400247064387,tortelloni ricotta spinaci | winny,3,composite-foods,one-dish-meals,19.0,4,0.914,True
+8003100817372,pasta sfoglia fresca rotonda | selex,3,sugary-snacks,pastries,9.0,4,0.914,True
+0072700102742,borscht with diced beets | manischewitz,3,composite-foods,one-dish-meals,6.0,4,0.912,True
+3017239004850,vinaigre balsamique | tramier,2,fats-and-sauces,dressings-and-sauces,2.0,4,0.912,True
+3266191054971,yaourt aux abricots | la vie claire,3,milk-and-dairy-products,milk-and-yogurt,4.0,4,0.912,True
+3575883002122,l essentiel sorbet plein fruit framboises | adelie,3,milk-and-dairy-products,ice-cream,3.0,4,0.912,True
+3760324452240,terrine savagnin | le bocal comtois,3,fish-meat-eggs,processed-meat,6.0,4,0.912,True
+3770010399476,barre coco vanille | nutripure,3,sugary-snacks,biscuits-and-cakes,7.0,4,0.912,True
+5016084811376,vegan bouillon powder | marigold,3,unknown,unknown,9.0,4,0.912,True
+5310146004509,gelbe kirschpaprika | merak,3,unknown,unknown,6.0,4,0.912,True
+5410986040153,pur natur bio sublime 70 fruit | pur natur,1,sugary-snacks,sweets,3.0,4,0.912,True
+8410902001173,baked beans | la norenense,3,composite-foods,one-dish-meals,14.0,4,0.912,True
+0099482431440,goat cheese pesto thin crust pizza goat cheese pesto | 365 everyday value,3,composite-foods,pizza-pies-and-quiches,17.0,4,0.911,True
+3180050611672,fromage de tete aux cornichons | lidl,3,fish-meat-eggs,processed-meat,1.0,4,0.911,True
+3700214610084,chocolat blanc nougatine amande | alter eco,3,sugary-snacks,chocolate-products,8.0,4,0.911,True
+3800023601690,3800023601690,3,unknown,unknown,9.0,4,0.911,True
+4007680106745,bio geflugel fond bruhe | escoffier culinaire,3,unknown,unknown,18.0,4,0.911,True
+8001100067964,gaufrettes creme lait et vanille | balocco,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.911,True
+0044000030377,wheat thins crackers original | nabisco,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.91,True
+20228033,bio crunchy musli | bio sonne,3,unknown,unknown,11.0,4,0.91,True
+3270160897902,tarte soleil au pesto rosso | picard,3,salty-snacks,appetizers,29.0,4,0.91,True
+3287390069443,friand charcutier a la viande | instant traiteur,3,composite-foods,one-dish-meals,2.0,4,0.91,True
+3364699335001,patate douce sucree | marque coq,3,sugary-snacks,sweets,3.0,4,0.91,True
+3368952503688,cassolettes lutees de veloute de potiron aux marron epices de noel | u,3,unknown,unknown,26.0,4,0.91,True
+3760121216922,biscuit aperitif tomate oignon 2 | biocoop,3,unknown,unknown,13.0,4,0.91,True
+3760189740056,tablette choc fleurs epices chai | chocolat guilleminot,3,sugary-snacks,chocolate-products,9.0,4,0.91,True
+4019738141691,veggie chick n nuggets | veggie life,3,unknown,unknown,22.0,4,0.91,True
+5000169258033,finely sliced british wiltshire cured honey roast ham | waitrose,3,unknown,unknown,8.0,4,0.91,True
+7610845105117,joyurt abricot | coop naturaplan,3,milk-and-dairy-products,milk-and-yogurt,7.0,4,0.91,True
+8411587800082,dona pepa salsa balsamica al vinagre de modena | dona pepa,2,fats-and-sauces,dressings-and-sauces,,4,0.91,True
+8718114819556,suss sauer so e im glas | knorr,3,unknown,unknown,15.0,4,0.91,True
+3477690005238,rochers a la noix de coco | antoinette patisserie,3,sugary-snacks,biscuits-and-cakes,4.0,4,0.909,True
+3491500000305,confiture de coing | bellamy,1,sugary-snacks,sweets,2.0,4,0.909,True
+3596710360031,chorizo picante | auchan,3,unknown,unknown,5.0,4,0.909,True
+3760036411184,4 crepes sucrees | la galetiere,3,sugary-snacks,biscuits-and-cakes,8.0,4,0.909,True
+3760063323252,sirop d agave biologique | terre exotique,1,beverages,beverages,1.0,4,0.909,True
+3770012351557,martin ketchup imp 16 | martin,3,fats-and-sauces,dressings-and-sauces,5.0,4,0.909,True
+5412465666137,sauce marocaine | halwa,3,fats-and-sauces,dressings-and-sauces,21.0,4,0.909,True
+7037421091075,pepperkaker | baxt,3,sugary-snacks,biscuits-and-cakes,12.0,4,0.909,True
+8008110016869,petto di tacchino con erbette provenzali | aequilibrium,3,fish-meat-eggs,processed-meat,9.0,4,0.909,True
+8437011986627,organiser cookies | zealia bio,3,sugary-snacks,biscuits-and-cakes,17.0,4,0.909,True
+22115898,pain croustillant seigle complet ou complet sesame | aldi,3,cereals-and-potatoes,bread,3.0,4,0.908,True
+3068320040127,wasser still | evian,1,beverages,beverages,1.0,4,0.908,True
+3564700462829,les allegees en sucres peche | marque repere,3,sugary-snacks,sweets,5.0,4,0.908,True
+3770002165027,ketchup de tomates bio | les toques blanches,3,fats-and-sauces,dressings-and-sauces,6.0,4,0.908,True
+4068262104610,4068262104610,3,unknown,unknown,56.0,4,0.908,True
+0099482486488,pretzel nuggets | whole foods market,3,unknown,unknown,14.0,4,0.907,True
+0850711006033,organic coconut cookies dark cacao | emmy s organics,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.907,True
+20000189,sirop de citron | dille kamille,3,beverages,beverages,6.0,4,0.907,True
+20031145,girasoli alla parmigiana | chef select,3,composite-foods,pizza-pies-and-quiches,22.0,4,0.907,True
+2400092022764,pate forestier | viande est,3,fish-meat-eggs,processed-meat,13.0,4,0.907,True
+3222477449329,sauce vinaigrette vinaigre balsamique bio | casino,3,unknown,unknown,13.0,4,0.907,True
+336895050015300,coulis de myrtilles pot de 220g | u,3,unknown,unknown,2.0,4,0.907,True
+3425471306067,confiture cedrat corse | charles antona,3,sugary-snacks,sweets,3.0,4,0.907,True
+3838929567802,delamaris mackerel izola | delamaris,3,fish-meat-eggs,fish-and-seafood,23.0,4,0.907,True
+4067583012017,bio tofu burger verdura | fattoria vegetale,3,unknown,unknown,32.0,4,0.907,True
+3104544075672,bloc de foie gras | maison montfort,3,unknown,unknown,9.0,4,0.906,True
+3258561140728,sauce frites | belle france,1,fats-and-sauces,dressings-and-sauces,1.0,4,0.906,True
+3259011185986,speculoos sarrasin | valpibio,3,sugary-snacks,biscuits-and-cakes,13.0,4,0.906,True
+3347437054419,speculoos d epeautre | moulin des moines,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.906,True
+3368950869359,caramel au beurre sale au sel de guerande 220g | u,3,sugary-snacks,sweets,5.0,4,0.906,True
+336895086935900,caramel au beurre sale au sel de guerande 220g | u,3,sugary-snacks,sweets,5.0,4,0.906,True
+3596710488407,cremeux au saumon fume | auchan,3,salty-snacks,salty-and-fatty-products,11.0,4,0.906,True
+0064042006147,cookie choco duo | leclercs,3,sugary-snacks,biscuits-and-cakes,15.0,4,0.905,True
+0076498013419,diots de savoie fumes | saveurs de nos regions,3,fish-meat-eggs,processed-meat,12.0,4,0.905,True
+3256225044009,paniers feuilletes au chevre epinard 4x100g | u,3,composite-foods,one-dish-meals,18.0,4,0.905,True
+3263851025319,extrait naturel de vanille | leader price,1,unknown,unknown,2.0,4,0.905,True
+5010115927166,icing sugar azucar fino paquete 500 g | tate lyle,2,sugary-snacks,sweets,2.0,4,0.905,True
+5450524013294,popcorn | meubert,3,unknown,unknown,3.0,4,0.905,True
+6191525200205,orangina 1 5l | orangina,3,beverages,beverages,10.0,4,0.905,True
+8858744800095,kanokwan pad thai paste | kanokwan,3,fats-and-sauces,dressings-and-sauces,9.0,4,0.905,True
+07725132,allumettes nature qualite superieure | bio village,3,fish-meat-eggs,processed-meat,2.0,4,0.904,True
+20065553,protein bread | tastino,3,cereals-and-potatoes,bread,15.0,4,0.904,True
+3273220183328,so soja myrtille | sojade,3,milk-and-dairy-products,milk-and-yogurt,11.0,4,0.904,True
+3372900900795,moelleux pistache coeur chocolat | marie morin,3,sugary-snacks,biscuits-and-cakes,10.0,4,0.904,True
+3384230030271,terrine forestiere | les delices de lyon,3,unknown,unknown,11.0,4,0.904,True
+3464875070075,galettes de sarrasin au raisins et dattes | gaia,3,unknown,unknown,6.0,4,0.904,True
+3700671794280,epices kefta | hastat,3,unknown,unknown,8.0,4,0.904,True
+3770013545849,biscuits pain d epices et cranberries 100g bio | bam co,3,sugary-snacks,biscuits-and-cakes,11.0,4,0.904,True
+4020943134248,bouillon miso cubes | arche,3,unknown,unknown,23.0,4,0.904,True
+8001010084327,vinaigre balsamique | ponti,2,fats-and-sauces,dressings-and-sauces,,4,0.904,True
+8001010101352,vinaigre balsamique | ponti,2,fats-and-sauces,dressings-and-sauces,,4,0.904,True
+8721245150221,8721245150221,3,salty-snacks,nuts,23.0,4,0.904,True
+20241711,orange sanguine skyr himbeer cranberry | landfein,1,milk-and-dairy-products,dairy-desserts,1.0,4,0.903,True
+3245360005006,mijote de porc aux haricots lingots | la belle chaurienne,3,composite-foods,one-dish-meals,10.0,4,0.903,True
+3266191038216,les pizzas margarita | la vie claire,3,composite-foods,pizza-pies-and-quiches,25.0,4,0.903,True
+3346650210398,pate de lapin aux noisettes | le choix du charcutier,3,fish-meat-eggs,processed-meat,25.0,4,0.903,True
+3545450701550,tartinable | bord a bord,3,unknown,unknown,14.0,4,0.903,True
+3770007763358,3770007763358,3,composite-foods,pizza-pies-and-quiches,26.0,4,0.903,True
+5410641200007,piccalilli | bister,3,unknown,unknown,10.0,4,0.903,True
+2000000078090,2000000078090,3,sugary-snacks,biscuits-and-cakes,9.0,4,0.902,True
+3176800000063,bio flan cacao menthe | bio flan,2,sugary-snacks,sweets,,4,0.902,True
+3248830015291,mijote de volaille | marie,3,composite-foods,one-dish-meals,39.0,4,0.902,True
+3268680018907,boudin blanc a l ancienne aux pommes 8 | tallec,3,fish-meat-eggs,offals,17.0,4,0.902,True
+3270160866168,perles de tapioca et lait de coco | picard,3,sugary-snacks,sweets,22.0,4,0.902,True
+3701002401747,yaourt brasse sur lit de chataignes | monbertille,3,milk-and-dairy-products,milk-and-yogurt,6.0,4,0.902,True
+3760345160360,pain hotdog | maison salesse,3,cereals-and-potatoes,bread,7.0,4,0.902,True
+5600961117820,sauce pomme cannelle | prozis,2,unknown,unknown,,4,0.902,True
+0044738012379,coconut milk | tcc,1,beverages,plant-based-milk-substitutes,5.0,4,0.901,True
+3045320517613,yaourt a la vanille naturelle | bonne maman,3,milk-and-dairy-products,milk-and-yogurt,5.0,4,0.901,True
+3045320517620,yaourt a la vanille naturelle | bonne maman,3,milk-and-dairy-products,milk-and-yogurt,5.0,4,0.901,True
+3276650400157,mini craquants origan | kooz,3,salty-snacks,appetizers,10.0,4,0.901,True
+3278584112045,macedoine de fruits confits la pateliere | la pateliere,3,fruits-and-vegetables,fruits,10.0,4,0.901,True
+3422210438331,nuggets de poulet surgelees | le picoreur,3,fish-meat-eggs,meat,12.0,4,0.901,True
+3488430010047,galettes bretonnes | biscuiterie de la pointe du raz,3,sugary-snacks,biscuits-and-cakes,5.0,4,0.901,True
+3770016211185,terrines a la spiruline | les spiruvores,3,unknown,unknown,13.0,4,0.901,True
+5214000193760,pain pita grecque | kosta deli,3,cereals-and-potatoes,bread,15.0,4,0.901,True
+5413121362714,dark chocolate 72 cacao | choc o fair,3,sugary-snacks,chocolate-products,4.0,4,0.901,True
+8410042238484,tapas de calamars geants sauce mariniere | au village,3,unknown,unknown,7.0,4,0.901,True
+8711000539521,cafe dosette velours noir petit dejeuner | carte noire,1,beverages,beverages,1.0,4,0.901,True
+3162900036828,marmelade d orange et citron ecorces fines | albert menes,3,sugary-snacks,sweets,4.0,4,0.9,True
+3256760200519,french white 55 | flechard,3,unknown,unknown,12.0,4,0.9,True
+3277160100148,terrine de canard au poivre vert | les fermiers occitants,3,fish-meat-eggs,processed-meat,7.0,4,0.9,True
+3325420898059,friand chevre olives | randy,3,composite-foods,one-dish-meals,20.0,4,0.9,True
+3365622020155,sardines a l huile d olive | les mouettes d arvor,1,fish-meat-eggs,fish-and-seafood,1.0,4,0.9,True
+3596710481163,les pommes de terre grenaille | auchan,3,cereals-and-potatoes,potatoes,12.0,4,0.9,True
+4015533033858,jus multifruit bio | voelkel,1,unknown,unknown,10.0,4,0.9,True
+5010029001808,alpen cereals original | alpen,3,cereals-and-potatoes,breakfast-cereals,16.0,4,0.9,True
+3256226402464,amandes grillees paquet de 100g | u,3,salty-snacks,nuts,2.0,1,0.994,False
+3760011732341,amandes grillees sans sel ajoute | brut de coques,3,salty-snacks,nuts,2.0,1,0.994,False
+3256224758358,haricots verts extra fins | u bio,1,fruits-and-vegetables,vegetables,1.0,3,0.993,False
+3431590002704,haricots verts extra fins | danival,1,fruits-and-vegetables,vegetables,4.0,3,0.993,False
+3564707149433,amandes | bio village,3,salty-snacks,nuts,2.0,1,0.993,False
+8000300337396,cacao amaro in polvere | perugina,4,unknown,unknown,4.0,1,0.992,False
+3441710132228,spray de demoulage | king,4,fats-and-sauces,fats,11.0,2,0.99,False
+3760114520470,creme de beurre a la truffe noire | maison de la truffe,4,fats-and-sauces,fats,5.0,2,0.99,False
+8031827000067,olio extra vergune di olivia italiani classico | peddio azienda oleria,4,fats-and-sauces,fats,16.0,2,0.99,False
+20333140,wok oil | vitasia,4,cereals-and-potatoes,cereals,2.0,2,0.989,False
+3250393098772,amandes bio grillees | bouton d or,3,salty-snacks,nuts,3.0,1,0.988,False
+3257980113986,champignons eminces 230 grammes egoutte marque cora | cora,1,fruits-and-vegetables,vegetables,3.0,3,0.988,False
+8028000020332,olio extra vergine di oliva | tenuta fragassi,4,fats-and-sauces,fats,2.0,2,0.988,False
+3502490234745,vitalmix force | maitre prunille,3,salty-snacks,nuts,4.0,1,0.987,False
+2018512499999,hema luxury nut mix melange de noix | hema,3,salty-snacks,nuts,11.0,1,0.985,False
+3263859882815,champignons de paris eminces surgele | leader price,3,fruits-and-vegetables,vegetables,3.0,1,0.985,False
+3270160683819,potage cuisine aux 4 legumes bio | picard,2,fruits-and-vegetables,soups,12.0,3,0.985,False
+3564709177540,champignons blonds du val de loire pleurotes des landes | nos regions ont du talent,1,fruits-and-vegetables,vegetables,9.0,3,0.985,False
+8003000368707,ungiteglia ml75 p angeli | dr oetker,4,fats-and-sauces,fats,3.0,2,0.985,False
+3433791013008,pate de dattes tunisienne | star,3,fruits-and-vegetables,dried-fruits,1.0,1,0.984,False
+3700735901234,solid drink boost | qwetch,4,fruits-and-vegetables,vegetables,19.0,3,0.984,False
+8002470023161,huile olive vierge extra il frantolio 1l | carapelli,4,fats-and-sauces,fats,6.0,2,0.984,False
+8710472012334,bebi culinaire | smilde foods bebo,4,fats-and-sauces,fats,33.0,2,0.984,False
+3266191021003,puree de pommes de terre en flocons | la vie claire,3,cereals-and-potatoes,potatoes,2.0,1,0.983,False
+3033610047223,le duo bloc de foie gras d oie a la truffe | labeyrie,4,salty-snacks,salty-and-fatty-products,13.0,3,0.982,False
+3255691007167,c urs d artichauts cueillis et ranges main | rochefontaine,3,fruits-and-vegetables,vegetables,7.0,1,0.982,False
+8718265516007,roomboter gezouten wikkel | albert heijn,4,fats-and-sauces,fats,7.0,2,0.982,False
+27008591,27008591,4,fats-and-sauces,fats,9.0,2,0.98,False
+4337256185325,fusilli nudel | rewe bio,3,cereals-and-potatoes,cereals,1.0,1,0.98,False
+8712888001001,noix de cajou | natural nuts,3,salty-snacks,nuts,2.0,1,0.98,False
+3104710005571,3104710005571,4,fruits-and-vegetables,vegetables,8.0,1,0.979,False
+3263670002614,thon blanc germon a l huile d olive label rouge | connetable,1,fish-meat-eggs,fish-and-seafood,2.0,3,0.979,False
+3265475435000,huile isio 4 touche de basilic | lesieur,4,fats-and-sauces,fats,7.0,2,0.979,False
+3329488211256,graines de courge bio | markal,3,cereals-and-potatoes,cereals,1.0,1,0.979,False
+3443705010924,foie gras de canard entier du sud ouest | clos saint sozy,4,salty-snacks,salty-and-fatty-products,17.0,3,0.979,False
+3520832130104,olive noires | philia,4,salty-snacks,salty-and-fatty-products,5.0,3,0.979,False
+8426765116046,vinagre balsamico de modena | condis,4,fats-and-sauces,dressings-and-sauces,4.0,2,0.978,False
+9415187009257,sel de table | cerebos,4,unknown,unknown,4.0,2,0.978,False
+3060921455843,emmental francais tranche | moulin d or,4,milk-and-dairy-products,cheese,6.0,3,0.977,False
+0836712000775,0836712000775,4,beverages,beverages,2.0,1,0.976,False
+3107460000490,sirop sucre de canne | clement,4,sugary-snacks,sweets,6.0,2,0.976,False
+3165351225070,vinaigre de cidre normand | oluf lorentzen as,4,fats-and-sauces,dressings-and-sauces,7.0,2,0.975,False
+3166296552375,garam masala | ducros,3,unknown,unknown,18.0,1,0.975,False
+3222476460004,puree de carottes | casino,3,fruits-and-vegetables,vegetables,2.0,1,0.975,False
+3270160758111,bol vapeur trio de fleurettes brocolis choux fleurs choux romanesco | picard,3,fruits-and-vegetables,vegetables,3.0,1,0.975,False
+3450120000584,haricots blancs | olabe,4,fruits-and-vegetables,vegetables,7.0,3,0.975,False
+3760290550162,le kimchi | la preserverie,1,fruits-and-vegetables,vegetables,8.0,3,0.975,False
+3061430004270,salade iceberg | les crudettes,3,fruits-and-vegetables,vegetables,1.0,1,0.974,False
+3144550080574,moulage c ur sachet individuel | eric bur,3,sugary-snacks,sweets,1.0,2,0.974,False
+3250391910861,coriandre bio | saint eloi,3,unknown,unknown,2.0,1,0.974,False
+3760048330312,haricot blancs | montperal,4,fruits-and-vegetables,vegetables,7.0,3,0.974,False
+3701269700447,chips de coco bio | greenweez,3,fruits-and-vegetables,dried-fruits,1.0,1,0.973,False
+8011033182528,couscous de pois chiches et lentilles corail | bia,3,cereals-and-potatoes,cereals,3.0,1,0.972,False
+3193840023678,moutarde de dijon au vinaigre | dexma,1,fats-and-sauces,dressings-and-sauces,4.0,3,0.971,False
+3380380052378,couscous mais riz | primeal,3,cereals-and-potatoes,cereals,2.0,1,0.971,False
+3560071138639,speciale friture | carrefour,4,fats-and-sauces,fats,4.0,2,0.971,False
+3700073121257,miel canelle | mille et une huiles,3,sugary-snacks,sweets,2.0,2,0.971,False
+8851876200139,vermicelles de riz brun | mama,3,cereals-and-potatoes,cereals,4.0,1,0.971,False
+4056489419341,black olive pate | italiamo,1,salty-snacks,salty-and-fatty-products,4.0,3,0.97,False
+5400101072930,carrefour selection preparation a l huile d olive saveur truffe | carrefour,4,fats-and-sauces,fats,4.0,2,0.97,False
+8018154001646,ranieri white truffle infused extra virgin olive oil | ranieri,4,fats-and-sauces,fats,5.0,2,0.97,False
+3344290390159,noix de coco rapee | petit prix,3,fruits-and-vegetables,dried-fruits,3.0,1,0.969,False
+3041091828613,bledina | bledina,4,baby-foods-and-milks,baby-foods,18.0,3,0.968,False
+3257983720952,pave de saumon avec peau sans arete | nature bio,1,fish-meat-eggs,fish-and-seafood,2.0,3,0.968,False
+3330147100439,preparation a base d huile d olive d arome truffe | a l olivier,4,fats-and-sauces,fats,2.0,2,0.968,False
+3347430022002,couscous complet d epeautre | moulin des moines,3,cereals-and-potatoes,cereals,1.0,1,0.968,False
+3443705079471,gelee de pommes a la rose | la quercynoise,4,sugary-snacks,sweets,7.0,2,0.968,False
+3486722022051,3486722022051,3,sugary-snacks,sweets,1.0,2,0.968,False
+3760017390521,petillant de pomme | la reinette verte,4,beverages,beverages,2.0,1,0.968,False
+3041090689307,bledichef couscous des tout petits | danone,4,baby-foods-and-milks,baby-foods,17.0,3,0.967,False
+3250392104719,legumes pour potage bio 600g | saint eloi,3,fruits-and-vegetables,vegetables,6.0,1,0.967,False
+3560071464165,4 pomme 4 pomme abricot 4 pomme poire 4 pomme banane | carrefour classic,4,fruits-and-vegetables,fruits,30.0,1,0.967,False
+3760150041908,classique type 55 | moulins riquier cie,4,cereals-and-potatoes,cereals,8.0,1,0.967,False
+5400112327753,noix de coco effilee | delhaize,3,fruits-and-vegetables,dried-fruits,2.0,1,0.966,False
+3222476427465,thon albacore en tranches au naturel | casino,1,fish-meat-eggs,fish-and-seafood,2.0,3,0.965,False
+3564707159692,mais doux bio village | bio village,1,cereals-and-potatoes,cereals,3.0,3,0.965,False
+20637798,20637798,4,fish-meat-eggs,meat,7.0,1,0.964,False
+3222475983481,galettes de riz chocolat noir a l arome naturel d orange | casino,4,cereals-and-potatoes,cereals,8.0,3,0.964,False
+0066086016106,coulis de tomates | pastene,3,fruits-and-vegetables,vegetables,3.0,1,0.963,False
+3256761107305,butter ghee | flechard,4,fats-and-sauces,fats,3.0,2,0.963,False
+3330410002156,top gratin | les fromagers de saint omer,4,milk-and-dairy-products,cheese,18.0,3,0.963,False
+3155700004463,huile speciale pizza | abel paillard,4,fats-and-sauces,fats,8.0,2,0.962,False
+3390390005578,pistaches sechees | jean herve,3,salty-snacks,nuts,1.0,1,0.962,False
+3560070526673,tomate pelee entiere | carrefour,4,fruits-and-vegetables,vegetables,6.0,1,0.962,False
+5051790270581,green lentils in water | tesco,3,fruits-and-vegetables,vegetables,3.0,1,0.961,False
+7611654607724,schokolade noir 85 cacao | coop,4,sugary-snacks,chocolate-products,4.0,3,0.961,False
+3270160680481,puree haricot vert carotte jaune petit pois | picard,3,fruits-and-vegetables,vegetables,3.0,1,0.96,False
+3564700701713,noix d amazonie | marque repere,3,fruits-and-vegetables,dried-fruits,3.0,1,0.96,False
+3574300032360,crevette decortiquee | signature du poissonnier,1,fish-meat-eggs,fish-and-seafood,1.0,3,0.96,False
+9008700130455,happy day 100 orange mild | rauch,4,beverages,beverages,3.0,1,0.96,False
+3256224360155,pots pour bebe dessert pomme poire et vanille | u,4,baby-foods-and-milks,baby-foods,5.0,1,0.959,False
+80100478,aceto balsamico di modena | varvello,4,fats-and-sauces,dressings-and-sauces,5.0,2,0.959,False
+8032605060709,tagliatelle pasta all uovo trafilata al bronzo | la pasta di camerino,4,cereals-and-potatoes,cereals,4.0,1,0.959,False
+3256228673572,olives vertes farcies aux poivrons bocal | u,1,salty-snacks,salty-and-fatty-products,9.0,3,0.958,False
+3700968404366,pave saumon norvege aux epices | mericq,3,fish-meat-eggs,fish-and-seafood,8.0,1,0.958,False
+1000000000014,fusilli riz quinoa bio | kazidomi,3,cereals-and-potatoes,cereals,3.0,1,0.957,False
+3596710384990,pates a lasagnes | auchan,3,cereals-and-potatoes,cereals,4.0,1,0.957,False
+4099100033045,creamy peanut butter | jif,4,cereals-and-potatoes,legumes,8.0,1,0.957,False
+3144550004532,pain azyme | eric bur,4,cereals-and-potatoes,bread,3.0,1,0.955,False
+3248451069727,brocolis haricots plats carottes juste a rechauffer | d aucy,3,fruits-and-vegetables,vegetables,5.0,1,0.955,False
+3263851127518,soupe exotique chinoise aux 7 parfums | leader price,4,cereals-and-potatoes,cereals,29.0,1,0.954,False
+3267460061041,tagliatelle ail basilic biologique | biovence,3,cereals-and-potatoes,cereals,4.0,1,0.954,False
+3596710431021,olives vertes farcies amandes entieres | auchan,1,salty-snacks,salty-and-fatty-products,10.0,3,0.954,False
+3660992006878,cocktail multifruits bien vu | bien vu,4,beverages,beverages,17.0,1,0.954,False
+3700392445317,sucre barbe a papa | scrap coking,4,sugary-snacks,sweets,4.0,2,0.954,False
+44445553,amandes non sales | happybaby,3,baby-foods-and-milks,baby-foods,9.0,1,0.954,False
+5202302000022,5202302000022,4,salty-snacks,salty-and-fatty-products,5.0,3,0.954,False
+3256223800270,salade maxi composee sachet 350g | u,3,fruits-and-vegetables,vegetables,4.0,1,0.953,False
+3384485022038,2 haches de veau | tendriade,4,fish-meat-eggs,meat,4.0,1,0.953,False
+3457041159278,foie gras de canard entier du sud ouest | fauchon,1,salty-snacks,salty-and-fatty-products,2.0,3,0.953,False
+3760274681196,farine boulangere t65 | moulins de versailles,4,cereals-and-potatoes,cereals,10.0,1,0.953,False
+3250390000914,tomate entiere pelee 4 4 | saint eloi,4,fruits-and-vegetables,vegetables,7.0,1,0.952,False
+3564700517994,olives vertes a l ail et au thym | marque repere,4,salty-snacks,salty-and-fatty-products,13.0,3,0.952,False
+4066447411607,gemuse mit su kartoffeln und huhn | dmbio,1,baby-foods-and-milks,baby-foods,8.0,3,0.952,False
+5414646029762,saumon traiteur mi cuit aux herbes aromatiques | mowi signature,4,fish-meat-eggs,fish-and-seafood,15.0,3,0.952,False
+5603670011311,bocal 400g haricot beurre cuit lusitana | lusitana,1,fruits-and-vegetables,vegetables,1.0,3,0.952,False
+20004217,haricots verts extra fins | freshona,3,fruits-and-vegetables,vegetables,3.0,1,0.951,False
+20040482,petit pois carottes | freshona,4,fruits-and-vegetables,vegetables,7.0,1,0.951,False
+3256229504417,eminces de truite fumee | u,1,fish-meat-eggs,fish-and-seafood,2.0,3,0.951,False
+3760242722876,creme balsamique aromatisee a la truffe noire | frederic chaix,4,fats-and-sauces,dressings-and-sauces,5.0,2,0.951,False
+3760250010460,mix de noix | keo,3,unknown,unknown,5.0,1,0.951,False
+3770004397006,rillettes de tours igp | saveurs gourmandes,4,fish-meat-eggs,processed-meat,3.0,3,0.951,False
+5019124023005,butter ghee | khanum,4,fats-and-sauces,fats,9.0,2,0.951,False
+3250393463884,saumon fume norvege 2tr 75g | capitaine cook,1,fish-meat-eggs,fish-and-seafood,1.0,3,0.95,False
+3355200290100,truite fumee bretagne elevee en eau douce | guyader,1,fish-meat-eggs,fish-and-seafood,1.0,3,0.95,False
+3560071138608,speciale friture | carrefour,4,fats-and-sauces,fats,4.0,2,0.95,False
+3564700068311,mascarpone 40 mg | marque repere,3,milk-and-dairy-products,milk-and-yogurt,3.0,1,0.95,False
+8008706620975,aceto balsamico di modena igp | ferrarini,4,fats-and-sauces,dressings-and-sauces,4.0,2,0.95,False
+3112940753070,tomate entiere pelees au jus | maingourd,4,fruits-and-vegetables,vegetables,9.0,3,0.949,False
+3182280072179,danao multi vitamine | danone,4,beverages,beverages,24.0,1,0.949,False
+3222470445571,tomates entieres | casino,4,fruits-and-vegetables,vegetables,7.0,3,0.949,False
+3248451065699,brocolis choux fleurs carottes | d aucy,3,fruits-and-vegetables,vegetables,5.0,1,0.949,False
+3258561412375,poelee champetre 1kg bf | belle france,4,fruits-and-vegetables,vegetables,19.0,3,0.949,False
+3263380008913,farine de ble t65 | farines du terroir,4,cereals-and-potatoes,cereals,4.0,1,0.949,False
+3304953301045,creme de vinaigre balsamique de modene | tamaris,4,fats-and-sauces,dressings-and-sauces,10.0,2,0.949,False
+3355200791300,saumon fume bio | compagnie du saumon,1,fish-meat-eggs,fish-and-seafood,2.0,3,0.949,False
+3497917002475,chips de sarrasin a la forestiere | brets,4,salty-snacks,appetizers,9.0,3,0.949,False
+0251584028601,0251584028601,4,milk-and-dairy-products,cheese,8.0,3,0.948,False
+3263851374912,tomates entieres pelees au jus | leader price,4,fruits-and-vegetables,vegetables,7.0,3,0.948,False
+3490211000017,soupe 5 legumes | ferme d anchin,4,fruits-and-vegetables,soups,15.0,3,0.948,False
+3563490015307,moutarde de dijon bio | reine de dijon,1,fats-and-sauces,dressings-and-sauces,3.0,3,0.948,False
+3660088144408,sardines a l huile d olive vierge thym citron et poivre timut | la belle iloise,4,fish-meat-eggs,fish-and-seafood,10.0,3,0.948,False
+3760011731559,grand melange sans sel | brut de coques,3,fruits-and-vegetables,dried-fruits,4.0,1,0.948,False
+2774682000000,carrefour the market msc coeur de loup de mer | carrefour,4,fish-meat-eggs,fish-and-seafood,10.0,1,0.947,False
+8410505320145,soja texturizada | luengo,4,cereals-and-potatoes,legumes,1.0,1,0.947,False
+9415187009202,sel de table | cerebos,4,unknown,unknown,4.0,2,0.947,False
+3592860018631,moutarde a l estragon | bornibus,4,fats-and-sauces,dressings-and-sauces,10.0,3,0.946,False
+3222473592234,couscous bio | casino,3,cereals-and-potatoes,cereals,1.0,1,0.945,False
+3276650055715,couscous de ble fin | samia,3,cereals-and-potatoes,cereals,1.0,1,0.945,False
+3594480005145,miel d acacia et gelee royale | baramel,3,sugary-snacks,sweets,2.0,2,0.945,False
+7312040551668,absolut lime | absolut,4,alcoholic-beverages,alcoholic-beverages,4.0,3,0.945,False
+8852021128452,thon nature | milou x tra,3,fish-meat-eggs,fish-and-seafood,3.0,1,0.945,False
+3564700799796,saumon fume ecosse | marque repere,1,fish-meat-eggs,fish-and-seafood,4.0,3,0.944,False
+80723103,aceto balsamico | ponti,4,fats-and-sauces,dressings-and-sauces,4.0,2,0.944,False
+27096727,27096727,4,salty-snacks,salty-and-fatty-products,30.0,3,0.943,False
+3700311865202,rillettes pur porc | tous les jours,4,fish-meat-eggs,processed-meat,8.0,3,0.943,False
+3256226761936,plat bebe du midi carotte riz saumon de 6 a 12 mois 2x200g repas bebe | u,1,baby-foods-and-milks,baby-foods,10.0,3,0.942,False
+3502490006847,raisin sec sultanines | maitre prunille,1,fruits-and-vegetables,dried-fruits,2.0,3,0.942,False
+5400101070646,carrefour classic soupe potiron butternut | carrefour,4,fruits-and-vegetables,soups,22.0,3,0.942,False
+0049733950220,cholula sweet habanero sauce | cholula,4,fats-and-sauces,dressings-and-sauces,13.0,2,0.941,False
+0812050004101,couscous | zinda,3,cereals-and-potatoes,cereals,1.0,1,0.941,False
+2890540020143,saint albray | intermarche,4,milk-and-dairy-products,cheese,6.0,3,0.941,False
+3222475458866,rape special pizza emmental mozzarella edam | casino,4,milk-and-dairy-products,cheese,14.0,3,0.941,False
+3250392845957,saumon fume ecosse 6tr 210g | capitaine cook,1,fish-meat-eggs,fish-and-seafood,3.0,3,0.941,False
+3596710555734,olives vertes denoyautees a l orientale | auchan,4,salty-snacks,salty-and-fatty-products,18.0,3,0.941,False
+4100250280910,chewing gum | hitschler,4,sugary-snacks,sweets,3.0,2,0.941,False
+3263859880712,printaniere de legumes | leader price,3,fruits-and-vegetables,vegetables,6.0,1,0.94,False
+3660088144842,sardines a l huile d olive vierge thym citron et poivre timut | la belle iloise,4,fish-meat-eggs,fish-and-seafood,10.0,3,0.94,False
+5060323901656,polpa vegdtables | coppola salerno,1,fruits-and-vegetables,vegetables,9.0,3,0.94,False
+3256222242644,lait entier uhtbio | u,2,milk-and-dairy-products,milk-and-yogurt,1.0,1,0.939,False
+3760053670038,3760053670038,4,beverages,beverages,2.0,1,0.939,False
+3524130005713,olives cassees a l ail | croc frais,1,salty-snacks,salty-and-fatty-products,10.0,3,0.938,False
+3564700526460,rillettes de poulet roti en cocotte format familial | marque repere,4,fish-meat-eggs,processed-meat,6.0,3,0.938,False
+8019730016733,piselli fini | gustato,4,fruits-and-vegetables,vegetables,5.0,3,0.938,False
+3263851375018,tomates entieres pelees au jus | leader price,4,fruits-and-vegetables,vegetables,7.0,3,0.937,False
+3760162040173,3760162040173,4,cereals-and-potatoes,cereals,6.0,1,0.937,False
+6703501242019,6703501242019,4,cereals-and-potatoes,cereals,6.0,1,0.937,False
+20241773,clementine | les domaines o hnos salas e hijos,4,fruits-and-vegetables,fruits,7.0,1,0.936,False
+3218370051233,filet d anchois roules aux capres a l huile d olive miceli | miceli,1,fish-meat-eggs,fish-and-seafood,3.0,3,0.936,False
+3261088225915,24 escargots de bourgogne prepares recette aux morilles | escal,4,fish-meat-eggs,meat,16.0,3,0.936,False
+3265478090008,lesieur professionnel huile a pizza pimentee | lesieur,4,fats-and-sauces,fats,7.0,2,0.936,False
+3390951502089,fromage a la fleur de biere 28 mg | val de weiss,4,milk-and-dairy-products,cheese,9.0,3,0.936,False
+3564700518120,poelee asiatique | marque repere,3,fruits-and-vegetables,vegetables,6.0,1,0.936,False
+3560071503673,saumon fume | carrefour,1,fish-meat-eggs,fish-and-seafood,3.0,3,0.935,False
+3280221010140,salade melangee prete a consommer | produits blancs,3,fruits-and-vegetables,vegetables,8.0,1,0.934,False
+5411788047777,epeautre flakes | lima,4,cereals-and-potatoes,breakfast-cereals,3.0,1,0.934,False
+20705671,extrs virgin olive oil cooking spray chili flavored | sol mar,4,fats-and-sauces,fats,2.0,2,0.933,False
+3292590851293,osso bucco de dinde | thiriet,3,fish-meat-eggs,meat,1.0,1,0.933,False
+3485250003327,allumettes de jambon cru | montagne noire,4,fish-meat-eggs,processed-meat,8.0,3,0.933,False
+3660088144415,sardines a l huile d olive thym citron et poivre timut | la belle iloise,4,fish-meat-eggs,fish-and-seafood,10.0,3,0.933,False
+3661112069438,les cocottes rillettes de poulet roti | marque repere,4,fish-meat-eggs,processed-meat,7.0,3,0.933,False
+4056489068211,tofu smoked | vemondo,4,cereals-and-potatoes,legumes,6.0,3,0.933,False
+76403798,double creme cremo | cremo,4,milk-and-dairy-products,milk-and-yogurt,2.0,1,0.933,False
+7611654920625,galettes de riz | coop,4,cereals-and-potatoes,cereals,8.0,3,0.932,False
+3760091727398,graines bio tournesol decortiquees | ethiquable,3,unknown,unknown,1.0,1,0.931,False
+3760252280311,farine de ble type 65 | moulin de rivieres,4,cereals-and-potatoes,cereals,4.0,1,0.931,False
+8032804430914,penne avena bio | felicia,3,cereals-and-potatoes,cereals,5.0,1,0.931,False
+3464130003343,legumes couscous | avril,4,fruits-and-vegetables,vegetables,15.0,3,0.93,False
+3560071569556,delice au foie de canard | carrefour,4,salty-snacks,salty-and-fatty-products,15.0,3,0.93,False
+3760181140212,pistaches grillees et salees | initia food,4,salty-snacks,nuts,4.0,3,0.93,False
+8001060033030,creme au vinaigre balsamique | sacla,4,fats-and-sauces,dressings-and-sauces,8.0,2,0.93,False
+3222476960641,specialite de fruits pomme poire sans sucres ajoutes | casino,4,fruits-and-vegetables,fruits,5.0,1,0.929,False
+3245390322463,pousses de haricot mungo | grand jury,4,cereals-and-potatoes,legumes,10.0,3,0.929,False
+8000781009690,qualitalia olive | la buona terra,4,cereals-and-potatoes,bread,8.0,3,0.929,False
+8010503314278,bruschetta artichauts et poivrons | castellino,4,salty-snacks,salty-and-fatty-products,13.0,3,0.928,False
+3596710347117,melange de 4 cereales ble soja avoine et orge | auchan,3,cereals-and-potatoes,cereals,8.0,1,0.927,False
+3700428400914,rillettes pur canard | fleurons de lomagne,4,fish-meat-eggs,processed-meat,5.0,3,0.927,False
+3439495009118,huile d olive vierge extra et de basilic | horeca,4,fats-and-sauces,fats,5.0,2,0.926,False
+3760239454049,melange d huile vegetale | bingoil,4,fats-and-sauces,fats,6.0,2,0.926,False
+0064144280056,diced tomatoes and fire hatch chilies | conagra,4,fruits-and-vegetables,vegetables,14.0,3,0.925,False
+5057753304041,dained tuna steak | tesco,1,fish-meat-eggs,fish-and-seafood,2.0,3,0.925,False
+3090070101162,cereales et saveurs nature bloch | bloch,3,cereals-and-potatoes,cereals,8.0,1,0.924,False
+3564700723180,douceur du verger sans sucres ajoutes | marque repere,4,fruits-and-vegetables,fruits,23.0,1,0.924,False
+3664335020163,crevettes cuites | l atelier poissonnerie,1,fish-meat-eggs,fish-and-seafood,7.0,3,0.924,False
+3760077534064,tagliatelle aux cepes | mariella berro,4,cereals-and-potatoes,cereals,5.0,1,0.924,False
+3770018018027,couscous vegetarien aux 3 legumes bio 8 mois | little gustave,1,baby-foods-and-milks,baby-foods,8.0,3,0.924,False
+5602102238807,puree d ail | quinta d avo,3,fruits-and-vegetables,vegetables,2.0,1,0.924,False
+2781245001790,2781245001790,4,milk-and-dairy-products,cheese,7.0,3,0.923,False
+3306400003649,sucre pour barbe a papa | somapro,4,sugary-snacks,sweets,8.0,2,0.923,False
+3067163624204,foie gras de canard entier cuit en gelee | delpeyrat,4,salty-snacks,salty-and-fatty-products,12.0,3,0.922,False
+3266191103426,haricots blancs lingots 3 25 | la vie claire,1,cereals-and-potatoes,legumes,3.0,3,0.922,False
+3332276673297,foie gras de canard mi cuit | castaing,4,salty-snacks,salty-and-fatty-products,9.0,3,0.922,False
+3083681095319,petits pois et carottes 1 2 | cassegrain,4,fruits-and-vegetables,vegetables,8.0,3,0.921,False
+3222477257580,choux de bruxelles pommes de terre carottes oignons | casino,4,fruits-and-vegetables,vegetables,10.0,3,0.921,False
+3564700579923,lait entier concentre sucre | delisse,4,unknown,unknown,3.0,3,0.921,False
+3683080181998,farine complete type 150 | minoterie de courcon,4,cereals-and-potatoes,cereals,13.0,1,0.921,False
+3800106400660,red bean | krina,1,cereals-and-potatoes,legumes,1.0,3,0.921,False
+6130630001062,6130630001062,4,unknown,unknown,12.0,1,0.921,False
+8003100120236,pulpe de tomates | selex,3,unknown,unknown,3.0,1,0.921,False
+8004250091148,aceto balsamico di modena | varvello,4,fats-and-sauces,dressings-and-sauces,5.0,2,0.921,False
+3258561211930,pousse de haricots mungo | belle france,1,cereals-and-potatoes,legumes,1.0,3,0.92,False
+3564706575080,compote | marque repere,4,fruits-and-vegetables,fruits,5.0,1,0.92,False
+3596710486823,chips crevettes saveur curry | auchan,4,salty-snacks,appetizers,12.0,3,0.92,False
+3700968404564,pave saumon norvege aux epices | mericq,3,fish-meat-eggs,fish-and-seafood,9.0,1,0.92,False
+5601151862155,500g pulpe tomates compal | compal,3,fruits-and-vegetables,vegetables,5.0,1,0.92,False
+3252920037605,delice de brebis onctueux et cremeux nature | grandeur nature,3,milk-and-dairy-products,dairy-desserts,5.0,2,0.919,False
+8722700197508,vinaigre balsamique de modene 25 cl | maille,4,fats-and-sauces,dressings-and-sauces,20.0,2,0.919,False
+26044835,haricots mungo | asia green garden,4,cereals-and-potatoes,legumes,9.0,3,0.918,False
+3038359005428,tomapulp | panzani,4,fats-and-sauces,dressings-and-sauces,3.0,1,0.918,False
+3245413243355,preparation pour pain multi cereales | carrefour,4,cereals-and-potatoes,cereals,17.0,1,0.918,False
+3307350010237,c ur de ble | la compagnie des farines,4,cereals-and-potatoes,cereals,4.0,1,0.918,False
+3428380003928,roves des garrigues | lactalis,4,milk-and-dairy-products,cheese,10.0,3,0.918,False
+3466090080013,delice d artichauts | au bec fin,4,salty-snacks,salty-and-fatty-products,24.0,3,0.918,False
+3520831330994,arachides coque | philia,4,salty-snacks,nuts,8.0,1,0.918,False
+9300675055765,premium coconut water | zico,3,beverages,beverages,3.0,1,0.918,False
+27224977,pickled baby beetroot | asda,4,unknown,unknown,12.0,1,0.917,False
+3041091084767,petites pates epinards lait et creme 8m | bledina,4,baby-foods-and-milks,baby-foods,11.0,3,0.917,False
+3364699220857,sauce de piment sriracha | coq,4,fats-and-sauces,dressings-and-sauces,13.0,2,0.917,False
+5201903200923,vinaigre balsamique | papadeas,4,fats-and-sauces,dressings-and-sauces,17.0,2,0.917,False
+3608580001249,p tit dros pomme fraise | andros,4,fruits-and-vegetables,fruits,7.0,3,0.916,False
+3256220174848,saumon fume atlantique 4 a 6 petites tranches 150g | super u,1,fish-meat-eggs,fish-and-seafood,2.0,3,0.915,False
+3760022780072,potage poireaux lauriers | bon et bien,4,fruits-and-vegetables,soups,11.0,3,0.914,False
+3266191056975,tofu hache bio | la vie claire,4,cereals-and-potatoes,legumes,9.0,3,0.913,False
+3560070445493,endives | carrefour,3,fruits-and-vegetables,vegetables,5.0,1,0.913,False
+5410033902007,pindakaas | calve,4,salty-snacks,nuts,5.0,1,0.913,False
+0060000665609,tomates entieres aux fines herbes | aylmer,4,fruits-and-vegetables,vegetables,9.0,1,0.912,False
+3700019520922,nouilles de ble complet 250g | racines bio,3,cereals-and-potatoes,cereals,3.0,1,0.912,False
+3700662760317,condiment a base de balsamique blanc a la peche et abricot | maison bremond,4,fats-and-sauces,dressings-and-sauces,5.0,2,0.912,False
+8001060023604,tomates sechees au soleil | sacla,4,fruits-and-vegetables,vegetables,11.0,3,0.912,False
+00102315,mature cheddar caramelised red onion baked potato crisps | marks spencers,4,salty-snacks,appetizers,18.0,3,0.911,False
+3250390806035,thon albacore au naturel tranche emboite cru 132g 93g 1 6 | odyssee,1,fish-meat-eggs,fish-and-seafood,4.0,3,0.911,False
+3250393446122,tartinable caviar d aubergines 105g fe | sans marque,4,salty-snacks,salty-and-fatty-products,14.0,3,0.911,False
+0770333025000,baba gannouj | fontaine sante,4,fats-and-sauces,dressings-and-sauces,11.0,3,0.91,False
+3273120016801,galettes de riz et seigle | celnat,3,cereals-and-potatoes,cereals,12.0,1,0.91,False
+3560071556112,orange multifruits | carrefour,4,beverages,beverages,4.0,1,0.91,False
+3664335001643,boutargue ciree entiere | l origine du gout,4,fish-meat-eggs,fish-meat-eggs,5.0,3,0.91,False
+8007900000040,vita vigor grissini garlic | vitavigor,4,cereals-and-potatoes,bread,7.0,3,0.91,False
+29057603,chips tapioca et riz | asia green garden,4,salty-snacks,appetizers,15.0,3,0.909,False
+3250393109782,saint auban 200g | netto,4,milk-and-dairy-products,cheese,7.0,3,0.909,False
+3263670111835,sardines a l ancienne a l huile d olive vierge extra au citron | connetable,4,fish-meat-eggs,fish-and-seafood,5.0,3,0.909,False
+3350240130119,rillettes de canard | maison prunier,4,fish-meat-eggs,processed-meat,8.0,3,0.909,False
+3760197949946,pois chiches | tradco france,4,cereals-and-potatoes,legumes,6.0,3,0.909,False
+5010134918916,malbec | jam shed,4,alcoholic-beverages,alcoholic-beverages,13.0,3,0.909,False
+5012427334700,horseradish sauce | baxters,4,fruits-and-vegetables,vegetables,9.0,3,0.909,False
+3760181140175,pistaches grillees salees | initia food,4,salty-snacks,nuts,4.0,3,0.908,False
+3760181140274,pistaches grillees et salees | leader price,4,salty-snacks,nuts,4.0,3,0.908,False
+5413588300014,tapenade verte | pere olive,4,salty-snacks,salty-and-fatty-products,28.0,3,0.908,False
+61167040,infusion en gelee au yuzu | sante nat,4,unknown,unknown,7.0,2,0.908,False
+3083680510097,minestrone ricco con passato | bonduelle,4,unknown,unknown,26.0,1,0.907,False
+3439496609126,salade de fruits exotiques | metro chef,4,fruits-and-vegetables,fruits,13.0,3,0.907,False
+3523230024815,la buche fraiche cendree | soignon,4,milk-and-dairy-products,cheese,5.0,3,0.907,False
+3800128106069,candy floss | cheebies,4,sugary-snacks,sweets,3.0,2,0.907,False
+8000239301505,burro con tartufo d estate | beppino occelli,4,fats-and-sauces,fats,4.0,2,0.907,False
+3176582026909,4 mini a dorer | cf r,4,milk-and-dairy-products,cheese,5.0,3,0.906,False
+3263859460617,rillettes du mans | leader price,4,fish-meat-eggs,processed-meat,8.0,3,0.906,False
+3375610001912,faisselle de brebis lait non pasteurise | jps lait,3,milk-and-dairy-products,milk-and-yogurt,4.0,1,0.906,False
+3325840161955,huile fumee | thiercelin,4,fats-and-sauces,fats,2.0,2,0.905,False
+3593401109016,3593401109016,4,milk-and-dairy-products,cheese,6.0,3,0.905,False
+3368950875534,huile d olive vierge extra 98 5 aromatisee a la truffe bouteille 250ml | saveurs u,4,fats-and-sauces,fats,4.0,2,0.904,False
+3520059910183,preparation de miel et gelee royale | cote miel,3,sugary-snacks,sweets,2.0,2,0.904,False
+3256220205030,3256220205030,4,beverages,beverages,4.0,1,0.903,False
+3660992001446,raclette en tranches | bien vu,4,milk-and-dairy-products,cheese,9.0,3,0.903,False
+3760077530530,tomates sechees | pernici,1,fruits-and-vegetables,vegetables,2.0,3,0.903,False
+5425002710507,la veritable couille de singe | dbb sprl,4,sugary-snacks,sweets,9.0,2,0.903,False
+8001060037366,sauce tomate au basilic | sacla,1,fats-and-sauces,dressings-and-sauces,2.0,3,0.903,False
+3383740005755,rillettes pur canard au magret fume | les treilles gourmandes,4,fish-meat-eggs,processed-meat,11.0,3,0.902,False
+3770011826155,box physalis datte | honelthy,1,fruits-and-vegetables,dried-fruits,5.0,3,0.902,False
+7610819257309,saumon fume | coop,4,fish-meat-eggs,fish-and-seafood,6.0,3,0.902,False
+20196073,pont l eveque g u | goldora,4,milk-and-dairy-products,cheese,41.0,3,0.901,False
+3165433630006,daddy cote coeur roux petits sucres en morceaux | daddy,4,sugary-snacks,sweets,3.0,2,0.901,False
+3760058110072,lucullus de valenciennes | lucullus,4,fish-meat-eggs,processed-meat,14.0,3,0.901,False
+4104420057340,cacahuetes grillees et salees | alnatura,4,salty-snacks,nuts,4.0,3,0.901,False
+4337185649608,dijon senf | k favourites,1,fats-and-sauces,dressings-and-sauces,7.0,3,0.901,False
+5020268600229,yew tree dairy semi skimmed milk | drywite,4,fats-and-sauces,dressings-and-sauces,4.0,2,0.901,False
+3361291956061,ultra moelleux denoyautes | pruni,3,fruits-and-vegetables,dried-fruits,5.0,1,0.9,False
+3760104820689,moutarde ail noir | le bio d olivier,1,fats-and-sauces,dressings-and-sauces,2.0,3,0.9,False
