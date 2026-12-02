@@ -96,9 +96,59 @@ NOVA shares are identical in both sets: 13.0% / 4.8% / 21.9% / 60.2% for NOVA 1 
 
 Model selection uses 5-fold grouped cross-validation on the development set (same seed, rows sorted by barcode, `src/cv.py`). Every development product is predicted once, by a model that never saw its group. Macro F1 comes with a 95% interval from a bootstrap on groups (1,000 draws); two models are compared with a paired bootstrap, and X beats Y only if the interval of the difference excludes 0.
 
-## Results so far (development set, cross-validation)
+## Test results
 
-The test set has not been used yet. The hyperparameters below were chosen on the same folds, so these figures are slightly optimistic; the test evaluation will give unbiased ones.
+The test set was evaluated once, on 2026-12-02, by `src/evaluate_test.py --final` at commit `61f0a92`, after every model and rule had been declared in the protocol. The raw report was published unchanged in the next commit: `reports/test_results.txt`. Each model was trained on the whole development set and predicted the 59,362 test products once.
+
+| Model                                          | Macro F1 (95% CI)   | Accuracy | MCC   | Development macro F1 |
+| ---------------------------------------------- | ------------------- | -------- | ----- | -------------------- |
+| Always NOVA 4                                  | 0.188 (0.187–0.189) | 0.602    | 0.000 | 0.188                |
+| Most frequent NOVA of the food group           | 0.439 (0.434–0.446) | 0.625    | 0.262 | 0.438                |
+| Most frequent NOVA of the hybrid category      | 0.606 (0.600–0.612) | 0.699    | 0.431 | 0.606                |
+| Logistic regression                            | 0.578 (0.573–0.583) | 0.571    | 0.397 | 0.578                |
+| LightGBM A_raw (8 nutrients)                   | 0.815 (0.811–0.819) | 0.823    | 0.698 | 0.819                |
+| LightGBM A_full (nutrients only)               | 0.823 (0.819–0.827) | 0.831    | 0.710 | 0.825                |
+| LightGBM B2_full (nutrients + category)        | 0.846 (0.842–0.849) | 0.847    | 0.736 | 0.846                |
+| LightGBM B2_full, recalibrated                 | 0.849 (0.845–0.852) | 0.855    | 0.742 | 0.849                |
+
+**What the test confirms**
+
+- **Development results were not optimistic.** Test scores match cross-validation within 0.004, although hyperparameters had been chosen on the development folds.
+- **Nutrients carry most of the signal.** Without any category, the model reaches 0.823, against 0.606 for the best category rule (+0.240 for B2_full over the category baseline, 95% CI +0.234 to +0.246). Adding the category to nutrients brings only +0.023.
+- **Not memorization.** On test products whose nutrition table never appears in the development set, macro F1 is 0.769 with nutrients only and 0.804 with the category.
+- **Comparison with Arora et al.** With the same 8 nutrients and the same type of model, A_raw reaches an MCC of 0.698 on a held-out, grouped test set, vs 0.69 reported with random cross-validation on global data.
+- **Recalibration holds.** On uncertain products, the calibration error falls from 0.119 to 0.026, and log loss from 0.404 to 0.370, with a small gain in macro F1 (+0.003, 95% CI +0.001 to +0.005).
+
+**NOVA 2 circularity check.** Open Food Facts sometimes assigns NOVA 2 from the category when ingredients are missing, so a model using the category could copy that rule. If it did, the gain from the category on NOVA 2 would vanish on products with recognized ingredients, where the rule does not apply. It does not:
+
+| Recall of NOVA 2         | All test products | At least one recognized ingredient |
+| ------------------------ | ----------------- | ---------------------------------- |
+| A_full (no category)     | 0.893             | 0.896                              |
+| B2_full (with category)  | 0.938             | 0.942                              |
+| Gain from the category   | +0.045            | +0.046                             |
+
+**Where the model is weaker**
+
+- Products without a food group (`unknown`, 14% of the test set): macro F1 0.748, vs 0.851 for the others.
+- By category, the macro F1 declared in the protocol (averaged over the classes present) turned out to be unstable: a class with a handful of products in a category weighs as much as thousands of others, so the score swings with a few errors (cheese: 0.78 on a development fold, 0.51 on the test set). Categories are better read through the gain in accuracy over the category baseline, i.e. over always predicting the most frequent class of the category (B2_full):
+
+| Category          | Test products | Category baseline | B2_full | Gain     |
+| ----------------- | ------------- | ----------------- | ------- | -------- |
+| Vegetables        | 1,662         | 41.0%             | 84.4%   | +43.4 pt |
+| Legumes           | 519           | 39.7%             | 78.8%   | +39.1 pt |
+| Cereals           | 2,593         | 56.8%             | 89.0%   | +32.2 pt |
+| Cheese            | 2,179         | 72.9%             | 84.3%   | +11.4 pt |
+| One-dish meals    | 3,289         | 72.3%             | 75.8%   | +3.5 pt  |
+| Biscuits and cakes| 5,084         | 87.0%             | 90.0%   | +3.0 pt  |
+| Ice cream         | 971           | 97.4%             | 97.5%   | +0.1 pt  |
+
+The model adds most where categories mix raw and processed products (vegetables, legumes, cereals), and least where a category is almost entirely ultra-processed (ice cream, biscuits) or where the difference is an additive. One-dish meals, the typical case of a cheap vs a deli lasagna, remain the hardest.
+
+**Confident errors.** 920 test products (1.5%) get a probability of at least 0.9 for a class other than their label; for 614 of them, the model predicts NOVA 4 and the label is lower, the direction of the label errors found in the label quality analysis. They are listed in `reports/test_confident_errors.csv` for the manual check of protocol section 8.
+
+## Development results (cross-validation)
+
+These results guided every choice before the test. The hyperparameters were chosen on the same folds; the test evaluation later showed the resulting optimism to be negligible.
 
 ### Baselines
 
@@ -205,7 +255,8 @@ Calibration error = expected calibration error (ECE); "all" uses the probability
 - Fresh meat/fish and alcoholic beverages are under-represented in the labeled data (they often have no ingredient list), so predictions for these categories should be read with caution.
 - Products without a name or brand cannot be grouped (their `group_id` is their barcode), so a few variants of the same product may still fall on both sides of the split.
 - Additives and sweeteners are invisible in nutrition facts: a diet soda and a bottle of water have the same nutrients but different NOVA groups, and most errors lie at the NOVA 3/4 boundary.
-- Hyperparameters were tuned on the same cross-validation folds that are reported, so development results are slightly optimistic.
+- Hyperparameters were tuned on the same cross-validation folds that are reported; the test set showed the resulting optimism to be negligible (≤ 0.004 in macro F1).
+- Results by category rest on small numbers for the rare classes of each category: their macro F1 is unstable, and gains in accuracy over the category baseline are easier to read.
 
 ## Project structure
 
@@ -224,10 +275,11 @@ Calibration error = expected calibration error (ECE); "all" uses the probability
 - `src/check_twins.py`: products with an identical nutrition table in another fold
 - `src/random_split_cv.py`: random vs grouped split
 - `src/calibration.py`: reliability curves, calibration error and recalibration
+- `src/evaluate_test.py`: final evaluation on the test set (`--final`, run once) and its rehearsal on a development fold (`--dry-run`)
 - `notebooks/01_eda.ipynb`: exploratory analysis and cleaning decisions
 - `notebooks/02_label_noise.ipynb`: label conflicts, manual check and noise estimate
 - `docs/evaluation_protocol.md`: evaluation protocol, written before any model training, with dated changes
-- `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check, split summary, cross-validation results, calibration) and `reports/figures/`
+- `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check, split summary, cross-validation results, calibration, test results and confident errors) and `reports/figures/`
 - `data/`: raw and processed data and out-of-fold predictions (not versioned, rebuilt by the scripts), except `data/splits/test_codes.csv`, which is versioned
 - `requirements.txt`: Python dependencies
 
@@ -258,6 +310,9 @@ python src/lgbm_ablations.py    # ~1 h 30, needs the baselines' predictions
 python src/check_twins.py       # ~1 min
 python src/random_split_cv.py   # ~20 min, needs the ablations' predictions
 python src/calibration.py       # ~2 min, needs the ablations' predictions
+python src/evaluate_test.py --dry-run   # ~30 min, rehearsal on a development fold
 ```
+
+The final evaluation (`python src/evaluate_test.py --final`) was run once, at commit `61f0a92`. It refuses to run if `reports/test_results.txt` exists, if the repository has uncommitted changes or if the commit is not pushed; to reproduce it, move the published report away first.
 
 `src/split.py` checks its result against the versioned `data/splits/test_codes.csv` and stops if the test set would change.
