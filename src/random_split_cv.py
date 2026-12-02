@@ -10,11 +10,11 @@ development set is cut into 5 folds changes.
 
 The difference in macro F1 measures the leakage between variants: what a random
 split adds to the score because the model was trained on another barcode of the
-same product. Random splits are what most published work uses (e.g. Arora et al.).
+same product. Most published work uses random splits (e.g. Arora et al.).
 
 Models: lgbm_B2_full (the model declared in section 5) and lgbm_A_full
-(nutrients only, the closest to published nutrient-only models; added in the
-"Changes" section of the protocol).
+(nutrients only, the closest to published nutrient-only models; added in a
+dated entry of the protocol's "Changes" section).
 
 Runs on the development set only; the test set is never used.
 Requires the grouped predictions: run src/lgbm_ablations.py first.

@@ -8,11 +8,11 @@ set (80%), then predicts the test set (20%) once:
   logistic regression on the 4 log-probabilities, fitted on the development
   out-of-fold predictions of the same model).
 
-Reported: the metrics of section 3 (macro F1 with a 95% bootstrap interval on
+Reported: the metrics of section 3 (macro F1 with a 95% bootstrap interval over
 groups, accuracy, MCC, per-class recall and F1, confusion matrix, log loss,
 Brier score, calibration error), the paired comparisons of the ablations, and
 the segments of section 6:
-- products with / without a nutrient twin (their nutrition table appears in
+- products with and without a nutrient twin (their nutrition table appears in
   the development set);
 - products without a food group ("unknown");
 - NOVA 2 circularity check: NOVA 2 recall and F1 of A vs B1/B2, on all test
@@ -33,11 +33,11 @@ Two modes:
         right after loading and never used. Outputs go to data/dry_run/ (not
         versioned). Run it as often as needed. Its recalibration is slightly
         optimistic (the out-of-fold predictions it is fitted on come from models
-        that saw fold 0): it checks the code, its scores are not results.
+        that saw fold 0): it checks the code; its scores are not results.
     python src/evaluate_test.py --final
         The real, one-time evaluation. Refuses to run if the test report already
         exists, if the repository has uncommitted changes, or if the current
-        commit is not pushed; the commit is written in the report.
+        commit has not been pushed; the commit hash is recorded in the report.
         Outputs: reports/test_results.txt, reports/test_confident_errors.csv,
         data/predictions/test_<model>.parquet.
 """
@@ -86,7 +86,7 @@ def git(*args: str) -> str:
 
 
 def check_final_allowed() -> str:
-    """Stop unless the test was never evaluated and the code is committed and pushed."""
+    """Stop unless the test set has never been evaluated and the code is committed and pushed."""
     if FINAL_REPORT.exists():
         sys.exit(f"{FINAL_REPORT.relative_to(ROOT).as_posix()} already exists: "
                  "the test set is evaluated only once (protocol, section 2).")
@@ -95,7 +95,7 @@ def check_final_allowed() -> str:
                  "so that the evaluated code is exactly the code on GitHub.")
     git("fetch", "--quiet")
     if git("rev-list", "--count", "@{u}..HEAD") != "0":
-        sys.exit("The current commit is not pushed: run git push first.")
+        sys.exit("The current commit has not been pushed: run git push first.")
     return git("rev-parse", "HEAD")
 
 

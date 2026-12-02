@@ -6,27 +6,28 @@ scores unlabeled products with these probabilities, so they must be checked.
 
 The models are trained with class_weight="balanced": rare classes (NOVA 2) count
 more, frequent ones (NOVA 4) count less. This helps macro F1, but the model then
-learns probabilities as if the four classes were equally frequent, so it should
-overestimate rare classes and underestimate NOVA 4.
+learns probabilities as if the four classes were equally frequent, so it is
+expected to overestimate rare classes and underestimate NOVA 4.
 
 This script reads the out-of-fold predictions of src/lgbm_ablations.py (nothing
 is retrained) and reports, for lgbm_B2_full and lgbm_A_full:
-- mean predicted probability of each class vs its real share;
+- mean predicted probability of each class vs its actual share;
 - reliability tables (10 bins of predicted probability) and the expected
   calibration error (ECE), per class (one class vs the rest) and for the
   predicted class (top-label);
 - "ECE mid": the same error, restricted to uncertain products (probability of
-  the class between 0.1 and 0.9), where most of the miscalibration hides and
+  the class between 0.1 and 0.9), where most of the miscalibration lies and
   where step 7 needs the probabilities most;
 - the same after two corrections:
   * prior: multiply each probability by the share of its class in the training
-    folds, then renormalize. This undoes the class weights completely, as theory
-    says; nothing is fitted;
+    folds, then renormalize. In theory, this fully undoes the class weights;
+    nothing is fitted;
   * fitted: a small multinomial logistic regression that takes the 4
     log-probabilities and returns 4 corrected probabilities (20 parameters). It
     learns from the data how much correction is needed. Cross-fitted: the
     corrector applied to fold k is fitted on the other 4 folds only.
-  The predicted class can change too, so macro F1 and accuracy are reported for all.
+  The predicted class can change too, so macro F1 and accuracy are reported for
+  all three versions.
 
 Runs on the development set only; the test set is never used.
 Requires the predictions of src/lgbm_ablations.py.
