@@ -9,11 +9,11 @@ The NOVA classification ranks foods from 1 (unprocessed) to 4 (ultra-processed).
 ## Related work
 
 - Menichetti et al. (2023, *Nature Communications*) showed with FoodProX that nutrient concentrations predict NOVA on US data.
-- Arora et al. (2025, arXiv) applied the same idea to the global Open Food Facts database and report ~85% accuracy with 7–8 nutrients, using random stratified cross-validation.
+- Arora et al. (2025, arXiv) applied the same idea to the global Open Food Facts database. With LightGBM on 7–8 nutrients, they report ~85% accuracy and an MCC of 0.69, using stratified cross-validation with no grouping of product variants.
 
 ## What this project adds
 
-- **Stricter evaluation**: grouped split by product (same name and brand) to prevent leakage between pack sizes, macro F1 and per-class errors instead of accuracy alone.
+- **Stricter evaluation**: grouped split by product (same name and brand), so that pack sizes never appear in both training and test data; macro F1 and per-class errors instead of accuracy alone; a measurement of what a random split and identical nutrition tables add to the score.
 - **Trust in the predictions**: probability calibration, label noise analysis, and selection bias between labeled and unlabeled products.
 - **Decisions**: a prioritized list of products for Open Food Facts contributors to complete, and a data quality report of suspicious entries.
 - **Focus on France**: nutrients + food category, analysis by brand and retailer.
@@ -66,7 +66,7 @@ Features are built by `src/features.py` and checked by `src/check_features.py` (
 
 **Energy gap.** `energy_gap = (declared energy − macronutrient energy) / macronutrient energy`, left empty when macronutrient energy is below 10 kcal. It is positive for alcohol and fiber, negative for polyols, and its extreme values flag suspicious entries for the data quality report.
 
-**Other features.** Ratios between nutrients, a `no_salt` flag and the `fiber_missing` flag.
+**Other features.** Two ratios, `sugars_to_carbs` (share of carbohydrates that are sugars) and `satfat_to_fat` (share of fat that is saturated), a `no_salt` flag and the `fiber_missing` flag.
 
 **Product groups.** `group_id` combines the normalized product name and first brand (lowercase, accents and punctuation removed). Records whose name or brand is empty after normalization fall back to their barcode. This gives 735,272 groups; 8.6% of records share their group with at least one other record. Groups are used for the train/test split, so that variants of the same product never appear on both sides.
 
@@ -83,7 +83,7 @@ Details: `notebooks/02_label_noise.ipynb`, `reports/label_check_verdicts.csv`.
 
 ## Evaluation protocol
 
-The full protocol (`docs/evaluation_protocol.md`) was written and committed before any model training.
+The full protocol (`docs/evaluation_protocol.md`) was written and committed before any model training. Later changes are never edited into it: they are added as dated entries in its "Changes" section, each saying what changed, why, and that it was decided on the development set without using the test set.
 
 The test set is 20% of the labeled products, built by `src/split.py` with `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` on `group_id`, stratified by NOVA (first fold). No product group appears on both sides. The test barcodes are versioned in `data/splits/test_codes.csv`, so the test set is fixed and public before any result; it is evaluated only once. Summary: `reports/split_summary.txt`.
 
@@ -94,12 +94,118 @@ The test set is 20% of the labeled products, built by `src/split.py` with `Strat
 
 NOVA shares are identical in both sets: 13.0% / 4.8% / 21.9% / 60.2% for NOVA 1 / 2 / 3 / 4.
 
+Model selection uses 5-fold grouped cross-validation on the development set (same seed, rows sorted by barcode, `src/cv.py`). Every development product is predicted once, by a model that never saw its group. Macro F1 comes with a 95% interval from a bootstrap on groups (1,000 draws); two models are compared with a paired bootstrap, and X beats Y only if the interval of the difference excludes 0.
+
+## Results so far (development set, cross-validation)
+
+The test set has not been used yet. The hyperparameters below were chosen on the same folds, so these figures are slightly optimistic; the test evaluation will give unbiased ones.
+
+### Baselines
+
+`src/baselines.py`, `reports/baselines_cv.txt`
+
+| Baseline                                               | Macro F1 (95% CI)   | Accuracy | MCC   | Log loss |
+| ------------------------------------------------------ | ------------------- | -------- | ----- | -------- |
+| Always NOVA 4                                          | 0.188               | 0.602    | 0.000 | 1.050    |
+| Most frequent NOVA of the food group (12 values)       | 0.438 (0.435–0.441) | 0.624    | 0.261 | 0.849    |
+| Most frequent NOVA of the hybrid category (43 values)  | 0.606 (0.603–0.609) | 0.700    | 0.433 | 0.719    |
+| Logistic regression (nutrients + computed features)    | 0.578 (0.576–0.581) | 0.570    | 0.397 | 0.908    |
+
+The category baseline is the one to beat: a model is only useful if it separates products *within* a category.
+
+### LightGBM
+
+Tuned once on the full feature set (`src/lgbm_tuning.py`, `reports/lgbm_tuning_cv.txt`): 400 trees, learning rate 0.05, 511 leaves, at least 20 products per leaf, `class_weight="balanced"`. The number of leaves is the only setting that mattered. The same settings are used for all feature sets (`src/lgbm_ablations.py`, `reports/lgbm_ablations_cv.txt`).
+
+| Features                                   | Macro F1 (95% CI)   | Accuracy | MCC   | Log loss |
+| ------------------------------------------ | ------------------- | -------- | ----- | -------- |
+| A_raw: 8 nutrients + `fiber_missing`       | 0.819 (0.817–0.821) | 0.826    | 0.701 | 0.464    |
+| A_full: A_raw + computed features          | 0.825 (0.823–0.827) | 0.833    | 0.710 | 0.453    |
+| B1_raw: A_raw + food group                 | 0.839 (0.837–0.841) | 0.840    | 0.724 | 0.428    |
+| B1_full: A_full + food group               | 0.843 (0.841–0.845) | 0.845    | 0.730 | 0.420    |
+| B2_raw: A_raw + hybrid category            | 0.843 (0.841–0.844) | 0.843    | 0.729 | 0.418    |
+| **B2_full: A_full + hybrid category**      | **0.846 (0.845–0.848)** | **0.849** | **0.736** | **0.410** |
+
+Paired comparisons (difference in macro F1, 95% CI):
+
+| Question                                            | Comparison                    | Difference              |
+| --------------------------------------------------- | ----------------------------- | ----------------------- |
+| Do nutrients add to the category? (key question)    | B2_full vs category baseline  | +0.240 (+0.237 to +0.244) |
+| Does LightGBM beat a linear model on nutrients?     | A_full vs logistic regression | +0.247 (+0.244 to +0.249) |
+| Does the category add to nutrients?                 | B2_full vs A_full             | +0.022 (+0.020 to +0.023) |
+| Fine vs broad category                              | B2_full vs B1_full            | +0.003 (+0.002 to +0.004) |
+| Do computed features help?                          | A_full vs A_raw               | +0.006 (+0.005 to +0.007) |
+
+All differences are statistically significant, but with 237,000 products even +0.003 is: what matters is their size. **Nutrients carry most of the signal**: without any category, the model reaches 0.825, far above the category baseline (0.606); adding the category brings only +0.022. Part of that gain is on NOVA 2, which Open Food Facts sometimes assigns from the category itself; the test set includes a circularity check for this class.
+
+### Where the model fails
+
+Per class, for B2_full:
+
+| NOVA | Products | Recall | F1    |
+| ---- | -------- | ------ | ----- |
+| 1    | 30,871   | 0.891  | 0.858 |
+| 2    | 11,457   | 0.931  | 0.920 |
+| 3    | 52,104   | 0.714  | 0.719 |
+| 4    | 143,012  | 0.882  | 0.888 |
+
+About 70% of all errors are confusions between NOVA 3 and NOVA 4. This is expected: the difference between a processed and an ultra-processed bread is often an additive (an emulsifier, a flavoring) that leaves the nutrition table unchanged. Processing leaves a clear nutritional signature between the extremes, but a weak one at the 3/4 boundary.
+
+### Nutrient twins: learning or recognizing?
+
+`src/check_twins.py`, `reports/nutrient_twins.txt`
+
+21.7% of development products have a *nutrient twin*: a product of another group, often another brand, with exactly the same nutrition table (8 nutrients to 2 decimals) in another fold. They are mostly standard raw products (oils, sugar, honey, eggs, water) and mostly NOVA 1 and 2. When predicting them, the model may simply recognize a table it has seen.
+
+| Model                    | With twin | Without twin | Gap    |
+| ------------------------ | --------- | ------------ | ------ |
+| Category baseline        | 0.662     | 0.561        | +0.100 |
+| Logistic regression      | 0.660     | 0.509        | +0.151 |
+| LightGBM A_full          | 0.913     | 0.772        | +0.141 |
+| LightGBM B2_full         | 0.922     | 0.806        | +0.115 |
+
+On tables it has never seen, LightGBM still reaches 0.77 (nutrients only) and 0.81 (with category). Its gap is no larger than that of the logistic regression, which cannot memorize exact tables: twins are mostly easier products, not memorized ones. Recall of NOVA 4 is the same with and without a twin (0.882).
+
+### Random vs grouped split
+
+`src/random_split_cv.py`, `reports/random_split_cv.txt`
+
+The same models were evaluated with a random stratified split, as in most published work. Only the folds change.
+
+| Model   | Grouped | Random | Difference              |
+| ------- | ------- | ------ | ----------------------- |
+| B2_full | 0.846   | 0.849  | +0.002 (+0.001 to +0.003) |
+| A_full  | 0.825   | 0.828  | +0.003 (+0.002 to +0.004) |
+
+With a random split, 13.3% of products have a variant of the same product in training. On them, the score rises by about 0.02; on the others, it does not move. The overall effect is negligible here: the main source of optimism is not variants of the same product but identical nutrition tables across brands (previous section), which no split by product can remove.
+
+### Comparison with Arora et al.
+
+The closest model to theirs is A_raw (LightGBM, the same 8 nutrients, no category). It reaches an MCC of 0.701 with a grouped split, vs 0.69 reported by Arora et al. with a random split on global data: the result is reproduced on French data with a stricter evaluation. Accuracy is a little lower (0.826 vs ~0.85) because class weights trade accuracy on NOVA 4 for recall on the rarer classes. Their F1 is not directly comparable: its type is not stated and no per-class result is reported.
+
+### Calibration
+
+`src/calibration.py`, `reports/calibration_cv.txt`
+
+Step 7 uses predicted probabilities, so they must mean what they say: among products given a 0.7 probability of NOVA 4, about 70% should be NOVA 4. With class weights, the raw probabilities are well calibrated where the model is confident, but not where it hesitates: NOVA 1 to 3 are overestimated and NOVA 4 underestimated by up to 15–20 points. The usual prior correction over-corrects. A small multinomial logistic regression fitted on the log-probabilities (cross-fitted: each fold is corrected by a model fitted on the other four) fixes it:
+
+| B2_full                   | Macro F1 | Log loss | Calibration error, all | Calibration error, uncertain products |
+| ------------------------- | -------- | -------- | ---------------------- | ------------------------------------- |
+| Raw                       | 0.846    | 0.410    | 0.024                  | 0.104                                 |
+| Prior correction          | 0.843    | 0.414    | 0.041                  | 0.083                                 |
+| Fitted recalibration      | 0.849    | 0.373    | 0.002                  | 0.011                                 |
+
+Calibration error = expected calibration error (ECE); "all" uses the probability of the predicted class, "uncertain" the probability of each class when it lies between 0.1 and 0.9.
+
+![Reliability curves of B2_full](reports/figures/calibration_reliability.png)
+
 ## Limitations
 
-- The model is trained on NOVA-labeled products, which are better documented and more popular than the rest of the database. Performance may be lower on niche or poorly documented products.
+- The model is trained on NOVA-labeled products, which are better documented and more popular than the rest of the database. Performance and calibration may be lower on niche or poorly documented products, such as the unlabeled products scored in step 7.
 - Fresh meat/fish and alcoholic beverages are under-represented in the labeled data (they often have no ingredient list), so predictions for these categories should be read with caution.
 - Products without a name or brand cannot be grouped (their `group_id` is their barcode), so a few variants of the same product may still fall on both sides of the split.
-- Sweeteners are invisible in nutrition facts: a diet soda and a bottle of water have the same nutrients but different NOVA groups.
+- Additives and sweeteners are invisible in nutrition facts: a diet soda and a bottle of water have the same nutrients but different NOVA groups, and most errors lie at the NOVA 3/4 boundary.
+- Hyperparameters were tuned on the same cross-validation folds that are reported, so development results are slightly optimistic.
 
 ## Project structure
 
@@ -111,11 +217,18 @@ NOVA shares are identical in both sets: 13.0% / 4.8% / 21.9% / 60.2% for NOVA 1 
 - `src/features.py`: builds the features and `group_id`
 - `src/check_features.py`: checks feature ranges and labeled products by category
 - `src/split.py`: builds the fixed, grouped and stratified test set
+- `src/cv.py`: shared cross-validation tools (development set, folds, out-of-fold predictions, metrics, bootstrap, paired comparisons)
+- `src/baselines.py`: baselines in cross-validation
+- `src/lgbm_tuning.py`: LightGBM hyperparameter tuning
+- `src/lgbm_ablations.py`: LightGBM feature-set ablations, paired comparisons, nutrient-twin segments
+- `src/check_twins.py`: products with an identical nutrition table in another fold
+- `src/random_split_cv.py`: random vs grouped split
+- `src/calibration.py`: reliability curves, calibration error and recalibration
 - `notebooks/01_eda.ipynb`: exploratory analysis and cleaning decisions
 - `notebooks/02_label_noise.ipynb`: label conflicts, manual check and noise estimate
-- `docs/evaluation_protocol.md`: evaluation protocol, written before any model training
-- `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check sample and verdicts, split summary)
-- `data/`: raw and processed data (not versioned, rebuilt by the scripts), except `data/splits/test_codes.csv`, which is versioned
+- `docs/evaluation_protocol.md`: evaluation protocol, written before any model training, with dated changes
+- `reports/`: generated reports (schema, audit, cleaning log, feature checks, label check, split summary, cross-validation results, calibration) and `reports/figures/`
+- `data/`: raw and processed data and out-of-fold predictions (not versioned, rebuilt by the scripts), except `data/splits/test_codes.csv`, which is versioned
 - `requirements.txt`: Python dependencies
 
 ## How to reproduce
@@ -126,12 +239,11 @@ Requires Python 3.14. On Windows (PowerShell):
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
 ```
 
 On macOS or Linux, activate the environment with `source .venv/bin/activate` instead.
 
-Then run, from the repository root:
+Then run, from the repository root (times on a laptop):
 
 ```powershell
 python src/download.py
@@ -139,8 +251,13 @@ python src/ingest.py
 python src/clean.py
 python src/features.py
 python src/check_features.py
-python src/split.py
-
+python src/split.py             # ~1 min
+python src/baselines.py         # ~1 min
+python src/lgbm_tuning.py       # ~30 min
+python src/lgbm_ablations.py    # ~1 h 30, needs the baselines' predictions
+python src/check_twins.py       # ~1 min
+python src/random_split_cv.py   # ~20 min, needs the ablations' predictions
+python src/calibration.py       # ~2 min, needs the ablations' predictions
 ```
 
 `src/split.py` checks its result against the versioned `data/splits/test_codes.csv` and stops if the test set would change.
