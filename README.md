@@ -1,4 +1,4 @@
-# NOVA Basket
+# Can Nutrition Facts Reveal Ultra-Processed Food?
 
 How far can we trust nutrient-based predictions of food processing, and how can they help improve an open food database?
 
@@ -20,8 +20,7 @@ The NOVA classification ranks foods from 1 (unprocessed) to 4 (ultra-processed).
 
 ## Data
 
-- Open Food Facts product database (Parquet export from Hugging Face), filtered to products sold in France.
-- Open Prices (to be added later).
+Open Food Facts product database (Parquet export from Hugging Face), filtered to products sold in France.
 
 | Products                | Count     | Share |
 | ----------------------- | --------- | ----- |
