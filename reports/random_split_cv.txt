@@ -1,0 +1,78 @@
+Random vs grouped cross-validation on the development set
+=========================================================
+Development products: 237,444 (test set excluded, never used)
+Model: LGBMClassifier, tuned hyperparameters {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 511, 'min_child_samples': 20},
+class_weight='balanced', random_state=42
+Grouped folds: StratifiedGroupKFold on group_id (same folds as the other reports).
+Random folds: StratifiedKFold, stratified by NOVA, groups ignored, same seed.
+Only the folds change: same products, features, hyperparameters and metrics.
+95% CI = bootstrap on groups (1,000 draws); comparison = paired bootstrap.
+
+Products with a variant (same group_id) in another fold, i.e. seen in training:
+  grouped folds: 0 (0.0%)   random folds: 31,574 (13.3%)
+Products with a nutrient twin (same 8 nutrients, 2 decimals) in another fold:
+  grouped folds: 51,513 (21.7%)   random folds: 56,567 (23.8%)
+
+Model          split     macro F1         95% CI  accuracy    MCC  log loss
+lgbm_B2_full   grouped      0.846    0.845-0.848     0.849  0.736     0.410
+lgbm_B2_full   random       0.849    0.847-0.851     0.851  0.741     0.405
+lgbm_A_full    grouped      0.825    0.823-0.827     0.833  0.710     0.453
+lgbm_A_full    random       0.828    0.826-0.830     0.836  0.716     0.446
+
+Paired comparison (macro F1, same products)
+Model           random - grouped              95% CI  verdict
+lgbm_B2_full              +0.002    +0.001 to +0.003  random higher
+lgbm_A_full               +0.003    +0.002 to +0.004  random higher
+
+Where does the difference come from? Macro F1 by segment of the random split
+(grouped = the same products, predicted with the grouped folds)
+Model          segment (random split)            products  grouped  random     gap
+lgbm_B2_full   variant in training                 31,574    0.896   0.912  +0.016
+lgbm_B2_full   no variant in training             205,870    0.838   0.839  +0.000
+lgbm_A_full    variant in training                 31,574    0.882   0.901  +0.019
+lgbm_A_full    no variant in training             205,870    0.816   0.816  +0.000
+
+Per-class details below are for the random folds; for the grouped folds,
+see reports/lgbm_ablations_cv.txt.
+
+--- lgbm_B2_full - RANDOM folds ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt, food_category
+Macro F1:  0.849  (95% CI 0.847-0.851; folds: 0.847, 0.849, 0.850, 0.849, 0.848)
+Accuracy:  0.851
+MCC:       0.741
+Log loss:  0.405
+Brier:     0.221
+
+NOVA     support   recall      F1
+1         30,871    0.895   0.859
+2         11,457    0.935   0.922
+3         52,104    0.720   0.724
+4        143,012    0.883   0.890
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        27,631       56    1,542    1,642
+2            37   10,718      103      599
+3         2,181      123   37,513   12,287
+4         3,587      904   12,296  126,225
+
+--- lgbm_A_full - RANDOM folds ---
+Features: energy_kcal, fat, saturated_fat, carbohydrates, sugars, fiber, proteins, salt, fiber_missing, sugars_to_carbs, satfat_to_fat, energy_from_fat, energy_from_carbs, energy_from_proteins, energy_gap, no_salt
+Macro F1:  0.828  (95% CI 0.826-0.830; folds: 0.824, 0.828, 0.829, 0.831, 0.827)
+Accuracy:  0.836
+MCC:       0.716
+Log loss:  0.446
+Brier:     0.242
+
+NOVA     support   recall      F1
+1         30,871    0.887   0.838
+2         11,457    0.893   0.889
+3         52,104    0.698   0.703
+4        143,012    0.871   0.880
+
+Confusion matrix (rows = true NOVA, columns = predicted NOVA)
+              1        2        3        4
+1        27,387       92    1,693    1,699
+2           199   10,231      179      848
+3         2,610      210   36,392   12,892
+4         4,306    1,018   13,149  124,539
