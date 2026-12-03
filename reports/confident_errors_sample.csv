@@ -1,0 +1,81 @@
+type,type_size,code,group_id,nova_group,predicted,probability,food_category,ingredients_n,url
+"label 1, model 3-4",110,5029223008490,pomegranate molasses | odysea,1,4,0.974,beverages,1.0,https://world.openfoodfacts.org/product/5029223008490
+"label 1, model 3-4",110,3257983720952,pave de saumon avec peau sans arete | nature bio,1,3,0.968,fish-and-seafood,2.0,https://world.openfoodfacts.org/product/3257983720952
+"label 1, model 3-4",110,3350033092266,creme fraiche fluide | monoprix,1,4,0.965,milk-and-yogurt,2.0,https://world.openfoodfacts.org/product/3350033092266
+"label 1, model 3-4",110,3222476427465,thon albacore en tranches au naturel | casino,1,3,0.965,fish-and-seafood,2.0,https://world.openfoodfacts.org/product/3222476427465
+"label 1, model 3-4",110,3256228673572,olives vertes farcies aux poivrons bocal | u,1,3,0.958,salty-and-fatty-products,9.0,https://world.openfoodfacts.org/product/3256228673572
+"label 1, model 3-4",110,3596710431021,olives vertes farcies amandes entieres | auchan,1,3,0.954,salty-and-fatty-products,10.0,https://world.openfoodfacts.org/product/3596710431021
+"label 1, model 3-4",110,8420878615137,baton de chorizo | le gusta,1,4,0.951,unknown,4.0,https://world.openfoodfacts.org/product/8420878615137
+"label 1, model 3-4",110,3250393463884,saumon fume norvege 2tr 75g | capitaine cook,1,3,0.95,fish-and-seafood,1.0,https://world.openfoodfacts.org/product/3250393463884
+"label 1, model 3-4",110,20284855,the | lidl lord nelson,1,4,0.95,beverages,3.0,https://world.openfoodfacts.org/product/20284855
+"label 1, model 3-4",110,3563490015307,moutarde de dijon bio | reine de dijon,1,3,0.948,dressings-and-sauces,3.0,https://world.openfoodfacts.org/product/3563490015307
+"label 1, model 3-4",110,13282038,yop | yoplait,1,4,0.947,beverages,3.0,https://world.openfoodfacts.org/product/13282038
+"label 1, model 3-4",110,4003740037301,confiture de framboises | annes feinste,1,4,0.944,sweets,4.0,https://world.openfoodfacts.org/product/4003740037301
+"label 1, model 3-4",110,3250392746865,batonnets 100 fruits fraise banane peche abricot p tits prods | adelie,1,4,0.938,ice-cream,16.0,https://world.openfoodfacts.org/product/3250392746865
+"label 1, model 3-4",110,3111902100167,chicoree bio | charles vignon,1,4,0.935,unknown,1.0,https://world.openfoodfacts.org/product/3111902100167
+"label 1, model 3-4",110,1200101017993,pink cranberry | ocean spray,1,4,0.921,beverages,9.0,https://world.openfoodfacts.org/product/1200101017993
+"label 1, model 3-4",110,3262970703337,creme fraiche epaisse entiere 32 mg | alsace lait,1,4,0.914,milk-and-yogurt,2.0,https://world.openfoodfacts.org/product/3262970703337
+"label 1, model 3-4",110,3760063323252,sirop d agave biologique | terre exotique,1,4,0.909,beverages,1.0,https://world.openfoodfacts.org/product/3760063323252
+"label 1, model 3-4",110,3491500000305,confiture de coing | bellamy,1,4,0.909,sweets,2.0,https://world.openfoodfacts.org/product/3491500000305
+"label 1, model 3-4",110,3068320040127,wasser still | evian,1,4,0.908,beverages,1.0,https://world.openfoodfacts.org/product/3068320040127
+"label 1, model 3-4",110,8711000539521,cafe dosette velours noir petit dejeuner | carte noire,1,4,0.901,beverages,1.0,https://world.openfoodfacts.org/product/8711000539521
+"label 3, model 4",514,3250393445767,saucisson recette espagnole 70g fe | sans marque,3,4,0.98,unknown,15.0,https://world.openfoodfacts.org/product/3250393445767
+"label 3, model 4",514,3700311866162,buche aux laits de vache et de chevre | tlj,3,4,0.976,sweets,5.0,https://world.openfoodfacts.org/product/3700311866162
+"label 3, model 4",514,3179140303467,pralin praline | vahine,3,4,0.975,unknown,5.0,https://world.openfoodfacts.org/product/3179140303467
+"label 3, model 4",514,5410383020321,pain d epices au sucre perle 240g 6x2 tranches | vondelmolen,3,4,0.972,biscuits-and-cakes,3.0,https://world.openfoodfacts.org/product/5410383020321
+"label 3, model 4",514,3336971807032,monster munch sale 2x100g | vico,3,4,0.97,appetizers,9.0,https://world.openfoodfacts.org/product/3336971807032
+"label 3, model 4",514,3700036901094,pain d epices a 25 de miel minimum | naturalia,3,4,0.968,biscuits-and-cakes,14.0,https://world.openfoodfacts.org/product/3700036901094
+"label 3, model 4",514,9339607000016,9339607000016,3,4,0.946,unknown,9.0,https://world.openfoodfacts.org/product/9339607000016
+"label 3, model 4",514,3770011298020,veggine fraisier | la veggisserie,3,4,0.943,unknown,14.0,https://world.openfoodfacts.org/product/3770011298020
+"label 3, model 4",514,3770018778716,3770018778716,3,4,0.938,sweets,3.0,https://world.openfoodfacts.org/product/3770018778716
+"label 3, model 4",514,8719979201579,fruit et nutbar prunes | 2keep,3,4,0.936,biscuits-and-cakes,8.0,https://world.openfoodfacts.org/product/8719979201579
+"label 3, model 4",514,3257988272548,gache tranchee | patrimoine gourmand,3,4,0.936,pastries,15.0,https://world.openfoodfacts.org/product/3257988272548
+"label 3, model 4",514,3032825214659,madeleine l impertinente | au coeur de la vie,3,4,0.931,biscuits-and-cakes,10.0,https://world.openfoodfacts.org/product/3032825214659
+"label 3, model 4",514,3701696800758,pains burger | biocoop,3,4,0.93,bread,17.0,https://world.openfoodfacts.org/product/3701696800758
+"label 3, model 4",514,3760147042048,sirop de framboise | super aravis,3,4,0.928,beverages,4.0,https://world.openfoodfacts.org/product/3760147042048
+"label 3, model 4",514,8030583004241,giro tondu alla pizzaiola | boni in tavola,3,4,0.92,appetizers,16.0,https://world.openfoodfacts.org/product/8030583004241
+"label 3, model 4",514,3263859550813,tripes a la mode de caen | leader price,3,4,0.919,offals,13.0,https://world.openfoodfacts.org/product/3263859550813
+"label 3, model 4",514,3760077181954,chocolat noir 70 fourre framboise | saveurs natures,3,4,0.914,chocolate-products,12.0,https://world.openfoodfacts.org/product/3760077181954
+"label 3, model 4",514,3104544075672,bloc de foie gras | maison montfort,3,4,0.906,unknown,9.0,https://world.openfoodfacts.org/product/3104544075672
+"label 3, model 4",514,5410641200007,piccalilli | bister,3,4,0.903,unknown,10.0,https://world.openfoodfacts.org/product/5410641200007
+"label 3, model 4",514,3422210438331,nuggets de poulet surgelees | le picoreur,3,4,0.901,meat,12.0,https://world.openfoodfacts.org/product/3422210438331
+model lower,203,3700735901234,solid drink boost | qwetch,4,3,0.984,vegetables,19.0,https://world.openfoodfacts.org/product/3700735901234
+model lower,203,3060921455843,emmental francais tranche | moulin d or,4,3,0.977,cheese,6.0,https://world.openfoodfacts.org/product/3060921455843
+model lower,203,3760048330312,haricot blancs | montperal,4,3,0.974,vegetables,7.0,https://world.openfoodfacts.org/product/3760048330312
+model lower,203,4099100033045,creamy peanut butter | jif,4,1,0.957,legumes,8.0,https://world.openfoodfacts.org/product/4099100033045
+model lower,203,3267460061041,tagliatelle ail basilic biologique | biovence,3,1,0.954,cereals,4.0,https://world.openfoodfacts.org/product/3267460061041
+model lower,203,20040482,petit pois carottes | freshona,4,1,0.951,vegetables,7.0,https://world.openfoodfacts.org/product/20040482
+model lower,203,3760011731559,grand melange sans sel | brut de coques,3,1,0.948,dried-fruits,4.0,https://world.openfoodfacts.org/product/3760011731559
+model lower,203,8410505320145,soja texturizada | luengo,4,1,0.947,legumes,1.0,https://world.openfoodfacts.org/product/8410505320145
+model lower,203,3592860018631,moutarde a l estragon | bornibus,4,3,0.946,dressings-and-sauces,10.0,https://world.openfoodfacts.org/product/3592860018631
+model lower,203,3564700518120,poelee asiatique | marque repere,3,1,0.936,vegetables,6.0,https://world.openfoodfacts.org/product/3564700518120
+model lower,203,3390951502089,fromage a la fleur de biere 28 mg | val de weiss,4,3,0.936,cheese,9.0,https://world.openfoodfacts.org/product/3390951502089
+model lower,203,3760252280311,farine de ble type 65 | moulin de rivieres,4,1,0.931,cereals,4.0,https://world.openfoodfacts.org/product/3760252280311
+model lower,203,3560071569556,delice au foie de canard | carrefour,4,3,0.93,salty-and-fatty-products,15.0,https://world.openfoodfacts.org/product/3560071569556
+model lower,203,3760077534064,tagliatelle aux cepes | mariella berro,4,1,0.924,cereals,5.0,https://world.openfoodfacts.org/product/3760077534064
+model lower,203,3520831330994,arachides coque | philia,4,1,0.918,nuts,8.0,https://world.openfoodfacts.org/product/3520831330994
+model lower,203,9300675055765,premium coconut water | zico,3,1,0.918,beverages,3.0,https://world.openfoodfacts.org/product/9300675055765
+model lower,203,5410033902007,pindakaas | calve,4,1,0.913,nuts,5.0,https://world.openfoodfacts.org/product/5410033902007
+model lower,203,3700019520922,nouilles de ble complet 250g | racines bio,3,1,0.912,cereals,3.0,https://world.openfoodfacts.org/product/3700019520922
+model lower,203,3273120016801,galettes de riz et seigle | celnat,3,1,0.91,cereals,12.0,https://world.openfoodfacts.org/product/3273120016801
+model lower,203,29057603,chips tapioca et riz | asia green garden,4,3,0.909,appetizers,15.0,https://world.openfoodfacts.org/product/29057603
+involves NOVA 2,93,8710472012334,bebi culinaire | smilde foods bebo,4,2,0.984,fats,33.0,https://world.openfoodfacts.org/product/8710472012334
+involves NOVA 2,93,3470201015603,pastille miel | pinson,2,4,0.982,sweets,,https://world.openfoodfacts.org/product/3470201015603
+involves NOVA 2,93,3564706578227,sauce bearnaise | rustica,2,4,0.975,dressings-and-sauces,,https://world.openfoodfacts.org/product/3564706578227
+involves NOVA 2,93,17703789,saint hubert omega 3 sans huile de palme | st hubert,2,4,0.975,fats,,https://world.openfoodfacts.org/product/17703789
+involves NOVA 2,93,3700073121257,miel canelle | mille et une huiles,3,2,0.971,sweets,2.0,https://world.openfoodfacts.org/product/3700073121257
+involves NOVA 2,93,3560071138639,speciale friture | carrefour,4,2,0.971,fats,4.0,https://world.openfoodfacts.org/product/3560071138639
+involves NOVA 2,93,3760079530064,3760079530064,2,4,0.962,sweets,,https://world.openfoodfacts.org/product/3760079530064
+involves NOVA 2,93,2366369535606,2366369535606,2,4,0.957,fats,,https://world.openfoodfacts.org/product/2366369535606
+involves NOVA 2,93,80730750,glassa gastronomica | ponti,2,4,0.954,dressings-and-sauces,,https://world.openfoodfacts.org/product/80730750
+involves NOVA 2,93,5019124023005,butter ghee | khanum,4,2,0.951,fats,9.0,https://world.openfoodfacts.org/product/5019124023005
+involves NOVA 2,93,9415187009202,sel de table | cerebos,4,2,0.947,unknown,4.0,https://world.openfoodfacts.org/product/9415187009202
+involves NOVA 2,93,3265478090008,lesieur professionnel huile a pizza pimentee | lesieur,4,2,0.936,fats,7.0,https://world.openfoodfacts.org/product/3265478090008
+involves NOVA 2,93,8712423041424,margarine | unilever,2,4,0.933,fats,,https://world.openfoodfacts.org/product/8712423041424
+involves NOVA 2,93,3252920037605,delice de brebis onctueux et cremeux nature | grandeur nature,3,2,0.919,dairy-desserts,5.0,https://world.openfoodfacts.org/product/3252920037605
+involves NOVA 2,93,5059604639319,dark apple cider vinegar | h b,2,4,0.917,dressings-and-sauces,,https://world.openfoodfacts.org/product/5059604639319
+involves NOVA 2,93,3017239004850,vinaigre balsamique | tramier,2,4,0.912,dressings-and-sauces,2.0,https://world.openfoodfacts.org/product/3017239004850
+involves NOVA 2,93,8411587800082,dona pepa salsa balsamica al vinagre de modena | dona pepa,2,4,0.91,dressings-and-sauces,,https://world.openfoodfacts.org/product/8411587800082
+involves NOVA 2,93,3800128106069,candy floss | cheebies,4,2,0.907,sweets,3.0,https://world.openfoodfacts.org/product/3800128106069
+involves NOVA 2,93,5600961117820,sauce pomme cannelle | prozis,2,4,0.902,unknown,,https://world.openfoodfacts.org/product/5600961117820
+involves NOVA 2,93,5020268600229,yew tree dairy semi skimmed milk | drywite,4,2,0.901,dressings-and-sauces,4.0,https://world.openfoodfacts.org/product/5020268600229
