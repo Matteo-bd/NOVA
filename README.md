@@ -1,5 +1,7 @@
 # Can Nutrition Facts Reveal Ultra-Processed Food?
 
+> **Status:** the evaluation is complete (see [Test results](#test-results)). In progress: a manual check of confident errors, scoring of unlabeled products and model interpretation (see `TODO.md`).
+
 How far can we trust nutrient-based predictions of food processing, and how can they help improve an open food database?
 
 ## Context
