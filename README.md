@@ -20,7 +20,7 @@ The NOVA classification ranks foods from 1 (unprocessed) to 4 (ultra-processed).
 
 ## Data
 
-Open Food Facts product database (Parquet export from Hugging Face), filtered to products sold in France.
+Open Food Facts product database (Parquet export from Hugging Face), filtered to products sold in France. The snapshot used is revision [`92cf2f1`](https://huggingface.co/datasets/openfoodfacts/product-database/tree/92cf2f1cbf3c51b8929f138105991ef1c4e72aa3) of the `openfoodfacts/product-database` dataset, published on 7 November 2026. The dataset is updated several times a day, so `src/download.py` downloads this exact revision and every result can be reproduced.
 
 | Products                | Count     | Share |
 | ----------------------- | --------- | ----- |
@@ -315,3 +315,8 @@ python src/evaluate_test.py --dry-run   # ~30 min, rehearsal on a development fo
 `src/split.py` checks its result against the versioned `data/splits/test_codes.csv` and stops if the test set would change.
 
 The final evaluation (`python src/evaluate_test.py --final`) was run once, at commit `61f0a92`. It refuses to run if `reports/test_results.txt` already exists, if the repository has uncommitted changes, or if the current commit has not been pushed. To reproduce it, move the published report elsewhere first.
+
+## License
+
+- **Code**: MIT License (see `LICENSE`).
+- **Data**: this project uses data from [Open Food Facts](https://world.openfoodfacts.org), available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). The product-level files derived from it in this repository (`data/splits/test_codes.csv`, `reports/test_confident_errors.csv` and the label check files in `reports/`) are shared under the same license.
